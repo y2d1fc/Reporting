@@ -1,0 +1,320 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<Database Name="RWeb5114" Class="RWebDataContext" xmlns="http://schemas.microsoft.com/linqtosql/dbml/2007">
+  <Connection Mode="AppSettings" ConnectionString="Data Source=AGILELAPTOP-JOE\INSPIRON;Initial Catalog=RWeb5114;User ID=RWeb_Login" SettingsObjectName="RWebDB.Properties.Settings" SettingsPropertyName="RWeb5114ConnectionString1" Provider="System.Data.SqlClient" />
+  <Table Name="dbo.Well_Table" Member="Well_Tables">
+    <Type Name="Well_Table">
+      <Column Name="DataSourceID" Type="System.Guid" DbType="UniqueIdentifier NOT NULL" CanBeNull="false" />
+      <Column Name="StatusID" Type="System.Guid" DbType="UniqueIdentifier" CanBeNull="true" />
+      <Column Name="Well" Type="System.String" DbType="NVarChar(50)" CanBeNull="true" />
+      <Column Name="Cost_Code" Type="System.String" DbType="NVarChar(25)" CanBeNull="true" />
+      <Column Name="Seq" Type="System.Guid" DbType="UniqueIdentifier NOT NULL" IsPrimaryKey="true" CanBeNull="false" />
+      <Column Name="Contract_Operator" Type="System.String" DbType="NVarChar(50)" CanBeNull="true" />
+      <Column Name="Field" Type="System.String" DbType="NVarChar(50)" CanBeNull="true" />
+      <Column Name="Permit" Type="System.String" DbType="NVarChar(50)" CanBeNull="true" />
+      <Column Name="Licence_Number" Type="System.String" DbType="NVarChar(50)" CanBeNull="true" />
+      <Column Name="State" Type="System.String" DbType="NVarChar(50)" CanBeNull="true" />
+      <Column Name="Easting" Type="System.Double" DbType="Float" CanBeNull="true" />
+      <Column Name="Northing" Type="System.Double" DbType="Float" CanBeNull="true" />
+      <Column Name="UTM_Zone" Type="System.Int32" DbType="Int" CanBeNull="true" />
+      <Column Name="Seismic_Reference" Type="System.String" DbType="NVarChar(50)" CanBeNull="true" />
+      <Column Name="Primary_Objective" Type="System.String" DbType="NVarChar(75)" CanBeNull="true" />
+      <Column Name="Secondary_Objective" Type="System.String" DbType="NVarChar(75)" CanBeNull="true" />
+      <Column Name="Play_Type" Type="System.String" DbType="NVarChar(50)" CanBeNull="true" />
+      <Column Name="Planned_TD" Type="System.Double" DbType="Float" CanBeNull="true" />
+      <Column Name="Planned_TVDSS" Type="System.Double" DbType="Float" CanBeNull="true" />
+      <Column Name="Post_Drill_TD" Type="System.Double" DbType="Float" CanBeNull="true" />
+      <Column Name="Post_Drill_TVDSS" Type="System.Double" DbType="Float" CanBeNull="true" />
+      <Column Name="Permanent_Datum" Type="System.Double" DbType="Float" CanBeNull="true" />
+      <Column Name="Rig_KB_above_Datum" Type="System.Double" DbType="Float" CanBeNull="true" />
+      <Column Name="Rig_RT_above_Datum" Type="System.Double" DbType="Float" CanBeNull="true" />
+      <Column Name="GL_Elevation" Type="System.Double" DbType="Float" CanBeNull="true" />
+      <Column Name="Water_Depth" Type="System.Double" DbType="Float" CanBeNull="true" />
+      <Column Name="Date_on_Location" Type="System.DateTime" DbType="DateTime" CanBeNull="true" />
+      <Column Name="Spud_Date" Type="System.DateTime" DbType="DateTime" CanBeNull="true" />
+      <Column Name="Date_TD_Reached" Type="System.DateTime" DbType="DateTime" CanBeNull="true" />
+      <Column Name="PA_or_Complete" Type="System.Char" DbType="NVarChar(1)" CanBeNull="true" />
+      <Column Name="Date_Finished" Type="System.DateTime" DbType="DateTime" CanBeNull="true" />
+      <Column Name="DateOffContract" Type="System.DateTime" DbType="DateTime" CanBeNull="true" />
+      <Column Name="Rig_Name" Type="System.String" DbType="NVarChar(50)" CanBeNull="true" />
+      <Column Name="Rig_Type" Type="System.String" DbType="NVarChar(25)" CanBeNull="true" />
+      <Column Name="Plugback_TD_MD" Type="System.Double" DbType="Float" CanBeNull="true" />
+      <Column Name="Geological_Summary" Type="System.String" DbType="NText" CanBeNull="true" UpdateCheck="Never" />
+      <Column Name="Drilling_Summary" Type="System.String" DbType="NText" CanBeNull="true" UpdateCheck="Never" />
+      <Column Name="ArchiveFlag" Type="System.Boolean" DbType="Bit NOT NULL" CanBeNull="false" />
+      <Column Name="QC_Flag" Type="System.Boolean" DbType="Bit NOT NULL" CanBeNull="false" />
+      <Column Name="DateOnContract" Type="System.DateTime" DbType="DateTime" CanBeNull="true" />
+      <Column Name="PurposeID" Type="System.Guid" DbType="UniqueIdentifier NOT NULL" CanBeNull="false" />
+      <Column Name="Lat_Deg" Type="System.Int32" DbType="Int" CanBeNull="true" />
+      <Column Name="Lat_Min" Type="System.Int32" DbType="Int" CanBeNull="true" />
+      <Column Name="Lat_Sec" Type="System.Double" DbType="Float" CanBeNull="true" />
+      <Column Name="Long_Deg" Type="System.Int32" DbType="Int" CanBeNull="true" />
+      <Column Name="Long_Min" Type="System.Int32" DbType="Int" CanBeNull="true" />
+      <Column Name="Long_Sec" Type="System.Double" DbType="Float" CanBeNull="true" />
+      <Column Name="ContractorTypeLinkID" Type="System.Guid" DbType="UniqueIdentifier" CanBeNull="true" />
+      <Column Name="WEAuto" Type="System.Guid" DbType="UniqueIdentifier" CanBeNull="true" />
+      <Column Name="Country_ID" Type="System.String" DbType="NChar(2)" CanBeNull="true" />
+      <Column Name="Datum_ID" Type="System.Int32" DbType="Int" CanBeNull="true" />
+      <Column Name="Ellipsoid_ID" Type="System.Int32" DbType="Int" CanBeNull="true" />
+      <Column Name="UWI" Type="System.String" DbType="NVarChar(20)" CanBeNull="true" />
+      <Column Name="API" Type="System.String" DbType="NVarChar(20)" CanBeNull="true" />
+      <Column Name="County" Type="System.String" DbType="NVarChar(30)" CanBeNull="true" />
+      <Column Name="Province" Type="System.String" DbType="NVarChar(30)" CanBeNull="true" />
+      <Column Name="Location" Type="System.String" DbType="NVarChar(30)" CanBeNull="true" />
+      <Column Name="OffShore" Type="System.Boolean" DbType="Bit" CanBeNull="true" />
+      <Column Name="AFE_Amount" Type="System.Decimal" DbType="Money" CanBeNull="true" />
+      <Column Name="Project_ID" Type="System.Guid" DbType="UniqueIdentifier" CanBeNull="true" />
+      <Column Name="Slot_ID" Type="System.Guid" DbType="UniqueIdentifier" CanBeNull="true" />
+      <Association Name="Well_Table_Well_User_Sec" Member="Well_User_Secs" ThisKey="Seq" OtherKey="Well_ID" Type="Well_User_Sec" />
+      <Association Name="Well_Table_Well_Diary_Table" Member="Well_Diary_Tables" ThisKey="Seq" OtherKey="WellID" Type="Well_Diary_Table" />
+      <Association Name="Well_Table_tblSideTrack" Member="tblSideTracks" ThisKey="Seq" OtherKey="WellID" Type="tblSideTrack" />
+    </Type>
+  </Table>
+  <Table Name="dbo.Well_User_Sec" Member="Well_User_Secs">
+    <Type Name="Well_User_Sec">
+      <Column Name="Well_User_ID" Type="System.Guid" DbType="UniqueIdentifier NOT NULL" IsPrimaryKey="true" CanBeNull="false" />
+      <Column Name="Well_ID" Type="System.Guid" DbType="UniqueIdentifier" CanBeNull="true" />
+      <Column Name="Sec_User" Type="System.Guid" DbType="UniqueIdentifier" CanBeNull="true" />
+      <Column Name="Read_Access" Type="System.Int32" DbType="Int" CanBeNull="true" />
+      <Column Name="Write_Access" Type="System.Int32" DbType="Int" CanBeNull="true" />
+      <Column Name="RowCheckSum" Type="System.Int32" DbType="Int" CanBeNull="true" />
+      <Association Name="Well_Table_Well_User_Sec" Member="Well_Table" ThisKey="Well_ID" OtherKey="Seq" Type="Well_Table" IsForeignKey="true" />
+      <Association Name="tblSecurity_User_Well_User_Sec" Member="tblSecurity_User" ThisKey="Sec_User" OtherKey="Sec_User" Type="tblSecurity_User" IsForeignKey="true" />
+    </Type>
+  </Table>
+  <Table Name="dbo.Well_Formation_Tops_Table" Member="Well_Formation_Tops_Tables">
+    <Type Name="Well_Formation_Tops_Table">
+      <Column Name="FTAuto" Type="System.Guid" DbType="UniqueIdentifier NOT NULL" IsPrimaryKey="true" CanBeNull="false" />
+      <Column Name="HoleId" Type="System.Guid" DbType="UniqueIdentifier NOT NULL" CanBeNull="false" />
+      <Column Name="UserSetID" Type="System.Int32" DbType="Int NOT NULL" CanBeNull="false" />
+      <Column Name="Seq" Type="System.Int32" DbType="Int" CanBeNull="true" />
+      <Column Name="BasinID" Type="System.Int32" DbType="Int" CanBeNull="true" />
+      <Column Name="FmAge" Type="System.String" DbType="NVarChar(50)" CanBeNull="true" />
+      <Column Name="TWT" Type="System.Double" DbType="Float" CanBeNull="true" />
+      <Column Name="SeismicEvent" Type="System.String" DbType="NVarChar(50)" CanBeNull="true" />
+      <Column Name="FormationID" Type="System.Int32" DbType="Int" CanBeNull="true" />
+      <Column Name="Depth_Prognosis_MD" Type="System.Double" DbType="Float" CanBeNull="true" />
+      <Column Name="Depth_Prognosis_TVD" Type="System.Double" DbType="Float" CanBeNull="true" />
+      <Column Name="Actual_Prognosis_MD" Type="System.Double" DbType="Float" CanBeNull="true" />
+      <Column Name="Actual_Prognosis_TVD" Type="System.Double" DbType="Float" CanBeNull="true" />
+      <Column Name="ThicknessTVT" Type="System.Double" DbType="Float" CanBeNull="true" />
+      <Column Name="ThicknessMD" Type="System.Double" DbType="Float" CanBeNull="true" />
+      <Column Name="Picks_Based_On" Type="System.String" DbType="NVarChar(50)" CanBeNull="true" />
+      <Column Name="Comments" Type="System.String" DbType="NText" CanBeNull="true" UpdateCheck="Never" />
+      <Column Name="ShowFormationLabel" Type="System.Double" DbType="Float" CanBeNull="true" />
+      <Column Name="ShowDepthLine" Type="System.Double" DbType="Float" CanBeNull="true" />
+      <Association Name="tblSideTrack_Well_Formation_Tops_Table" Member="tblSideTrack" ThisKey="HoleId" OtherKey="HoleID" Type="tblSideTrack" IsForeignKey="true" />
+    </Type>
+  </Table>
+  <Table Name="dbo.Well_Diary_Table" Member="Well_Diary_Tables">
+    <Type Name="Well_Diary_Table">
+      <Column Name="WDAuto" Type="System.Guid" DbType="UniqueIdentifier NOT NULL" IsPrimaryKey="true" CanBeNull="false" />
+      <Column Name="WellID" Type="System.Guid" DbType="UniqueIdentifier NOT NULL" CanBeNull="false" />
+      <Column Name="Dates" Type="System.DateTime" DbType="DateTime" CanBeNull="true" />
+      <Column Name="Event_Time" Type="System.DateTime" DbType="DateTime" CanBeNull="true" />
+      <Column Name="Event_Description" Type="System.String" DbType="NText" CanBeNull="true" UpdateCheck="Never" />
+      <Association Name="Well_Table_Well_Diary_Table" Member="Well_Table" ThisKey="WellID" OtherKey="Seq" Type="Well_Table" IsForeignKey="true" />
+    </Type>
+  </Table>
+  <Table Name="dbo.tblSecurity_User" Member="tblSecurity_Users">
+    <Type Name="tblSecurity_User">
+      <Column Name="Sec_User" Type="System.Guid" DbType="UniqueIdentifier NOT NULL" IsPrimaryKey="true" CanBeNull="false" />
+      <Column Name="Sec_Type" Type="System.String" DbType="NVarChar(20) NOT NULL" CanBeNull="false" />
+      <Column Name="sec_DateCreated" Type="System.DateTime" DbType="DateTime" CanBeNull="true" />
+      <Column Name="sec_UserName" Type="System.String" DbType="NVarChar(16)" CanBeNull="true" />
+      <Column Name="sec_Level" Type="System.Int32" DbType="Int" CanBeNull="true" />
+      <Column Name="sec_Password" Type="System.String" DbType="NVarChar(8)" CanBeNull="true" />
+      <Column Name="sec_Remarks" Type="System.String" DbType="NVarChar(50)" CanBeNull="true" />
+      <Column Name="sec_ADUsers" Type="System.String" DbType="NText" CanBeNull="true" UpdateCheck="Never" />
+      <Column Name="sec_Access" Type="System.Int32" DbType="Int" CanBeNull="true" />
+      <Column Name="sec_RowCheckSum" Type="System.Int32" DbType="Int" CanBeNull="true" />
+      <Association Name="tblSecurity_User_Well_User_Sec" Member="Well_User_Secs" ThisKey="Sec_User" OtherKey="Sec_User" Type="Well_User_Sec" />
+    </Type>
+  </Table>
+  <Table Name="dbo.tbl_Unit_Conversions" Member="tbl_Unit_Conversions">
+    <Type Name="tbl_Unit_Conversion">
+      <Column Name="TableName" Type="System.String" DbType="NVarChar(50) NOT NULL" IsPrimaryKey="true" CanBeNull="false" />
+      <Column Name="FieldName" Type="System.String" DbType="NVarChar(50) NOT NULL" IsPrimaryKey="true" CanBeNull="false" />
+      <Column Name="InternalUnits_Id" Type="System.Int32" DbType="Int" CanBeNull="true" />
+      <Column Name="MetricUnits_Id" Type="System.Int32" DbType="Int" CanBeNull="true" />
+      <Column Name="ImperialUnits_Id" Type="System.Int32" DbType="Int" CanBeNull="true" />
+      <Column Name="API_Units_Id" Type="System.Int32" DbType="Int" CanBeNull="true" />
+      <Column Name="CustomUnits_Id" Type="System.Int32" DbType="Int" CanBeNull="true" />
+      <Column Name="Unit_Cat_Id" Type="System.Int32" DbType="Int" CanBeNull="true" />
+      <Column Name="HasNoUnits" Type="System.Boolean" DbType="Bit NOT NULL" CanBeNull="false" />
+    </Type>
+  </Table>
+  <Table Name="dbo.LU_Units" Member="LU_Units">
+    <Type Name="LU_Unit">
+      <Column Name="LU_Id" Type="System.Int32" DbType="Int NOT NULL" IsPrimaryKey="true" CanBeNull="false" />
+      <Column Name="Unit_Id" Type="System.Int32" DbType="Int" CanBeNull="true" />
+      <Column Name="Unit_Cat_Id" Type="System.Int32" DbType="Int" CanBeNull="true" />
+      <Column Name="Unit_Name" Type="System.String" DbType="NVarChar(50)" CanBeNull="true" />
+      <Column Name="Unit_LongName" Type="System.String" DbType="NVarChar(50)" CanBeNull="true" />
+      <Column Name="SI_Flag" Type="System.Boolean" DbType="Bit NOT NULL" CanBeNull="false" />
+      <Association Name="LU_Unit_Category_LU_Unit" Member="LU_Unit_Category" ThisKey="Unit_Cat_Id" OtherKey="Unit_Cat_Id" Type="LU_Unit_Category" IsForeignKey="true" />
+      <Association Name="Posc_Conv_LU_Unit" Member="Posc_Conv" ThisKey="Unit_Id" OtherKey="Unit_Id" Type="Posc_Conv" IsForeignKey="true" />
+    </Type>
+  </Table>
+  <Table Name="dbo.LU_Unit_Categories" Member="LU_Unit_Categories">
+    <Type Name="LU_Unit_Category">
+      <Column Name="Unit_Cat_Id" Type="System.Int32" DbType="Int NOT NULL" IsPrimaryKey="true" CanBeNull="false" />
+      <Column Name="Unit_Cat_Name" Type="System.String" DbType="NVarChar(50)" CanBeNull="true" />
+      <Association Name="LU_Unit_Category_LU_Unit" Member="LU_Units" ThisKey="Unit_Cat_Id" OtherKey="Unit_Cat_Id" Type="LU_Unit" />
+    </Type>
+  </Table>
+  <Table Name="dbo.Posc_Conv" Member="Posc_Convs">
+    <Type Name="Posc_Conv">
+      <Column Name="ref_customary_unit_of_measure" Type="System.String" DbType="NVarChar(255)" CanBeNull="true" />
+      <Column Name="ref_si_unit_of_measure" Type="System.String" DbType="NVarChar(255)" CanBeNull="true" />
+      <Column Name="factor_a" Type="System.Double" DbType="Float" CanBeNull="true" />
+      <Column Name="factor_b" Type="System.Double" DbType="Float" CanBeNull="true" />
+      <Column Name="factor_c" Type="System.Double" DbType="Float" CanBeNull="true" />
+      <Column Name="factor_d" Type="System.Double" DbType="Float" CanBeNull="true" />
+      <Column Name="Unit_Id" Type="System.Int32" DbType="Int NOT NULL" IsPrimaryKey="true" CanBeNull="false" />
+      <Association Name="Posc_Conv_LU_Unit" Member="LU_Units" ThisKey="Unit_Id" OtherKey="Unit_Id" Type="LU_Unit" />
+    </Type>
+  </Table>
+  <Table Name="dbo.tblSideTrack" Member="tblSideTracks">
+    <Type Name="tblSideTrack">
+      <Column Name="HoleID" Type="System.Guid" DbType="UniqueIdentifier NOT NULL" IsPrimaryKey="true" CanBeNull="false" />
+      <Column Name="WellID" Type="System.Guid" DbType="UniqueIdentifier NOT NULL" CanBeNull="false" />
+      <Column Name="ParentHoleId" Type="System.Guid" DbType="UniqueIdentifier" CanBeNull="true" />
+      <Column Name="Sidetrack" Type="System.Boolean" DbType="Bit NOT NULL" CanBeNull="false" />
+      <Column Name="ko_depth" Type="System.Double" DbType="Float" CanBeNull="true" />
+      <Column Name="ko_tvd" Type="System.Double" DbType="Float" CanBeNull="true" />
+      <Column Name="ko_date" Type="System.DateTime" DbType="DateTime" CanBeNull="true" />
+      <Column Name="td_drillermd" Type="System.Double" DbType="Float" CanBeNull="true" />
+      <Column Name="td_loggermd" Type="System.Double" DbType="Float" CanBeNull="true" />
+      <Column Name="td_drillertvdrt" Type="System.Double" DbType="Float" CanBeNull="true" />
+      <Column Name="td_datetime" Type="System.DateTime" DbType="DateTime" CanBeNull="true" />
+      <Column Name="datecreated" Type="System.DateTime" DbType="DateTime" CanBeNull="true" />
+      <Column Name="lastupdated" Type="System.DateTime" DbType="DateTime" CanBeNull="true" />
+      <Column Name="Maint_User" Type="System.String" DbType="Char(32)" CanBeNull="true" />
+      <Column Name="Maint_Timestamp" Type="System.DateTime" DbType="DateTime" CanBeNull="true" />
+      <Column Name="Maint_Source" Type="System.String" DbType="Char(16)" CanBeNull="true" />
+      <Column Name="Seq" Type="System.Int32" DbType="Int" CanBeNull="true" />
+      <Column Name="HoleTypeID" Type="System.Guid" DbType="UniqueIdentifier" CanBeNull="true" />
+      <Column Name="Planned_TD_MDRT" Type="System.Double" DbType="Float" CanBeNull="true" />
+      <Column Name="Planned_TD_TVDSS" Type="System.Double" DbType="Float" CanBeNull="true" />
+      <Column Name="PostDrill_TD_MDRT" Type="System.Double" DbType="Float" CanBeNull="true" />
+      <Column Name="PostDrill_TD_TVDSS" Type="System.Double" DbType="Float" CanBeNull="true" />
+      <Column Name="Primary_Objective" Type="System.String" DbType="NVarChar(100)" CanBeNull="true" />
+      <Column Name="Secondary_Objective" Type="System.String" DbType="NVarChar(100)" CanBeNull="true" />
+      <Column Name="Seismic_Ref" Type="System.String" DbType="NVarChar(50)" CanBeNull="true" />
+      <Column Name="Lat_Deg" Type="System.Int32" DbType="Int" CanBeNull="true" />
+      <Column Name="Lat_Min" Type="System.Int32" DbType="Int" CanBeNull="true" />
+      <Column Name="Lat_Sec" Type="System.Double" DbType="Float" CanBeNull="true" />
+      <Column Name="Long_Deg" Type="System.Int32" DbType="Int" CanBeNull="true" />
+      <Column Name="Long_Min" Type="System.Int32" DbType="Int" CanBeNull="true" />
+      <Column Name="Long_Sec" Type="System.Double" DbType="Float" CanBeNull="true" />
+      <Column Name="DateTDReached" Type="System.DateTime" DbType="DateTime" CanBeNull="true" />
+      <Column Name="PlayType" Type="System.String" DbType="NVarChar(50)" CanBeNull="true" />
+      <Column Name="StatusID" Type="System.Guid" DbType="UniqueIdentifier" CanBeNull="true" />
+      <Column Name="Easting" Type="System.Double" DbType="Float" CanBeNull="true" />
+      <Column Name="Northing" Type="System.Double" DbType="Float" CanBeNull="true" />
+      <Column Name="PurposeID" Type="System.Guid" DbType="UniqueIdentifier" CanBeNull="true" />
+      <Column Name="Plugback_TD_MD" Type="System.Double" DbType="Float" CanBeNull="true" />
+      <Column Name="UWI" Type="System.String" DbType="NVarChar(20)" CanBeNull="true" />
+      <Column Name="WellType" Type="System.String" DbType="NVarChar(50)" CanBeNull="true" />
+      <Association Name="tblSideTrack_Well_Formation_Tops_Table" Member="Well_Formation_Tops_Tables" ThisKey="HoleID" OtherKey="HoleId" Type="Well_Formation_Tops_Table" />
+      <Association Name="tblSideTrack_Morning_Report_Table" Member="Morning_Report_Tables" ThisKey="HoleID" OtherKey="HoleID" Type="Morning_Report_Table" />
+      <Association Name="tblSideTrack_BitRunData" Member="BitRunDatas" ThisKey="HoleID" OtherKey="Hole_ID" Type="BitRunData" />
+      <Association Name="Well_Table_tblSideTrack" Member="Well_Table" ThisKey="WellID" OtherKey="Seq" Type="Well_Table" IsForeignKey="true" />
+    </Type>
+  </Table>
+  <Table Name="dbo.Morning_Report_Table" Member="Morning_Report_Tables">
+    <Type Name="Morning_Report_Table">
+      <Column Name="MRAuto" Type="System.Guid" DbType="UniqueIdentifier NOT NULL" IsPrimaryKey="true" CanBeNull="false" />
+      <Column Name="HoleID" Type="System.Guid" DbType="UniqueIdentifier NOT NULL" CanBeNull="false" />
+      <Column Name="Seq" Type="System.Int32" DbType="Int" CanBeNull="true" />
+      <Column Name="Report_Date" Type="System.DateTime" DbType="DateTime" CanBeNull="true" />
+      <Column Name="Report_Number" Type="System.Double" DbType="Float" CanBeNull="true" />
+      <Column Name="Midnight_Depth" Type="System.Double" DbType="Float" CanBeNull="true" />
+      <Column Name="Midnight_TVDRT" Type="System.Double" DbType="Float" CanBeNull="true" />
+      <Column Name="Six_am_Depth" Type="System.Double" DbType="Float" CanBeNull="true" />
+      <Column Name="Lag_Depth" Type="System.Double" DbType="Float" CanBeNull="true" />
+      <Column Name="Bit_Size" Type="System.Double" DbType="Float" CanBeNull="true" />
+      <Column Name="Daily_Cost" Type="System.Decimal" DbType="Money" CanBeNull="true" />
+      <Column Name="Current_TVD" Type="System.Double" DbType="Float" CanBeNull="true" />
+      <Column Name="Mud_Type" Type="System.String" DbType="NVarChar(50)" CanBeNull="true" />
+      <Column Name="Pore_Pressure" Type="System.Double" DbType="Float" CanBeNull="true" />
+      <Column Name="Dxc" Type="System.String" DbType="NVarChar(25)" CanBeNull="true" />
+      <Column Name="ECD_Shoe" Type="System.Double" DbType="Float" CanBeNull="true" />
+      <Column Name="ECD_TD" Type="System.Double" DbType="Float" CanBeNull="true" />
+      <Column Name="Current_Operation" Type="System.String" DbType="NText" CanBeNull="true" UpdateCheck="Never" />
+      <Column Name="H24_Plan" Type="System.String" DbType="NText" CanBeNull="true" UpdateCheck="Never" />
+      <Column Name="H24_Summary" Type="System.String" DbType="NText" CanBeNull="true" UpdateCheck="Never" />
+      <Column Name="Mudlogging" Type="System.String" DbType="NText" CanBeNull="true" UpdateCheck="Never" />
+      <Column Name="Remarks" Type="System.String" DbType="NText" CanBeNull="true" UpdateCheck="Never" />
+      <Column Name="Calcimetry" Type="System.String" DbType="NText" CanBeNull="true" UpdateCheck="Never" />
+      <Column Name="MWD_Data" Type="System.String" DbType="NText" CanBeNull="true" UpdateCheck="Never" />
+      <Column Name="Sample_Data" Type="System.String" DbType="NText" CanBeNull="true" UpdateCheck="Never" />
+      <Column Name="Formation_Pressure" Type="System.String" DbType="NText" CanBeNull="true" UpdateCheck="Never" />
+      <Column Name="Wireline_Data" Type="System.String" DbType="NText" CanBeNull="true" UpdateCheck="Never" />
+      <Column Name="Type" Type="System.Char" DbType="NVarChar(1)" CanBeNull="true" />
+      <Column Name="Mud_Weight" Type="System.Double" DbType="Float" CanBeNull="true" />
+      <Column Name="Viscosity" Type="System.Double" DbType="Float" CanBeNull="true" />
+      <Column Name="Fluid_Loss" Type="System.Double" DbType="Float" CanBeNull="true" />
+      <Column Name="PV" Type="System.Double" DbType="Float" CanBeNull="true" />
+      <Column Name="YP" Type="System.Double" DbType="Float" CanBeNull="true" />
+      <Column Name="Solids_pc" Type="System.Double" DbType="Float" CanBeNull="true" />
+      <Column Name="pH" Type="System.Double" DbType="Float" CanBeNull="true" />
+      <Column Name="Chlorides" Type="System.Double" DbType="Float" CanBeNull="true" />
+      <Column Name="KCL_pc" Type="System.Double" DbType="Float" CanBeNull="true" />
+      <Column Name="HGS_pc_or_ppb" Type="System.Double" DbType="Float" CanBeNull="true" />
+      <Column Name="Oil_pc" Type="System.Double" DbType="Float" CanBeNull="true" />
+      <Column Name="Water_pc" Type="System.Double" DbType="Float" CanBeNull="true" />
+      <Column Name="Electrical_Stability" Type="System.Double" DbType="Float" CanBeNull="true" />
+      <Column Name="Ester_Water_Ratio" Type="System.String" DbType="NVarChar(25)" CanBeNull="true" />
+      <Column Name="Water_Phase_Sal" Type="System.Double" DbType="Float" CanBeNull="true" />
+      <Column Name="WP_CaCl2" Type="System.Double" DbType="Float" CanBeNull="true" />
+      <Column Name="Hot_Mud_Weight" Type="System.Double" DbType="Float" CanBeNull="true" />
+      <Column Name="LastSurveyDepth" Type="System.Double" DbType="Float" CanBeNull="true" />
+      <Column Name="LastSurveyIncLination" Type="System.Double" DbType="Float" CanBeNull="true" />
+      <Column Name="LastSurveyAzimuth" Type="System.Double" DbType="Float" CanBeNull="true" />
+      <Column Name="HTHP_Flag" Type="System.Boolean" DbType="Bit" CanBeNull="true" />
+      <Association Name="tblSideTrack_Morning_Report_Table" Member="tblSideTrack" ThisKey="HoleID" OtherKey="HoleID" Type="tblSideTrack" IsForeignKey="true" />
+    </Type>
+  </Table>
+  <Table Name="dbo.BitRunData" Member="BitRunDatas">
+    <Type Name="BitRunData">
+      <Column Name="BitRun_ID" Type="System.Guid" DbType="UniqueIdentifier NOT NULL" IsPrimaryKey="true" CanBeNull="false" />
+      <Column Name="Well_ID" Type="System.Guid" DbType="UniqueIdentifier NOT NULL" CanBeNull="false" />
+      <Column Name="Hole_ID" Type="System.Guid" DbType="UniqueIdentifier NOT NULL" CanBeNull="false" />
+      <Column Name="SeqNo" Type="System.Data.Linq.Binary" DbType="rowversion" CanBeNull="true" IsVersion="true" />
+      <Column Name="BitRunNo" Type="System.String" DbType="NVarChar(10)" CanBeNull="true" />
+      <Column Name="BitSize" Type="System.Double" DbType="Float" CanBeNull="true" />
+      <Column Name="DateIn" Type="System.DateTime" DbType="DateTime" CanBeNull="true" />
+      <Column Name="DateOut" Type="System.DateTime" DbType="DateTime" CanBeNull="true" />
+      <Column Name="BitName" Type="System.String" DbType="NVarChar(50)" CanBeNull="true" />
+      <Column Name="BitMaker" Type="System.String" DbType="NVarChar(75)" CanBeNull="true" />
+      <Column Name="BitCode" Type="System.String" DbType="NVarChar(50)" CanBeNull="true" />
+      <Column Name="BitType" Type="System.String" DbType="NVarChar(50)" CanBeNull="true" />
+      <Column Name="DepthIn" Type="System.Double" DbType="Float" CanBeNull="true" />
+      <Column Name="DepthOut" Type="System.Double" DbType="Float" CanBeNull="true" />
+      <Column Name="No_Jets" Type="System.Int16" DbType="SmallInt" CanBeNull="true" />
+      <Column Name="Min_ROP" Type="System.Double" DbType="Float" CanBeNull="true" />
+      <Column Name="Max_ROP" Type="System.Double" DbType="Float" CanBeNull="true" />
+      <Column Name="Avg_ROP" Type="System.Double" DbType="Float" CanBeNull="true" />
+      <Column Name="Min_WOB" Type="System.Double" DbType="Float" CanBeNull="true" />
+      <Column Name="Max_WOB" Type="System.Double" DbType="Float" CanBeNull="true" />
+      <Column Name="Avg_WOB" Type="System.Double" DbType="Float" CanBeNull="true" />
+      <Column Name="Min_Torq" Type="System.Double" DbType="Float" CanBeNull="true" />
+      <Column Name="Max_Torq" Type="System.Double" DbType="Float" CanBeNull="true" />
+      <Column Name="Avg_Torq" Type="System.Double" DbType="Float" CanBeNull="true" />
+      <Column Name="Min_FlowRate" Type="System.Double" DbType="Float" CanBeNull="true" />
+      <Column Name="Max_FlowRate" Type="System.Double" DbType="Float" CanBeNull="true" />
+      <Column Name="Avg_FlowRate" Type="System.Double" DbType="Float" CanBeNull="true" />
+      <Column Name="Min_SPP" Type="System.Double" DbType="Float" CanBeNull="true" />
+      <Column Name="Max_SPP" Type="System.Double" DbType="Float" CanBeNull="true" />
+      <Column Name="Avg_SPP" Type="System.Double" DbType="Float" CanBeNull="true" />
+      <Column Name="IADC_BitGrade" Type="System.String" DbType="NVarChar(100)" CanBeNull="true" />
+      <Column Name="Comments" Type="System.String" DbType="NText" CanBeNull="true" />
+      <Column Name="DateCreated" Type="System.DateTime" DbType="DateTime" CanBeNull="true" />
+      <Column Name="CreatedBy" Type="System.Guid" DbType="UniqueIdentifier" CanBeNull="true" />
+      <Column Name="DateEdited" Type="System.DateTime" DbType="DateTime" CanBeNull="true" />
+      <Column Name="EditedBy" Type="System.Guid" DbType="UniqueIdentifier" CanBeNull="true" />
+      <Association Name="tblSideTrack_BitRunData" Member="tblSideTrack" ThisKey="Hole_ID" OtherKey="HoleID" Type="tblSideTrack" IsForeignKey="true" />
+    </Type>
+  </Table>
+</Database>

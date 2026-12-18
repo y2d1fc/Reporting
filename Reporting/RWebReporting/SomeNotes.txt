@@ -1,0 +1,253 @@
+﻿From the Do Merge Routine
+'If 1 = 2 Then
+            '    Dim rowData As Byte()
+            '    txControl.Selection.Save(rowData, TXTextControl.BinaryStreamType.WordprocessingML)
+            '    txControl.Selection.Save("C:\Users\jmagee\Documents\FileFormats\baseLine.zip", TXTextControl.StreamType.WordprocessingML)
+
+
+            'End If
+
+
+            'Debug.Print(txControl.Selection.Start)
+
+            'Dim tbl As Table
+            'For Each t As Table In txControl.Tables
+            '    tbl = t
+            '    Exit For
+            'Next
+
+            'txControl.Selection.Start = tbl.Cells.GetItem(2, 1).Start - 1
+
+            'tbl.Select()
+
+            'Dim rowData As Byte()
+            'txControl.Selection.Save(rowData, TXTextControl.BinaryStreamType.InternalUnicodeFormat)
+
+
+
+            'txControl.Selection.Start = tbl.Cells.GetItem(2, 1).Start + tbl.Cells.GetItem(2, 1).Length
+            'txControl.Selection.Length = 0
+            'txControl.Selection.Load(rowData, TXTextControl.BinaryStreamType.InternalUnicodeFormat)
+
+
+
+
+
+            ' Exit Sub
+
+
+			  'write to file 
+            'TODO Remove this
+            'txControl.Selection.Save("C:\Users\jmagee\Documents\FileFormats\error.zip", TXTextControl.StreamType.WordprocessingML)
+
+			 Private Sub inMemoryTableCreationORiginal(ByVal curTable As Table, ByVal mergeTbl As MergeTable, ByVal dataTbl As DataTable, ByVal rows As DataRow())
+            txControl.Selection.Length = 0
+
+            curTable.Select()
+            'Save as WordML
+            Dim rowData As Byte()
+            txControl.Selection.Save(rowData, TXTextControl.BinaryStreamType.WordprocessingML)
+            txControl.Selection.Length = 0
+
+            'Write to Memory
+            Dim wordMLStream As New System.IO.MemoryStream()
+            wordMLStream.Write(rowData, 0, rowData.Length)
+            wordMLStream.Position = 0
+
+            'Open as a Package
+            Dim wordMLPackage As System.IO.Packaging.Package = System.IO.Packaging.Package.Open(wordMLStream, System.IO.FileMode.Open, System.IO.FileAccess.ReadWrite)
+            Dim wordXMLlPart As System.IO.Packaging.PackagePart = wordMLPackage.GetPart(New Uri("/word/document.xml", UriKind.Relative))
+
+            Dim wordMLXMLDoc As New System.Xml.XmlDocument
+
+            wordMLXMLDoc.Load(wordXMLlPart.GetStream)
+            Dim tblNd As System.Xml.XmlNode
+            Dim copyNd As System.Xml.XmlNode
+            Dim detailNd As System.Xml.XmlNode
+            Dim dupnd As System.Xml.XmlNode
+            Dim dupDetailnd As System.Xml.XmlNode
+            Dim GroupingTable As Boolean = False
+
+            tblNd = wordMLXMLDoc.ChildNodes(1).ChildNodes(0).ChildNodes(0)
+            copyNd = tblNd.ChildNodes(2)
+
+
+            'when a grouped table get a link to the details row node
+            If curTable.Rows.Count = 2 Then
+                GroupingTable = True
+                detailNd = tblNd.ChildNodes(3)
+            End If
+
+            Dim createGroupRow As Boolean = False
+            Dim groupRowValueCheckString As String = String.Empty
+
+            If rows.Length > 0 Then
+                For r As Integer = 0 To rows.Length - 1
+                    'skip the first row
+                    If r = 0 Then
+                        'set the initial group value
+                        'get the possible fields that have been set in the repeating table
+                        'copy the document row
+                        If GroupingTable Then
+                            If mergeTbl.GroupFieldList IsNot Nothing AndAlso mergeTbl.GroupFieldList.Count > 0 Then
+                                Dim fieldDef As FieldDefinition
+                                For Each mf As MergeFieldItem In mergeTbl.GroupFieldList
+                                    fieldDef = mf.FieldItemDef
+
+                                    'if the document table contains the field replace it
+                                    Dim searchStr As String = String.Format("&lt;&lt;{0}&gt;&gt;", fieldDef.ColumnName)
+                                    If copyNd.InnerXml.IndexOf(searchStr) <> -1 Then
+                                        'get the group fields value
+                                        groupRowValueCheckString += GetFormattedTableValue(fieldDef, dataTbl, rows(r))
+                                    End If
+                                Next
+                            End If
+                        End If
+                    Else
+                        'determine if we need a group row
+                        'copy the document row
+                        If Not GroupingTable Then
+                            dupnd = copyNd.CloneNode(True)
+
+                            'get the possible fields that have been set in the repeating table
+                            If mergeTbl.GroupFieldList IsNot Nothing AndAlso mergeTbl.GroupFieldList.Count > 0 Then
+                                Dim fieldDef As FieldDefinition
+                                For Each mf As MergeFieldItem In mergeTbl.GroupFieldList
+                                    fieldDef = mf.FieldItemDef
+
+                                    'if the document table contains the field replace it
+                                    Dim searchStr As String = String.Format("&lt;&lt;{0}&gt;&gt;", fieldDef.ColumnName)
+                                    If dupnd.InnerXml.IndexOf(searchStr) <> -1 Then
+                                        'get the value and do replacement
+                                        Dim replacementValue As String = GetFormattedTableValue(fieldDef, dataTbl, rows(r))
+                                        dupnd.InnerXml = dupnd.InnerXml.Replace(searchStr, replacementValue)
+                                    End If
+                                Next
+                            End If
+                            'add the row
+                            'either going to add a group row and a details row, or if the grouping has not changed then just copy the details row
+                            tblNd.AppendChild(dupnd)
+
+                        Else
+
+                            Dim newGroupValueCheck As String = String.Empty
+                            dupnd = copyNd.CloneNode(True)
+                            dupDetailnd = detailNd.CloneNode(True)
+
+                            'check if the group value changed
+                            If mergeTbl.GroupFieldList IsNot Nothing AndAlso mergeTbl.GroupFieldList.Count > 0 Then
+                                Dim fieldDef As FieldDefinition
+                                newGroupValueCheck = String.Empty
+                                For Each mf As MergeFieldItem In mergeTbl.GroupFieldList
+                                    fieldDef = mf.FieldItemDef
+
+                                    'if the document table contains the field replace it
+                                    Dim searchStr As String = String.Format("&lt;&lt;{0}&gt;&gt;", fieldDef.ColumnName)
+                                    If dupnd.InnerXml.IndexOf(searchStr) <> -1 Then
+                                        'get the value and do replacement
+                                        Dim replacementValue As String = GetFormattedTableValue(fieldDef, dataTbl, rows(r))
+                                        newGroupValueCheck += replacementValue
+                                        dupnd.InnerXml = dupnd.InnerXml.Replace(searchStr, replacementValue)
+                                    End If
+                                    If dupDetailnd.InnerXml.IndexOf(searchStr) <> -1 Then
+                                        'get the value and do replacement
+                                        Dim replacementValue As String = GetFormattedTableValue(fieldDef, dataTbl, rows(r))
+                                        dupDetailnd.InnerXml = dupDetailnd.InnerXml.Replace(searchStr, replacementValue)
+                                    End If
+
+                                Next
+                            End If
+                            If groupRowValueCheckString <> newGroupValueCheck Then
+                                groupRowValueCheckString = newGroupValueCheck
+                                tblNd.AppendChild(dupnd)
+                                tblNd.AppendChild(dupDetailnd)
+                            Else
+                                tblNd.AppendChild(dupDetailnd)
+                            End If
+
+
+                        End If
+
+                    End If
+                Next
+            End If
+
+            'remove the first node as this is not replaced in the document
+            tblNd.RemoveChild(copyNd)
+            If GroupingTable Then
+                tblNd.RemoveChild(detailNd)
+            End If
+
+            'For x As Integer = 1 To 5
+            '    dupnd = copyNd.CloneNode(True)
+            '    dupnd.InnerXml = dupnd.InnerXml.Replace("&lt;&lt;Family_Name&gt;&gt;", "Surname " & x.ToString)
+            '    tblNd.AppendChild(dupnd)
+            'Next
+
+
+            'put back into the package
+            Dim uc As New System.Text.UTF8Encoding
+            Dim xmlBytes = uc.GetBytes(wordMLXMLDoc.OuterXml.ToString)
+
+            wordXMLlPart.GetStream.Write(xmlBytes, 0, xmlBytes.Length)
+            wordMLPackage.Flush()
+
+            'load populated table back into the txTextControl
+            'set the insertionpoint to the end of the first table row
+            If GroupingTable Then
+
+                curTable.Rows.Add(TXTextControl.TableAddPosition.After, 1)
+
+                txControl.Selection.Start = curTable.Cells.GetItem(3, 1).Start - txControl.Selection.Start + curTable.Cells.GetItem(3, 1).Length
+                txControl.Selection.Start = txControl.Selection.Start + 1
+                txControl.Selection.Length = 0
+
+                'targetTable.Cells.GetItem(2, 1).Start(-txControl.Selection.Start + targetTable.Cells.GetItem(tableRowCount, tableColumnCount).Length)
+            Else
+                txControl.Selection.Start = curTable.Cells.GetItem(1, 1).Start - txControl.Selection.Start + curTable.Cells.GetItem(1, 1).Length
+                txControl.Selection.Length = 0
+            End If
+
+
+            'txControl.Selection.Start = curTable.Cells.GetItem(1, 1).Start - txControl.Selection.Start + curTable.Cells.GetItem(1, 1).Length
+            'txControl.Selection.Length = 0
+            txControl.Selection.Load(wordMLStream.ToArray, TXTextControl.StreamType.WordprocessingML)
+
+        End Sub
+
+
+'TODO should be handled by delete field
+                    'If e.TextField.Text.StartsWith("<<") Then
+                    '    If MessageBox.Show("Invalid data field, do you wish to delete it?", "R-Web Reporting", System.Windows.Forms.MessageBoxButtons.YesNoCancel) = MessageBoxResult.Yes Then
+                    '        txControl.TextFields.Remove(e.TextField)
+                    '    End If
+                    'End If
+
+					Function GroupBy(ByVal i_sGroupByColumn As String, ByVal i_sAggregateColumn As String, ByVal i_dSourceTable As DataTable) As DataTable
+
+            'getting distinct values for group column
+            Dim dv As New DataView(i_dSourceTable)
+
+            If String.IsNullOrEmpty(i_sAggregateColumn) Then
+                i_sAggregateColumn = i_sGroupByColumn
+            End If
+
+            'adding column for the row count
+            Dim dtGroup As DataTable = dv.ToTable(True, New String() {i_sGroupByColumn})
+
+            dtGroup.Columns.Add("Count", GetType(Integer))
+
+            'looping thru distinct values for the group, counting
+            For Each dr As DataRow In dtGroup.Rows
+                dr("Count") = i_dSourceTable.Compute("Count(" & i_sAggregateColumn & ")", i_sGroupByColumn & " = '" & dr(i_sGroupByColumn) & "'")
+            Next
+
+            'returning grouped/counted result
+            'http://codecorner.galanter.net/2009/04/20/group-by-and-aggregates-in-net-datatable/
+
+            'filtering sorting
+            'http://www.akadia.com/services/dotnet_filter_sort.html#Filtering%20and%20Sorting%20with%20the%20DataTable%20Select%20Method
+            'http://www.dotnetfunda.com/articles/article131.aspx
+            'http://bytes.com/topic/c-sharp/answers/473405-sort-datatable
+            Return dtGroup
+        End Function

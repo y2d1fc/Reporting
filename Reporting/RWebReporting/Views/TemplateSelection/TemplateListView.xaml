@@ -1,0 +1,101 @@
+﻿<UserControl x:Class="TemplateListView"
+             xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+             xmlns:r="clr-namespace:RWebReporting"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml" 
+             mc:Ignorable="d" xmlns:d="http://schemas.microsoft.com/expression/blend/2008" 
+             xmlns:System="clr-namespace:System;assembly=mscorlib"
+             xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006" d:DesignHeight="49" d:DesignWidth="289"
+             x:Name="TemplateListViewControl">
+
+    <UserControl.Resources>
+        <!--xmlns:wt="http://schemas.microsoft.com/wpf/2008/toolkit"-->
+        
+        <Style x:Key="GroupHeaderStyle" TargetType="{x:Type GroupItem}">
+            <Setter Property="Template">
+                <Setter.Value>
+                    <ControlTemplate TargetType="{x:Type GroupItem}">
+                        <Expander x:Name="exp" IsExpanded="{Binding ElementName=TemplateListViewControl, Path=DataContext.Expanded, UpdateSourceTrigger=PropertyChanged, Mode=OneTime}" Background="White" Foreground="Black">
+                            <Expander.Header>
+                                <TextBlock Text="{Binding Name}"/>
+                            </Expander.Header>
+                            <ItemsPresenter />
+                        </Expander>
+                    </ControlTemplate>
+                </Setter.Value>
+            </Setter>
+        </Style>
+
+        <!--<Style x:Key="Test" TargetType="{x:Type DataGrid}">
+            <Style.Resources>
+                <SolidColorBrush x:Key="{x:Static SystemColors.HighlightBrushKey}" Color="LightBlue" />
+                <SolidColorBrush x:Key="{x:Static SystemColors.ControlBrushKey}" Color="LightBlue" />
+            </Style.Resources>
+        </Style>-->
+    </UserControl.Resources>
+
+    <Grid >
+        <Grid.RowDefinitions>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="*"/>
+        </Grid.RowDefinitions>
+        <Grid.ColumnDefinitions>
+            <ColumnDefinition Width="*"/>
+        </Grid.ColumnDefinitions>  
+        
+        <TextBlock Grid.Row="0" Text="Select Template:" Margin="3" FontWeight="Bold" />
+        <DataGrid x:Name="dgTemplateList"
+                ItemsSource="{Binding FileCollection1, Mode=TwoWay}" 
+                Margin="3"
+                Grid.Row="1"
+                AutoGenerateColumns="False" SelectionMode="Single" CanUserResizeRows="False"   >
+            
+            <DataGrid.GroupStyle>
+                <GroupStyle ContainerStyle="{StaticResource GroupHeaderStyle}" >
+                    <GroupStyle.Panel>
+                        <ItemsPanelTemplate>
+                            <DataGridRowsPresenter/>
+                        </ItemsPanelTemplate>
+                    </GroupStyle.Panel>
+                </GroupStyle>
+            </DataGrid.GroupStyle>
+
+            <!--<DataGrid.Resources>
+                <SolidColorBrush x:Key="{x:Static SystemColors.InactiveSelectionHighlightBrushKey}" Color="DarkGray"/>
+            </DataGrid.Resources>-->
+            
+            <!--<DataGrid.CellStyle>
+                <Style Resources="{StaticResource Test}" />
+            </DataGrid.CellStyle>-->
+
+
+            <!--<DataGrid.Resources>
+                <Style TargetType="DataGridRow">
+                    <Style.Resources>
+                        <SolidColorBrush x:Key="{x:Static SystemColors.InactiveSelectionHighlightBrushKey}" Color="DarkGray"/>
+                    </Style.Resources>
+                </Style>
+            </DataGrid.Resources>-->
+
+            <!--<DataGrid.Resources>
+                <SolidColorBrush x:Key="{x:Static SystemColors.HighlightBrushKey}" Color="Red" />
+                <SolidColorBrush x:Key="{x:Static SystemColors.ControlBrushKey}" Color="Red"/>
+                <SolidColorBrush x:Key="{x:Static DataGrid.FocusBorderBrushKey}" Color="Red"/>
+                <SolidColorBrush x:Key="{x:Static SystemColors.InactiveSelectionHighlightBrushKey}" Color="DarkGray"/>
+                <SolidColorBrush x:Key="{x:Static DataGrid.FocusBorderBrushKey}" Color="Red"/>
+                <SolidColorBrush x:Key="{x:Static DataGrid.LostFocusBorderBrushKey}" Color="#FF000000"/>
+            </DataGrid.Resources>--> 
+            
+            <DataGrid.Columns>
+                <DataGridTextColumn Header="Name" Binding="{Binding Name}" Width="5*"/>
+                <DataGridTextColumn Header="Modified" Binding="{Binding Path=LastWriteTime, StringFormat='dd/MM/yyyy hh:mm:ss tt'}" Width="2.3*"/>
+                <DataGridTextColumn Header="Report Version" Binding="{Binding Path=ReportVersion}" Width="1.7*"/>
+                <DataGridTextColumn Header="Category" Binding="{Binding Path=Type}" Width="3*"/>
+            </DataGrid.Columns>
+            <DataGrid.ItemContainerStyle>
+                <Style TargetType="{x:Type DataGridRow}" >
+                    <Setter Property="IsSelected" Value="{Binding Path=IsSelected, Mode=TwoWay}"/>
+                </Style>
+            </DataGrid.ItemContainerStyle>
+        </DataGrid>
+    </Grid>
+</UserControl>

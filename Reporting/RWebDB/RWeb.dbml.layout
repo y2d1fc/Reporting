@@ -1,0 +1,141 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<ordesignerObjectsDiagram dslVersion="1.0.0.0" absoluteBounds="0, 0, 11, 27.25" name="RWeb">
+  <DataContextMoniker Name="/RWebDataContext" />
+  <nestedChildShapes>
+    <classShape Id="f479bb87-c817-4f68-bc97-f014cf852485" absoluteBounds="0.75, 5.875, 2, 12.539777018229167">
+      <DataClassMoniker Name="/RWebDataContext/Well_Table" />
+      <nestedChildShapes>
+        <elementListCompartment Id="da349402-cf9b-401a-bff2-1f86df90bb05" absoluteBounds="0.76499999999999968, 6.335, 1.9700000000000002, 11.979777018229166" name="DataPropertiesCompartment" titleTextColor="Black" itemTextColor="Black" />
+      </nestedChildShapes>
+    </classShape>
+    <classShape Id="bf6f7ea3-37d4-4400-86b4-7cc5bc01a9d3" absoluteBounds="3.5, 9.25, 2, 1.9631982421875023">
+      <DataClassMoniker Name="/RWebDataContext/Well_User_Sec" />
+      <nestedChildShapes>
+        <elementListCompartment Id="1f7dbd62-180c-4772-9348-202433f6eae1" absoluteBounds="3.5149999999999997, 9.71, 1.9700000000000002, 1.4031982421875" name="DataPropertiesCompartment" titleTextColor="Black" itemTextColor="Black" />
+      </nestedChildShapes>
+    </classShape>
+    <associationConnector edgePoints="[(2.75 : 10.2315991210938); (2.94791666666667 : 10.2315991210938 : JumpStart); (3.11458333333333 : 10.2315991210938 : JumpEnd); (3.16666666666667 : 10.2315991210938 : JumpStart); (3.33333333333333 : 10.2315991210938 : JumpEnd); (3.5 : 10.2315991210938)]" fixedFrom="NotFixed" fixedTo="NotFixed">
+      <AssociationMoniker Name="/RWebDataContext/Well_Table/Well_Table_Well_User_Sec" />
+      <nodes>
+        <classShapeMoniker Id="f479bb87-c817-4f68-bc97-f014cf852485" />
+        <classShapeMoniker Id="bf6f7ea3-37d4-4400-86b4-7cc5bc01a9d3" />
+      </nodes>
+    </associationConnector>
+    <classShape Id="b71a2eb8-10b2-41b6-87d3-5277ef02cfea" absoluteBounds="6.25, 8.5, 2, 4.4631168619791666">
+      <DataClassMoniker Name="/RWebDataContext/Well_Formation_Tops_Table" />
+      <nestedChildShapes>
+        <elementListCompartment Id="8f447d4f-bbf7-462a-a205-fa85a4ca1b63" absoluteBounds="6.265, 8.96, 1.9700000000000002, 3.903116861979167" name="DataPropertiesCompartment" titleTextColor="Black" itemTextColor="Black" />
+      </nestedChildShapes>
+    </classShape>
+    <classShape Id="371a3485-df42-4e13-ad90-015b783f00cb" absoluteBounds="3.5, 5.875, 2, 1.7708968098958309">
+      <DataClassMoniker Name="/RWebDataContext/Well_Diary_Table" />
+      <nestedChildShapes>
+        <elementListCompartment Id="386f0b05-c119-43b2-b187-bcf2f0098c91" absoluteBounds="3.5149999999999997, 6.3350000000000009, 1.9700000000000002, 1.2108968098958333" name="DataPropertiesCompartment" titleTextColor="Black" itemTextColor="Black" />
+      </nestedChildShapes>
+    </classShape>
+    <associationConnector edgePoints="[(2.75 : 12.1448885091146); (2.94791666666667 : 12.1448885091146 : JumpStart); (3.11458333333333 : 12.1448885091146 : JumpEnd); (3.25 : 12.1448885091146); (3.25 : 9.2322412109375); (4.625 : 9.2322412109375); (4.625 : 8.02089680989583); (4.9375005 : 8.02089680989583); (4.9375005 : 7.64589680989583)]" fixedFrom="NotFixed" fixedTo="Algorithm">
+      <AssociationMoniker Name="/RWebDataContext/Well_Table/Well_Table_Well_Diary_Table" />
+      <nodes>
+        <classShapeMoniker Id="f479bb87-c817-4f68-bc97-f014cf852485" />
+        <classShapeMoniker Id="371a3485-df42-4e13-ad90-015b783f00cb" />
+      </nodes>
+    </associationConnector>
+    <classShape Id="2261639b-93c4-4729-979f-0c06ba09e7bd" absoluteBounds="0.75, 1.875, 2, 2.7324039713541666">
+      <DataClassMoniker Name="/RWebDataContext/tblSecurity_User" />
+      <nestedChildShapes>
+        <elementListCompartment Id="d8d68432-01ba-4e15-9608-cbb35329c664" absoluteBounds="0.76499999999999968, 2.3350000000000009, 1.9700000000000002, 2.1724039713541665" name="DataPropertiesCompartment" titleTextColor="Black" itemTextColor="Black" />
+      </nestedChildShapes>
+    </classShape>
+    <associationConnector edgePoints="[(2.75 : 4.60740397135417); (3.125 : 4.98240397135417); (3.125 : 9.70954756054688); (3.16666666666667 : 9.70954756054688 : JumpStart); (3.33333333333333 : 9.70954756054688 : JumpEnd); (3.5 : 9.70954756054688)]" fixedFrom="NotFixed" fixedTo="NotFixed">
+      <AssociationMoniker Name="/RWebDataContext/tblSecurity_User/tblSecurity_User_Well_User_Sec" />
+      <nodes>
+        <classShapeMoniker Id="2261639b-93c4-4729-979f-0c06ba09e7bd" />
+        <classShapeMoniker Id="bf6f7ea3-37d4-4400-86b4-7cc5bc01a9d3" />
+      </nodes>
+    </associationConnector>
+    <classShape Id="38958383-58cf-47ad-8a08-29bbc98379c6" absoluteBounds="6.75, 3.75, 2, 2.5401025390625005">
+      <DataClassMoniker Name="/RWebDataContext/tbl_Unit_Conversion" />
+      <nestedChildShapes>
+        <elementListCompartment Id="cbbd012b-20f5-4ba7-a278-b3ad581c1040" absoluteBounds="6.7650000000000006, 4.21, 1.9700000000000002, 1.9801025390625" name="DataPropertiesCompartment" titleTextColor="Black" itemTextColor="Black" />
+      </nestedChildShapes>
+    </classShape>
+    <classShape Id="20d0ae46-b0ee-4d19-9dc8-859f6874bdea" absoluteBounds="6.5, 0.875, 2, 1.9631982421875005">
+      <DataClassMoniker Name="/RWebDataContext/LU_Unit" />
+      <nestedChildShapes>
+        <elementListCompartment Id="6b39d41d-b55d-4c97-a719-8d1355caf8f4" absoluteBounds="6.5150000000000006, 1.335, 1.9700000000000002, 1.4031982421875" name="DataPropertiesCompartment" titleTextColor="Black" itemTextColor="Black" />
+      </nestedChildShapes>
+    </classShape>
+    <classShape Id="d7bf12dc-3de7-41d1-9935-20a87c40681f" absoluteBounds="3.75, 1.25, 2, 1.1939925130208335">
+      <DataClassMoniker Name="/RWebDataContext/LU_Unit_Category" />
+      <nestedChildShapes>
+        <elementListCompartment Id="0323c83b-5c93-4c09-97fe-519150716f19" absoluteBounds="3.765, 1.71, 1.9700000000000002, 0.63399251302083326" name="DataPropertiesCompartment" titleTextColor="Black" itemTextColor="Black" />
+      </nestedChildShapes>
+    </classShape>
+    <associationConnector edgePoints="[(5.75 : 1.84699625651042); (6.5 : 1.84699625651042)]" fixedFrom="NotFixed" fixedTo="NotFixed">
+      <AssociationMoniker Name="/RWebDataContext/LU_Unit_Category/LU_Unit_Category_LU_Unit" />
+      <nodes>
+        <classShapeMoniker Id="d7bf12dc-3de7-41d1-9935-20a87c40681f" />
+        <classShapeMoniker Id="20d0ae46-b0ee-4d19-9dc8-859f6874bdea" />
+      </nodes>
+    </associationConnector>
+    <classShape Id="d8cf0119-0a63-407d-b971-b0c6241e4d9c" absoluteBounds="3.75, 24.875, 2, 2.1554996744791666">
+      <DataClassMoniker Name="/RWebDataContext/Posc_Conv" />
+      <nestedChildShapes>
+        <elementListCompartment Id="dbdbd9c0-af17-4976-971c-585163730cab" absoluteBounds="3.765, 25.335, 1.9700000000000002, 1.5954996744791665" name="DataPropertiesCompartment" titleTextColor="Black" itemTextColor="Black" />
+      </nestedChildShapes>
+    </classShape>
+    <associationConnector edgePoints="[(4.75 : 24.875); (4.75 : 20.6264469401042); (6 : 20.6264469401042); (6 : 2.37384924934896); (6.5 : 2.37384924934896)]" fixedFrom="NotFixed" fixedTo="NotFixed">
+      <AssociationMoniker Name="/RWebDataContext/Posc_Conv/Posc_Conv_LU_Unit" />
+      <nodes>
+        <classShapeMoniker Id="d8cf0119-0a63-407d-b971-b0c6241e4d9c" />
+        <classShapeMoniker Id="20d0ae46-b0ee-4d19-9dc8-859f6874bdea" />
+      </nodes>
+    </associationConnector>
+    <classShape Id="628af549-9a45-4e1f-982a-751642981ff9" absoluteBounds="3.5, 11.875, 2, 8.5014469401041666">
+      <DataClassMoniker Name="/RWebDataContext/tblSideTrack" />
+      <nestedChildShapes>
+        <elementListCompartment Id="9a5a14bb-c154-4a61-bc44-392f26a9b8f6" absoluteBounds="3.515, 12.335, 1.9700000000000002, 7.941446940104167" name="DataPropertiesCompartment" titleTextColor="Black" itemTextColor="Black" />
+      </nestedChildShapes>
+    </classShape>
+    <associationConnector edgePoints="[(5.5 : 12.4190584309896); (6.25 : 12.4190584309896)]" fixedFrom="NotFixed" fixedTo="NotFixed">
+      <AssociationMoniker Name="/RWebDataContext/tblSideTrack/tblSideTrack_Well_Formation_Tops_Table" />
+      <nodes>
+        <classShapeMoniker Id="628af549-9a45-4e1f-982a-751642981ff9" />
+        <classShapeMoniker Id="b71a2eb8-10b2-41b6-87d3-5277ef02cfea" />
+      </nodes>
+    </associationConnector>
+    <associationConnector edgePoints="[(2.75 : 15.1448885091146); (2.94791666666667 : 15.1448885091146 : JumpStart); (3.11458333333333 : 15.1448885091146 : JumpEnd); (3.5 : 15.1448885091146)]" fixedFrom="NotFixed" fixedTo="NotFixed">
+      <AssociationMoniker Name="/RWebDataContext/Well_Table/Well_Table_tblSideTrack" />
+      <nodes>
+        <classShapeMoniker Id="f479bb87-c817-4f68-bc97-f014cf852485" />
+        <classShapeMoniker Id="628af549-9a45-4e1f-982a-751642981ff9" />
+      </nodes>
+    </associationConnector>
+    <classShape Id="b22d5942-e4c9-4f33-8189-2961f3dc1e30" absoluteBounds="6.25, 13.625, 2, 10.232159830729167">
+      <DataClassMoniker Name="/RWebDataContext/Morning_Report_Table" />
+      <nestedChildShapes>
+        <elementListCompartment Id="b5ab1bfe-c85b-40c8-ac7c-fd2a6a355b03" absoluteBounds="6.265, 14.085, 1.9700000000000002, 9.6721598307291661" name="DataPropertiesCompartment" titleTextColor="Black" itemTextColor="Black" />
+      </nestedChildShapes>
+    </classShape>
+    <associationConnector edgePoints="[(5.5 : 17.0007234700521); (5.91666666666667 : 17.0007234700521 : JumpStart); (6.08333333333333 : 17.0007234700521 : JumpEnd); (6.25 : 17.0007234700521)]" fixedFrom="NotFixed" fixedTo="NotFixed">
+      <AssociationMoniker Name="/RWebDataContext/tblSideTrack/tblSideTrack_Morning_Report_Table" />
+      <nodes>
+        <classShapeMoniker Id="628af549-9a45-4e1f-982a-751642981ff9" />
+        <classShapeMoniker Id="b22d5942-e4c9-4f33-8189-2961f3dc1e30" />
+      </nodes>
+    </associationConnector>
+    <classShape Id="70ba6327-3203-4219-83f9-039e866c8918" absoluteBounds="2.375, 1.25, 2, 7.7322412109375005">
+      <DataClassMoniker Name="/RWebDataContext/BitRunData" />
+      <nestedChildShapes>
+        <elementListCompartment Id="5332840f-de1d-406a-834b-eab4fd94032b" absoluteBounds="2.39, 1.71, 1.9700000000000002, 7.1722412109375" name="DataPropertiesCompartment" titleTextColor="Black" itemTextColor="Black" />
+      </nestedChildShapes>
+    </classShape>
+    <associationConnector edgePoints="[(3.5 : 19.4268619791667); (3.03125 : 19.4268619791667); (3.03125 : 8.9822412109375)]" fixedFrom="Algorithm" fixedTo="Algorithm">
+      <AssociationMoniker Name="/RWebDataContext/tblSideTrack/tblSideTrack_BitRunData" />
+      <nodes>
+        <classShapeMoniker Id="628af549-9a45-4e1f-982a-751642981ff9" />
+        <classShapeMoniker Id="70ba6327-3203-4219-83f9-039e866c8918" />
+      </nodes>
+    </associationConnector>
+  </nestedChildShapes>
+</ordesignerObjectsDiagram>

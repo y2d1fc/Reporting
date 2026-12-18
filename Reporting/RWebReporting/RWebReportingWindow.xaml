@@ -1,0 +1,2201 @@
+﻿<r:RibbonWindow x:Class="RWebReportingWindow"
+    xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+    xmlns:r="clr-namespace:Microsoft.Windows.Controls.Ribbon;assembly=RibbonControlsLibrary"
+    xmlns:RWebReporting="clr-namespace:RWebReporting"
+    xmlns:TextUtility="clr-namespace:RWebReporting.TextUtility"
+    xmlns:Custom="http://schemas.microsoft.com/wpf/2008/toolkit"
+    xmlns:ad="clr-namespace:AvalonDock;assembly=AvalonDock" 
+    Title="R-WEB Reporting" Height="800" Width="1024" WindowState="Normal" Icon="/RWebReporting;component/Images/imgReporting.ico" WindowStartupLocation="CenterScreen">
+
+    <!-- Apply default style Icon="icons\RWeblogo.png" -->
+    <Window.Resources>
+        <ResourceDictionary>
+            <ResourceDictionary.MergedDictionaries>
+                <!--<ResourceDictionary 
+                   Source="/RibbonControlsLibrary;component/Themes/Office2007Blue.xaml"/>-->
+            </ResourceDictionary.MergedDictionaries>
+
+            <DataTemplate x:Key="FontDisplay">
+                <TextBlock Text="{Binding}"  FontFamily="{Binding}" FontSize="14"/>
+            </DataTemplate>
+
+
+            <!--<ObjectDataProvider x:Key="fileList" 
+          ObjectType="{x:Type RWebReporting:MostRecentFiles}" 
+          MethodName="RecentFileList" ></ObjectDataProvider>-->
+
+            <CollectionViewSource x:Key="UserFiles"/>
+        </ResourceDictionary>
+    </Window.Resources>
+
+    <Window.CommandBindings>
+        <CommandBinding Command="{x:Static RWebReporting:RWebReportingWindow.InsertFieldItemCommand}" CanExecute="InsertFieldItemCmdCanExecute" Executed="InsertFieldItemCmdExecuted"/>
+        <CommandBinding Command="{x:Static RWebReporting:RWebReportingWindow.InsertTableItemCommand}" CanExecute="InsertTableItemCmdCanExecute" Executed="InsertTableItemCmdExecuted"/>
+        <CommandBinding Command="{x:Static RWebReporting:RWebReportingWindow.InsertCustomFieldItemCommand}" CanExecute="InsertCustomFieldItemCmdCanExecute" Executed="InsertCustomFieldItemCmdExecuted"/>
+        <CommandBinding Command="{x:Static RWebReporting:RWebReportingWindow.DeleteFieldItemCommand}" CanExecute="DeleteFieldItemCmdCanExecute" Executed="DeleteFieldItemCmdExecuted"/>
+        <CommandBinding Command="{x:Static RWebReporting:RWebReportingWindow.DeleteTableItemCommand}" CanExecute="DeleteTableItemCmdCanExecute" Executed="DeleteTableItemCmdExecuted"/>
+        <CommandBinding Command="{x:Static RWebReporting:RWebReportingWindow.LocateFieldItemCommand}" CanExecute="LocateFieldItemCmdCanExecute" Executed="LocateFieldItemCmdExecuted"/>
+        <CommandBinding Command="{x:Static RWebReporting:RWebReportingWindow.LocateTableItemCommand}" CanExecute="LocateTableItemCmdCanExecute" Executed="LocateTableItemCmdExecuted"/>
+        <CommandBinding Command="{x:Static RWebReporting:RWebReportingWindow.SelectFieldItemCommand}" CanExecute="SelectFieldItemCmdCanExecute" Executed="SelectFieldItemCmdExecuted"/>
+        <CommandBinding Command="{x:Static RWebReporting:RWebReportingWindow.SelectTableItemCommand}" CanExecute="SelectTableItemCmdCanExecute" Executed="SelectTableItemCmdExecuted"/>
+        <CommandBinding Command="{x:Static RWebReporting:RWebReportingWindow.InsertTableCommand}" CanExecute="InsertTableCmdCanExecute" Executed="InsertTableCmdExecuted"/>
+        <CommandBinding Command="{x:Static RWebReporting:RWebReportingWindow.UpdateDocumentParametersCommand}" CanExecute="UpdateDocumentParametersCmdCanExecute" Executed="UpdateDocumentParametersCmdExecuted"/>
+        <CommandBinding Command="ApplicationCommands.Paste" CanExecute="PasteCmdCanExecute" Executed="PasteCmdExecuted"/>
+    </Window.CommandBindings>
+
+    <DockPanel x:Name="baseDockPanel">
+        <r:Ribbon x:Name="mainRibbon"  DockPanel.Dock="Top"  Title="R-WEB Reporting" Focusable="False" Visibility="Visible">
+            <r:Ribbon.Resources>
+                <!-- Application Commands -->
+
+                <r:RibbonCommand x:Key="NewCommand"
+                                 CanExecute="NewCmdCanExecute"
+                                 LabelTitle="New"
+                                 SmallImageSource="icons\Template-New.png"
+                                 LargeImageSource="icons\Template-New.png"
+                                 ToolTipTitle="New"
+                                 ToolTipDescription="New report based on an existing template" />
+
+                <r:RibbonCommand x:Key="OpenCommand"
+                                 CanExecute="OpenCmdCanExecute"
+                                 LabelTitle="Open"
+                                 SmallImageSource="icons\Template-Edit.png"
+                                 LargeImageSource="icons\Template-Edit.png"
+                                 ToolTipTitle="Open"
+                                 ToolTipDescription="Open Template based on an existing Report" />
+
+                <r:RibbonCommand x:Key="OpenCommand1"
+                                 CanExecute="OpenCmdCanExecute"
+                                 LabelTitle="Open"
+                                 SmallImageSource="icons\Template-Edit.png"
+                                 LargeImageSource="icons\Template-Edit.png"
+                                 ToolTipTitle="Open"
+                                 ToolTipDescription="Open Template based on an existing Template" />
+
+                <r:RibbonCommand x:Key="NewDailyReportCommand"
+                                 CanExecute="NewDailyReportCmdCanExecute"
+                                 Executed="NewDailyReportCmdExecuted"
+                                 LabelTitle="Daily Report"
+                                 SmallImageSource="icons\Template-New.png"
+                                 LargeImageSource="icons\Template-New.png"
+                                 ToolTipTitle="Daily Report"
+                                 ToolTipDescription="Daily report based on an existing Daily Template" />
+
+                <r:RibbonCommand x:Key="NewWellReportCommand"
+                                 CanExecute="NewWellReportCmdCanExecute"
+                                 Executed="NewWellReportCmdExecuted"
+                                 LabelTitle="Well Report"
+                                 SmallImageSource="icons\Template-New.png"
+                                 LargeImageSource="icons\Template-New.png"
+                                 ToolTipTitle="Well Report"
+                                 ToolTipDescription="Well report based on an existing Well Template" />
+
+                <r:RibbonCommand x:Key="NewMasterTemplateCommand"
+                                 CanExecute="NewMasterTemplateCmdCanExecute"
+                                 Executed="NewMasterTemplateCmdExecuted"
+                                 LabelTitle="New"
+                                 SmallImageSource="icons\masterTemplate16.png"
+                                 LargeImageSource="icons\masterTemplate32.png"
+                                 ToolTipTitle="New"
+                                 ToolTipDescription="New Template. Can be applied to any well" />
+
+                <r:RibbonCommand x:Key="NewMasterDailyTemplateCommand"
+                                 CanExecute="NewMasterDailyTemplateCmdCanExecute"
+                                 Executed="NewMasterDailyTemplateCmdExecuted"
+                                 LabelTitle="Blank Daily Report"
+                                 SmallImageSource="icons\masterTemplate16.png"
+                                 LargeImageSource="icons\masterTemplate32.png"
+                                 ToolTipTitle="Blank Daily Report"
+                                 ToolTipDescription="New Daily Report, used in the creation of Daily Geological Reports" />
+
+
+                <r:RibbonCommand x:Key="SaveCommand"
+                                 CanExecute="SaveCmdCanExecute"
+                                 Executed="SaveCmdExecuted"
+                                 LabelTitle="Save"
+                                 SmallImageSource="icons\Save.png"
+                                 LargeImageSource="icons\Save32.png"
+                                 ToolTipTitle="Save"
+                                 ToolTipDescription="Save" />
+
+
+                <r:RibbonCommand x:Key="HSaveCommand"
+                                 CanExecute="HSaveCmdCanExecute"
+                                 LabelTitle="Save"
+                                 SmallImageSource="icons\Save.png"
+                                 LargeImageSource="icons\Save32.png"
+                                 ToolTipTitle="Save"
+                                 ToolTipDescription="Save " />
+
+                <r:RibbonCommand x:Key="HSaveAsCommand"
+                                 CanExecute="HSaveAsCmdCanExecute"
+                                 LabelTitle="SaveAs"
+                                 SmallImageSource="icons\Save-As.png"
+                                 LargeImageSource="icons\Save-As.png"
+                                 ToolTipTitle="SaveAs"
+                                 ToolTipDescription="Save as " />
+
+                <r:RibbonCommand x:Key="HPrintCommand"
+                                 CanExecute="HPrintCmdCanExecute"
+                                 LabelTitle="Print"
+                                 SmallImageSource="icons\Print.png"
+                                 LargeImageSource="icons\Print.png"
+                                 ToolTipTitle="Print"
+                                 ToolTipDescription="Print " />
+
+                <r:RibbonCommand x:Key="HTemplateCommand"
+                                 CanExecute="HTemplateCmdCanExecute"
+                                 LabelTitle="Template"
+                                 SmallImageSource="icons\masterTemplate16.png"
+                                 LargeImageSource="icons\masterTemplate32.png"
+                                 ToolTipTitle="Template"
+                                 ToolTipDescription="Template " />
+
+
+                <r:RibbonCommand x:Key="SaveAsCommand"
+                                 CanExecute="PublishCmdCanExecute"
+                                 Executed="PublishCmdExecuted"
+                                 
+                                 LabelTitle="Publish"
+                                 SmallImageSource="icons\Save-As.png"
+                                 LargeImageSource="icons\Save-As.png"
+                                 ToolTipTitle="Publish"
+                                 ToolTipDescription="Publish to user selected file type " />
+
+                <r:RibbonCommand x:Key="SaveAsDocCommand"
+                                 CanExecute="PublishCmdCanExecute"
+                                 Executed="PublishCmdExecuted"
+                                 
+                                 LabelTitle="Publish (*.doc)"
+                                 SmallImageSource="icons\Save-As.png"
+                                 LargeImageSource="icons\Save-As.png"
+                                 ToolTipTitle="Publish (*.doc)"
+                                 ToolTipDescription="Publish to Word (*.doc)" />
+
+                <r:RibbonCommand x:Key="SaveAsDocxCommand"
+                                 CanExecute="PublishCmdCanExecute"
+                                 Executed="PublishCmdExecuted"
+                                 LabelTitle="Publish"
+                                 SmallImageSource="icons\Save-As.png"
+                                 LargeImageSource="icons\Save-As.png"
+                                 ToolTipTitle="Publish"
+                                 ToolTipDescription="Publish to Word (*.docx)" />
+
+
+                <r:RibbonCommand x:Key="SaveAsTemplateCommand"
+                                 CanExecute="SaveAsTemplateCmdCanExecute"
+                                 Executed="SaveAsTemplateCmdExecuted"
+                                 LabelTitle="Well Report"
+                                 SmallImageSource="icons\Save As Template.png"
+                                 LargeImageSource="icons\Save As Template.png"
+                                 ToolTipTitle="Well Report"
+                                 ToolTipDescription="Save as a Well Report" />
+
+                <r:RibbonCommand x:Key="SaveAsMasterTemplateCommand"
+                                 CanExecute="SaveAsMasterTemplateCmdCanExecute"
+                                 Executed="SaveAsMasterTemplateCmdExecuted"
+                                 LabelTitle="Well Template"
+                                 SmallImageSource="icons\masterTemplate16.png"
+                                 LargeImageSource="icons\masterTemplate32.png"
+                                 ToolTipTitle="Well Template"
+                                 ToolTipDescription="Save as a Well Template" />
+
+
+                <r:RibbonCommand x:Key="SaveAsAllReportTemplateCommand"
+                                 CanExecute="SaveAsAllReportTemplateCmdCanExecute"
+                                 Executed="SaveAsAllReportTemplateCmdExecuted"
+                                 LabelTitle="Report All Template"
+                                 SmallImageSource="icons\masterTemplate16.png"
+                                 LargeImageSource="icons\masterTemplate32.png"
+                                 ToolTipTitle="Report All Template"
+                                 ToolTipDescription="Save as a Report All Template" />
+
+
+
+                <r:RibbonCommand x:Key="SaveAsMasterDailyTemplateCommand"
+                                 CanExecute="SaveAsMasterDailyTemplateCmdCanExecute"
+                                 Executed="SaveAsMasterDailyTemplateCmdExecuted"
+                                 LabelTitle="Daily Template"
+                                 SmallImageSource="icons\masterTemplate16.png"
+                                 LargeImageSource="icons\masterTemplate32.png"
+                                 ToolTipTitle="Daily Template"
+                                 ToolTipDescription="Save as a Daily Template" />
+
+                <r:RibbonCommand x:Key="SaveAsDailyTemplateCommand"
+                                 CanExecute="SaveAsDailyTemplateCmdCanExecute"
+                                 Executed="SaveAsDailyTemplateCmdExecuted"
+                                 LabelTitle="Daily Report"
+                                 SmallImageSource="icons\Save As Template.png"
+                                 LargeImageSource="icons\Save As Template.png"
+                                 ToolTipTitle="Daily Report"
+                                 ToolTipDescription="Save as a Daily Report" />
+
+
+
+                <r:RibbonCommand x:Key="OpenTemplateCommand"
+                                 CanExecute="OpenTemplateCmdCanExecute"
+                                 Executed="OpenTemplateCmdExecuted"
+                                 LabelTitle="Well Report"
+                                 SmallImageSource="icons\Template-Edit.png"
+                                 LargeImageSource="icons\Template-Edit.png"
+                                 ToolTipTitle="Well Report"
+                                 ToolTipDescription="Open a Well Report" />
+
+                <r:RibbonCommand x:Key="OpenDailyTemplateCommand"
+                                 CanExecute="OpenDailyTemplateCmdCanExecute"
+                                 Executed="OpenDailyTemplateCmdExecuted"
+                                 LabelTitle="Daily Report"
+                                 SmallImageSource="icons\Template-Edit.png"
+                                 LargeImageSource="icons\Template-Edit.png"
+                                 ToolTipTitle="Daily Report"
+                                 ToolTipDescription="Open a Daily Report" />
+
+                <r:RibbonCommand x:Key="OpenMasterTemplateCommand"
+                                 CanExecute="OpenMasterTemplateCmdCanExecute"
+                                 Executed="OpenMasterTemplateCmdExecuted"
+                                 LabelTitle="Well Template"
+                                 SmallImageSource="icons\masterTemplate16.png"
+                                 LargeImageSource="icons\masterTemplate32.png"
+                                 ToolTipTitle="Well Template"
+                                 ToolTipDescription="Open a Well Template" />
+
+                <r:RibbonCommand x:Key="OpenMasterDailyTemplateCommand"
+                                 CanExecute="OpenMasterDailyTemplateCmdCanExecute"
+                                 Executed="OpenMasterDailyTemplateCmdExecuted"
+                                 LabelTitle="Daily Template"
+                                 SmallImageSource="icons\masterTemplate16.png"
+                                 LargeImageSource="icons\masterTemplate32.png"
+                                 ToolTipTitle="Daily Template"
+                                 ToolTipDescription="Open a Daily Template" />
+
+                <r:RibbonCommand x:Key="OpenFileCommand"
+                                 CanExecute="OpenFileCmdCanExecute"
+                                 Executed="OpenFileCmdExecuted"
+                                 LabelTitle="Document"
+                                 SmallImageSource="icons\Document-Edit.png"
+                                 LargeImageSource="icons\Document-Edit.png"
+                                 ToolTipTitle="Document"
+                                 ToolTipDescription="Open a Report File" />
+
+                <r:RibbonCommand x:Key="PrintCommand"
+                                 CanExecute="PrintCmdCanExecute"
+                                 Executed="PrintCmdExecuted"
+                                 LabelTitle="Print"
+                                 SmallImageSource="icons\Print.png"
+                                 LargeImageSource="icons\Print.png"
+                                 ToolTipTitle="Print"
+                                 ToolTipDescription="Print" />
+
+                <r:RibbonCommand x:Key="PrintPreviewCommand"
+                                 CanExecute="PrintPreviewCmdCanExecute"
+                                 Executed="PrintPreviewCmdExecuted"
+                                 LabelTitle="Preview"
+                                 SmallImageSource="icons\preview.png"
+                                 LargeImageSource="icons\preview.png"
+                                 ToolTipTitle="Preview"
+                                 ToolTipDescription="Print preview" />
+
+
+                <r:RibbonCommand x:Key="SendCommand"
+                                 CanExecute="SendCmdCanExecute"
+                                 Executed="SendCmdExecuted"
+                                 LabelTitle="Send"
+                                 SmallImageSource="icons\mail16.png"
+                                 LargeImageSource="icons\mail32.png"
+                                 ToolTipTitle="Send"
+                                 ToolTipDescription="Send" />
+                <r:RibbonCommand x:Key="CloseCommand"
+                                 CanExecute="CloseCmdCanExecute"
+                                 Executed="CloseCmdExecuted"
+                                 LabelTitle="Close"
+                                 SmallImageSource="icons\Close.png"
+                                 LargeImageSource="icons\Close.png"
+                                 ToolTipTitle="Close"
+                                 ToolTipDescription="Close" />
+
+                <!-- Home Commands -->
+                <r:RibbonCommand x:Key="PasteCommand"
+                                 CanExecute="PasteCmdCanExecute"
+                                 Executed="PasteCmdExecuted"
+                                 LabelTitle="Paste"
+                                 SmallImageSource="icons\Paste16.png"
+                                 LargeImageSource="icons\Paste32.png"
+                                 ToolTipTitle="Paste"
+                                 ToolTipDescription="Paste the contents of the Clipboard" />
+                <r:RibbonCommand x:Key="CopyCommand"
+                                 CanExecute="CopyCmdCanExecute"
+                                 Executed="CopyCmdExecuted"
+                                 LabelTitle="Copy"
+                                 SmallImageSource="icons\Copy16.png"
+                                 LargeImageSource="icons\Copy16.png"
+                                 ToolTipTitle="Copy"
+                                 ToolTipDescription="Copy the selection and put it on the Clipboard" />
+                <r:RibbonCommand x:Key="CutCommand"
+                                 CanExecute="CutCmdCanExecute"
+                                 Executed="CutCmdExecuted"
+                                 LabelTitle="Cut"
+                                 SmallImageSource="icons\Cut16.png"
+                                 LargeImageSource="icons\Cut16.png"
+                                 ToolTipTitle="Cut"
+                                 ToolTipDescription="Cut the selection from the document and put it on the Clipboard" />
+
+                <r:RibbonCommand x:Key="FindCommand"
+                                 CanExecute="FindCmdCanExecute"
+                                 Executed="FindCmdExecuted"
+                                 LabelTitle="Find"
+                                 SmallImageSource="icons\Search16.png"
+                                 LargeImageSource="icons\Search32.png"
+                                 ToolTipTitle="Find"
+                                 ToolTipDescription="Find the selection from the document and put it on the Clipboard" />
+                <r:RibbonCommand x:Key="SelectAllCommand"
+                                 CanExecute="SelectAllCmdCanExecute"
+                                 Executed="SelectAllCmdExecuted"
+                                 LabelTitle="Select All"
+                                 SmallImageSource="icons\SelectAll16.png"
+                                 LargeImageSource="icons\SelectAll32.png"
+                                 ToolTipTitle="Select all"
+                                 ToolTipDescription="Select all" />
+
+                <r:RibbonCommand x:Key="ReplaceCommand"
+                                 CanExecute="ReplaceCmdCanExecute"
+                                 Executed="ReplaceCmdExecuted"
+                                 LabelTitle="Replace"
+                                 SmallImageSource="icons\replace16.png"
+                                 LargeImageSource="icons\replace32.png"
+                                 ToolTipTitle="Replace"
+                                 ToolTipDescription="Replace the selection from the document and put it on the Clipboard" />
+
+                <r:RibbonCommand x:Key="UndoCommand"
+                                 CanExecute="UndoCmdCanExecute"
+                                 Executed="UndoCmdExecuted"
+                                 LabelTitle="Undo"
+                                 SmallImageSource="icons\Undo16.png"
+                                 LargeImageSource="icons\Undo32.png"
+                                 ToolTipTitle="Undo"
+                                 ToolTipDescription="Undo" />
+
+                <r:RibbonCommand x:Key="RedoCommand"
+                                 CanExecute="RedoCmdCanExecute"
+                                 Executed="RedoCmdExecuted"
+                                 LabelTitle="Redo"
+                                 SmallImageSource="icons\Redo16.png"
+                                 LargeImageSource="icons\Redo32.png"
+                                 ToolTipTitle="Redo"
+                                 ToolTipDescription="Redo" />
+
+                <!-- Insert Commands -->
+                <r:RibbonCommand x:Key="PageBreakCommand"
+                                 CanExecute="PageBreakCmdCanExecute"
+                                 Executed="PageBreakCmdExecuted"
+                                 LabelTitle="Page"
+                                 SmallImageSource="icons\Page-Break16.png"
+                                 LargeImageSource="icons\Page-Break32.png"
+                                 ToolTipTitle="Page"
+                                 ToolTipDescription="Insert page break" />
+
+                <r:RibbonCommand x:Key="SectionBreakCommand"
+                                 CanExecute="SectionBreakCmdCanExecute"
+                                 Executed="SectionBreakCmdExecuted"
+                                 LabelTitle="Section"
+                                 SmallImageSource="icons\SectionBreak16.png"
+                                 LargeImageSource="icons\SectionBreak32.png"
+                                 ToolTipTitle="Section"
+                                 ToolTipDescription="Insert section break" />
+
+                <r:RibbonCommand x:Key="TextWrappingBreakCommand"
+                                 CanExecute="TextWrappingBreakCmdCanExecute"
+                                 Executed="TextWrappingBreakCmdExecuted"
+                                 LabelTitle="Text Wrapping"
+                                 SmallImageSource="icons\text_rich16.png"
+                                 LargeImageSource="icons\text_rich32.png"
+                                 ToolTipTitle="Text Wrapping Break"
+                                 ToolTipDescription="Insert text wrapping break" />
+
+                <r:RibbonCommand x:Key="SectionBreakNewLineCommand"
+                                 CanExecute="SectionBreakNewLineCmdCanExecute"
+                                 Executed="SectionBreakNewLineCmdExecuted"
+                                 LabelTitle="Section (New Line)"
+                                 SmallImageSource="icons\text16.png"
+                                 LargeImageSource="icons\text32.png"
+                                 ToolTipTitle="Section"
+                                 ToolTipDescription="Insert new line" />
+
+                <r:RibbonCommand x:Key="InsertFileCommand"
+                                 CanExecute="InsertFileCmdCanExecute"
+                                 Executed="InsertFileCmdExecuted"
+                                 LabelTitle="File"
+                                 SmallImageSource="icons\Insert-File16.png"
+                                 LargeImageSource="icons\Insert-File32.png"
+                                 ToolTipTitle="File"
+                                 ToolTipDescription="Insert a file into the current document" />
+
+                <r:RibbonCommand x:Key="InsertImageCommand"
+                                 CanExecute="InsertImageCmdCanExecute"
+                                 Executed="InsertImageCmdExecuted"
+                                 LabelTitle="Image"
+                                 SmallImageSource="icons\Image16.png"
+                                 LargeImageSource="icons\Image32.png"
+                                 ToolTipTitle="Image"
+                                 ToolTipDescription="Insert an image into the current document" />
+
+                <r:RibbonCommand x:Key="InsertTextFrameCommand"
+                                 CanExecute="InsertTextFrameCmdCanExecute"
+                                 Executed="InsertTextFrameCmdExecuted"
+                                 LabelTitle="Text Frame"
+                                 SmallImageSource="icons\Text Box16.png"
+                                 LargeImageSource="icons\Text Box32.png"
+                                 ToolTipTitle="Text Frame"
+                                 ToolTipDescription="Insert a moveable text box" />
+
+
+
+                <!-- TOC, TOF, TOA -->
+                <r:RibbonCommand x:Key="InsertTableOfContentsCommand"
+                                 CanExecute="InsertTableOfContentsCmdCanExecute"
+                                 Executed="InsertTableOfContentsCmdExecuted"
+                                 LabelTitle="Table of Contents"
+                                 SmallImageSource="icons\Insert-File16.png"
+                                 LargeImageSource="icons\Insert-File32.png"
+                                 ToolTipTitle="Table of Contents"
+                                 ToolTipDescription="Insert a Table of Contents into the current document" />
+
+                <r:RibbonCommand x:Key="InsertTableOfFiguresCommand"
+                                 CanExecute="InsertTableOfFiguresCmdCanExecute"
+                                 Executed="InsertTableOfFiguresCmdExecuted"
+                                 LabelTitle="Table of Figures"
+                                 SmallImageSource="icons\Insert-File16.png"
+                                 LargeImageSource="icons\Insert-File32.png"
+                                 ToolTipTitle="Table of Figures"
+                                 ToolTipDescription="Insert a Table of Figures into the current document" />
+
+                <r:RibbonCommand x:Key="InsertTableOfAuthoritiesCommand"
+                                 CanExecute="InsertTableOfAuthoritiesCmdCanExecute"
+                                 Executed="InsertTableOfAuthoritiesCmdExecuted"
+                                 LabelTitle="Table of Authorities"
+                                 SmallImageSource="icons\Insert-File16.png"
+                                 LargeImageSource="icons\Insert-File32.png"
+                                 ToolTipTitle="Table of Appendices"
+                                 ToolTipDescription="Insert a Table of Authorities into the current document" />
+                
+                <!-- View Commands -->
+                <r:RibbonCommand x:Key="PageViewCommand"
+                                 CanExecute="PageViewCmdCanExecute"
+                                 Executed="PageViewCmdExecuted"
+                                 LabelTitle="Page Layout"
+                                 SmallImageSource="icons\View-Page View16.png"
+                                 LargeImageSource="icons\View-Page View32.png"
+                                 ToolTipTitle="Page Layout"
+                                 ToolTipDescription="Page layout" />
+
+                <r:RibbonCommand x:Key="DraftViewCommand"
+                                 CanExecute="DraftViewCmdCanExecute"
+                                 Executed="DraftViewCmdExecuted"
+                                 LabelTitle="Draft"
+                                 SmallImageSource="icons\View-Draft16.png"
+                                 LargeImageSource="icons\View-Draft32.png"
+                                 ToolTipTitle="Draft"
+                                 ToolTipDescription="Draft layout" />
+
+                <r:RibbonCommand x:Key="LoadWellExplorerCommand"
+                                 CanExecute="LoadWellExplorerCmdCanExecute"
+                                 Executed="LoadWellExplorerCmdExecuted"
+                                 LabelTitle="Well Explorer"
+                                 SmallImageSource="icons\window_sidebar16.png"
+                                 LargeImageSource="icons\window_sidebar32.png"
+                                 ToolTipTitle="Well Explorer"
+                                 ToolTipDescription="Load the Well Explorer Tool" />
+
+
+                <!-- Database Commands -->
+                <r:RibbonCommand x:Key="LivePreviewCommand"
+                                 CanExecute="LivePreviewCmdCanExecute"
+                                 Executed="LivePreviewCmdExecuted"
+                                 LabelTitle="Live Preview"
+                                 SmallImageSource="icons\Execute16.png"
+                                 LargeImageSource="icons\Execute32.png"
+                                 ToolTipTitle="Live Preview"
+                                 ToolTipDescription="Display Live Data" />
+
+                <!-- Formatting Commands -->
+
+                <r:RibbonCommand x:Key="FormatPainterCommand"
+                                 CanExecute="FormatPainterCmdCanExecute"
+                                 Executed="FormatPainterCmdExecuted"
+                                 LabelTitle="Format Painter"
+                                 SmallImageSource="icons\Format Painter16.png"
+                                 LargeImageSource="icons\Format Painter16.png"
+                                 ToolTipTitle="Format Painter"
+                                 ToolTipDescription="Format Painter" />
+
+
+                <r:RibbonCommand x:Key="StylesCommand"
+                                 CanExecute="StylesCmdCanExecute"
+                                 Executed="StylesCmdExecuted"
+                                 LabelTitle="Styles..."
+                                 SmallImageSource="icons\Styles32.png"
+                                 LargeImageSource="icons\Styles32.png"
+                                 ToolTipTitle="Styles"
+                                 ToolTipDescription="Styles" />
+
+                <r:RibbonCommand x:Key="FormatCharCommand"
+                                 CanExecute="FormatCharCmdCanExecute"
+                                 Executed="FormatCharCmdExecuted"
+                                 LabelTitle="Character..."
+                                 SmallImageSource="icons\Font32.png"
+                                 LargeImageSource="icons\Font32.png"
+                                 ToolTipTitle="Format Character"
+                                 ToolTipDescription="Format Character" />
+                <r:RibbonCommand x:Key="FormatParaCommand"
+                                 CanExecute="FormatParaCmdCanExecute"
+                                 Executed="FormatParaCmdExecuted"
+                                 LabelTitle="Paragraph..."
+                                 SmallImageSource="icons\Format-Paragraph32.png"
+                                 LargeImageSource="icons\Format-Paragraph32.png"
+                                 ToolTipTitle="Format Paragraph"
+                                 ToolTipDescription="Format Paragraph" />
+                <r:RibbonCommand x:Key="FormatTabsCommand"
+                                 CanExecute="FormatTabsCmdCanExecute"
+                                 Executed="FormatTabsCmdExecuted"
+                                 LabelTitle="Tabs..."
+                                 SmallImageSource="icons\Ruler-Formatting32.png"
+                                 LargeImageSource="icons\Ruler-Formatting32.png"
+                                 ToolTipTitle="Format Tabs"
+                                 ToolTipDescription="Format Tabs" />
+
+                <r:RibbonCommand x:Key="FormatPageCommand"
+                                 CanExecute="FormatPageCmdCanExecute"
+                                 Executed="FormatPageCmdExecuted"
+                                 LabelTitle="Page..."
+                                 SmallImageSource="icons\Page Setup32.png"
+                                 LargeImageSource="icons\Page Setup32.png"
+                                 ToolTipTitle="Format Page"
+                                 ToolTipDescription="Format Page" />
+
+                <r:RibbonCommand x:Key="FormatSectionCommand"
+                                 CanExecute="FormatSectionCmdCanExecute"
+                                 Executed="FormatSectionCmdExecuted"
+                                 LabelTitle="Columns..."
+                                 SmallImageSource="icons\Columns32.png"
+                                 LargeImageSource="icons\Columns32.png"
+                                 ToolTipTitle="Format Columns"
+                                 ToolTipDescription="Format Columns" />
+
+                <r:RibbonCommand x:Key="FormatHeaderCommand"
+                                 CanExecute="FormatHeaderCmdCanExecute"
+                                 Executed="FormatHeaderCmdExecuted"
+                                 LabelTitle="Header..."
+                                 SmallImageSource="icons\Header and Footer32.png"
+                                 LargeImageSource="icons\Header and Footer32.png"
+                                 ToolTipTitle="Format Header"
+                                 ToolTipDescription="Format Header" />
+
+                <r:RibbonCommand x:Key="FormatPageNumberCommand"
+                                 CanExecute="FormatPageNumberCommandCanExecute"
+                                 Executed="FormatPageNumberCommandExecuted"
+                                 LabelTitle="Page #"
+                                 SmallImageSource="icons\Page Number32.png"
+                                 LargeImageSource="icons\Page Number32.png"
+                                 ToolTipTitle="Format Page Number"
+                                 ToolTipDescription="Format Page Number" />
+
+
+                <r:RibbonCommand x:Key="FormatImageCommand"
+                                 CanExecute="FormatImageCmdCanExecute"
+                                 Executed="FormatImageCmdExecuted"
+                                 LabelTitle="Image..."
+                                 SmallImageSource="icons\Image32.png"
+                                 LargeImageSource="icons\Image32.png"
+                                 ToolTipTitle="Format Image"
+                                 ToolTipDescription="Format Image" />
+
+                <r:RibbonCommand x:Key="FormatTextColorCommand"
+                                 CanExecute="FormatTextColorCmdCanExecute"
+                                 Executed="FormatTextColorCmdExecuted"
+                                 LabelTitle="Text Colour..."
+                                 SmallImageSource="icons\Text-Colors16.png"
+                                 LargeImageSource="icons\palette_text32.png"
+                                 ToolTipTitle="Format Text Colour"
+                                 ToolTipDescription="Format Text Colour" />
+
+                <r:RibbonCommand x:Key="FormatTextBackgroundColorCommand"
+                                 CanExecute="FormatTextColorCmdCanExecute"
+                                 Executed="FormatTextColorCmdExecuted"
+                                 LabelTitle="Text Background..."
+                                 SmallImageSource="icons\Text-Colors16.png"
+                                 LargeImageSource="icons\Text-Colors32.png"
+                                 ToolTipTitle="Format Text Background Colour"
+                                 ToolTipDescription="Format Text Background Colour" />
+
+                <r:RibbonCommand x:Key="FormatDocumentColorCommand"
+                                 CanExecute="FormatTextColorCmdCanExecute"
+                                 Executed="FormatTextColorCmdExecuted"
+                                 LabelTitle="Document Colour..."
+                                 SmallImageSource="icons\Text-Colors16.png"
+                                 LargeImageSource="icons\Text-Colors32.png"
+                                 ToolTipTitle="Format Document Color"
+                                 ToolTipDescription="Format Document Colour" />
+
+
+
+
+
+
+                <r:RibbonCommand x:Key="ExitApplicationCommand"
+                                 CanExecute="ExitApplicationCmdCanExecute"
+                                 Executed="ExitApplicationCmdExecuted"
+                                 LabelTitle="Exit"
+                                 SmallImageSource="icons\exit16.png"
+                                 LargeImageSource="icons\exit32.png"
+                                 ToolTipTitle="Exit"
+                                 ToolTipDescription="Exit Application" />
+
+
+
+                <r:RibbonCommand x:Key="ApplicationOptionsCommand"
+                                 CanExecute="ApplicationOptionsCmdCanExecute"
+                                 Executed="ApplicationOptionsCmdExecuted"
+                                 LabelTitle="Options"
+                                 SmallImageSource="icons\preferences16.png"
+                                 LargeImageSource="icons\preferences32.png"
+                                 ToolTipTitle="Options"
+                                 ToolTipDescription="Application Options" />
+
+
+                <r:RibbonCommand x:Key="ButtonBarViewCommand"
+                                 CanExecute="ToolViewCmdCanExecute"
+                                 Executed="ToolViewCmdExecuted"
+                                 LabelTitle="Button Bar"
+                               
+                                 ToolTipTitle="Button bar"
+                                 ToolTipDescription="Button Bar" />
+
+                <r:RibbonCommand x:Key="StatusBarViewCommand"
+                                 CanExecute="ToolViewCmdCanExecute"
+                                 Executed="ToolViewCmdExecuted"
+                                 LabelTitle="Status Bar"
+                                 
+                                 ToolTipTitle="Status bar"
+                                 ToolTipDescription="Status Bar" />
+
+                <r:RibbonCommand x:Key="HRulerViewCommand"
+                                 CanExecute="ToolViewCmdCanExecute"
+                                 Executed="ToolViewCmdExecuted"
+                                 LabelTitle="Horizontal Ruler"
+                                 
+                                 ToolTipTitle="Horizontal Ruler"
+                                 ToolTipDescription="Horizontal Ruler" />
+
+                <r:RibbonCommand x:Key="VRulerViewCommand"
+                                 CanExecute="ToolViewCmdCanExecute"
+                                 Executed="ToolViewCmdExecuted"
+                                 LabelTitle="Vertical Ruler"
+                             
+                                 ToolTipTitle="Vertical Ruler"
+                                 ToolTipDescription="Vertical Ruler" />
+
+                <r:RibbonCommand x:Key="ChangeDatabaseCommand"
+                                 CanExecute="ChangeDatabaseCmdCanExecute"
+                                 Executed="ChangeDatabaseCmdExecuted"
+                                 LabelTitle="Set Database"
+                                 SmallImageSource="icons\Database-Connections16.png"
+                                 LargeImageSource="icons\Database-Connections32.png"
+                                 ToolTipTitle="Set Database"
+                                 ToolTipDescription="Select the database connnection" />
+
+                <r:RibbonCommand x:Key="RefreshDatabaseCommand"
+                                 CanExecute="RefreshDatabaseCmdCanExecute"
+                                 Executed="RefreshDatabaseCmdExecuted"
+                                 LabelTitle="Refresh Data"
+                                 SmallImageSource="icons\DB-Refresh16.png"
+                                 LargeImageSource="icons\DB-Refresh32.png"
+                                 ToolTipTitle="Refresh Data"
+                                 ToolTipDescription="Refresh data" />
+
+                <r:RibbonCommand x:Key="SelectProjectCommand"
+                                 CanExecute="SelectProjectCmdCanExecute"
+                                 Executed="SelectProjectCmdExecuted"
+                                 LabelTitle="Select Well"
+                                 SmallImageSource="icons\Database-Schema16.png"
+                                 LargeImageSource="icons\Database-Schema32.png"
+                                 ToolTipTitle="Select Well"
+                                 ToolTipDescription="Select the well" />
+
+                <r:RibbonCommand x:Key="OpenMasterTemplateFolderCommand"
+                                 CanExecute="OpenMasterTemplateFolderCmdCanExecute"
+                                 Executed="OpenMasterTemplateFolderCmdExecuted"
+                                 LabelTitle="Open Master Template Folder Location"
+                                 SmallImageSource="icons\data_connection.png"
+                                 LargeImageSource="icons\data_connection32.png"
+                                 ToolTipTitle="Open Master Template Folder Location"
+                                 ToolTipDescription="Open Master Template Folder location" />
+
+                <r:RibbonCommand x:Key="ChangeTemplateFolderCommand"
+                                 CanExecute="ChangeTemplateFolderCmdCanExecute"
+                                 Executed="ChangeTemplateFolderCmdExecuted"
+                                 LabelTitle="Template Location"
+                                 SmallImageSource="icons\Folder-Options16.png"
+                                 LargeImageSource="icons\Folder-Options32.png"
+                                 ToolTipTitle="Change Template Folder Location"
+                                 ToolTipDescription="Change Template Folder location" />
+
+
+                <!-- Zoom -->
+                <r:RibbonCommand x:Key="ZoomCommand"
+                                 CanExecute="ZoomCmdCanExecute"
+                                 Executed="ZoomCmdExecuted"
+                                 LabelTitle="Zoom"
+                                 SmallImageSource="icons\Zoom16.png"
+                                 LargeImageSource="icons\Zoom32.png"
+                                 ToolTipTitle="Zoom"
+                                 ToolTipDescription="Zoom" />
+
+                <r:RibbonCommand x:Key="ZoomInCommand"
+                                 CanExecute="ZoomInCmdCanExecute"
+                                 Executed="ZoomInCmdExecuted"
+                                 LabelTitle="Zoom In"
+                                 SmallImageSource="icons\Zoom-In16.png"
+                                 LargeImageSource="icons\Zoom-In32.png"
+                                 ToolTipTitle="Zoom In"
+                                 ToolTipDescription="Zoom In" />
+
+                <r:RibbonCommand x:Key="ZoomOutCommand"
+                                 CanExecute="ZoomOutCmdCanExecute"
+                                 Executed="ZoomOutCmdExecuted"
+                                 LabelTitle="Zoom Out"
+                                 SmallImageSource="icons\Zoom-Out16.png"
+                                 LargeImageSource="icons\Zoom-Out32.png"
+                                 ToolTipTitle="Zoom Out"
+                                 ToolTipDescription="Zoom Out" />
+
+                <r:RibbonCommand x:Key="Zoom100Command"
+                                 CanExecute="Zoom100CmdCanExecute"
+                                 Executed="Zoom100CmdExecuted"
+                                 LabelTitle="100%"
+                                 SmallImageSource="icons\Zoom 10016.png"
+                                 LargeImageSource="icons\Zoom 10032.png"
+                                 ToolTipTitle="Zoom 100%"
+                                 ToolTipDescription="Zoom 100%" />
+
+
+
+
+
+
+                <!-- Table Commands -->
+                <r:RibbonCommand x:Key="GroupTableCommand"
+                                 CanExecute="GroupTableCmdCanExecute"
+                                 Executed="GroupTableCmdExecuted"
+                                 LabelTitle="Group Table"
+                                 SmallImageSource="icons\Table-New16.png"
+                                 LargeImageSource="icons\Table-New32.png"
+                                 ToolTipTitle="Group Table"
+                                 ToolTipDescription="Group Table" />
+
+                <r:RibbonCommand x:Key="InsertTableCommand"
+                                 CanExecute="InsertTableCmdCanExecute"
+                                 Executed="InsertTableCmdExecuted"
+                                 LabelTitle="Insert Table"
+                                 SmallImageSource="icons\Table-New16.png"
+                                 LargeImageSource="icons\Table-New32.png"
+                                 ToolTipTitle="Insert Table"
+                                 ToolTipDescription="Insert Table" />
+
+                <r:RibbonCommand x:Key="TableColumnToLeftCommand"
+                                 CanExecute="InsertTableColumnCmdCanExecute"
+                                 Executed="InsertTableColumnCmdExecuted"
+                                 LabelTitle="Insert Left"
+                                 SmallImageSource="icons\Table-Insert Column To Left16.png"
+                                 LargeImageSource="icons\Table-Insert Column To Left32.png"
+                                 ToolTipTitle="Insert Column to left"
+                                 ToolTipDescription="Insert Column to left" />
+
+                <r:RibbonCommand x:Key="TableColumnToRightCommand"
+                                 CanExecute="InsertTableColumnCmdCanExecute"
+                                 Executed="InsertTableColumnCmdExecuted"
+                                 LabelTitle="Insert Right"
+                                 SmallImageSource="icons\Table-Insert Column To Right16.png"
+                                 LargeImageSource="icons\Table-Insert Column To Right32.png"
+                                 ToolTipTitle="Insert Column to Right"
+                                 ToolTipDescription="Insert Column to Right" />
+
+
+                <r:RibbonCommand x:Key="TableRowAboveCommand"
+                                 CanExecute="InsertTableRowCmdCanExecute"
+                                 Executed="InsertTableRowCmdExecuted"
+                                 LabelTitle="Insert Above"
+                                 SmallImageSource="icons\Table-Insert Row Above16.png"
+                                 LargeImageSource="icons\Table-Insert Row Above32.png"
+                                 ToolTipTitle="Insert row above"
+                                 ToolTipDescription="Insert Row above" />
+
+                <!--<r:RibbonCommand x:Key="TableInsertTenRows"
+                                 CanExecute="InsertTableRowTestCmdCanExecute"
+                                 Executed="InsertTableRowTestCmdExecuted"
+                                 LabelTitle="Insert Above"
+                                 SmallImageSource="icons\Table-Insert Row Above16.png"
+                                 LargeImageSource="icons\Table-Insert Row Above32.png"
+                                 ToolTipTitle="Insert row test"
+                                 ToolTipDescription="Insert Row test" />-->
+
+                <r:RibbonCommand x:Key="TableRowBelowCommand"
+                                 CanExecute="InsertTableRowCmdCanExecute"
+                                 Executed="InsertTableRowCmdExecuted"
+                                 LabelTitle="Insert Below"
+                                 SmallImageSource="icons\Table-Insert Row Below16.png"
+                                 LargeImageSource="icons\Table-Insert Row Below32.png"
+                                 ToolTipTitle="Insert row below"
+                                 ToolTipDescription="Insert Row below" />
+
+
+                <r:RibbonCommand x:Key="DeleteTCommand"
+                                 LabelTitle="Delete"
+                                 SmallImageSource="icons\Table-Delete16.png"
+                                 LargeImageSource="icons\Table-Delete32.png"
+                                 ToolTipTitle="Delete table "
+                                 ToolTipDescription="Delete Table " />
+
+                <r:RibbonCommand x:Key="DeleteTableRowCommand"
+                                 CanExecute="DeleteTableRowCmdCanExecute"
+                                 Executed="DeleteTableRowCmdExecuted"
+                                 LabelTitle="Delete Row"
+                                 SmallImageSource="icons\Table-Delete Row16.png"
+                                 LargeImageSource="icons\Table-Delete Row32.png"
+                                 ToolTipTitle="Delete row "
+                                 ToolTipDescription="Delete Row " />
+
+                <r:RibbonCommand x:Key="DeleteTableColumnCommand"
+                                 CanExecute="DeleteTableColumnCmdCanExecute"
+                                 Executed="DeleteTableColumnCmdExecuted"
+                                 LabelTitle="Delete Column"
+                                 SmallImageSource="icons\Table-Delete Column16.png"
+                                 LargeImageSource="icons\Table-Delete Column32.png"
+                                 ToolTipTitle="Delete column "
+                                 ToolTipDescription="Delete Column " />
+
+
+                <r:RibbonCommand x:Key="DeleteTableCommand"
+                                 CanExecute="DeleteTableCmdCanExecute"
+                                 Executed="DeleteTableCmdExecuted"
+                                 LabelTitle="Delete Table"
+                                 SmallImageSource="icons\Table-Delete Row16.png"
+                                 LargeImageSource="icons\Table-Delete Row32.png"
+                                 ToolTipTitle="Delete table "
+                                 ToolTipDescription="Delete Table " />
+
+                <r:RibbonCommand x:Key="SplitTableAboveCommand"
+                                 CanExecute="SplitTableCmdCanExecute"
+                                 Executed="SplitTableCmdExecuted"
+                                 LabelTitle="Split Above"
+                                 SmallImageSource="icons\SplitTable32.png"
+                                 LargeImageSource="icons\SplitTable32.png"
+                                 ToolTipTitle="Split table above "
+                                 ToolTipDescription="Split Table Above " />
+
+                <r:RibbonCommand x:Key="SplitTableBelowCommand"
+                                 CanExecute="SplitTableCmdCanExecute"
+                                 Executed="SplitTableCmdExecuted"
+                                 LabelTitle="Split Below"
+                                 SmallImageSource="icons\SplitTable32.png"
+                                 LargeImageSource="icons\SplitTable32.png"
+                                 ToolTipTitle="Split table below "
+                                 ToolTipDescription="Split Table Below " />
+
+
+                <r:RibbonCommand x:Key="SelectTCommand"
+                                 LabelTitle="Select"
+                                 SmallImageSource="icons\Table-Select All16.png"
+                                 LargeImageSource="icons\Table-Select32.png"
+                                 ToolTipTitle="Select table "
+                                 ToolTipDescription="Select Table " />
+
+
+                <r:RibbonCommand x:Key="SelectTableCommand"
+                                 CanExecute="SelectTableCmdCanExecute"
+                                 Executed="SelectTableCmdExecuted"
+                                 LabelTitle="Select Table"
+                                 SmallImageSource="icons\Table-Select All16.png"
+                                 LargeImageSource="icons\Table-Select All32.png"
+                                 ToolTipTitle="Select table "
+                                 ToolTipDescription="Select Table " />
+
+                <r:RibbonCommand x:Key="SelectRowCommand"
+                                 CanExecute="SelectRowCmdCanExecute"
+                                 Executed="SelectRowCmdExecuted"
+                                 LabelTitle="Select Row"
+                                 SmallImageSource="icons\Table-Select Row16.png"
+                                 LargeImageSource="icons\Table-Select Row32.png"
+                                 ToolTipTitle="Select row "
+                                 ToolTipDescription="Select Row " />
+
+                <r:RibbonCommand x:Key="SelectColumnCommand"
+                                 CanExecute="SelectColumnCmdCanExecute"
+                                 Executed="SelectColumnCmdExecuted"
+                                 LabelTitle="Select Column"
+                                 SmallImageSource="icons\Table-Select Cell16 edited.png"
+                                 LargeImageSource="icons\Table-Select Cell32 edited.png"
+                                 ToolTipTitle="Select Column "
+                                 ToolTipDescription="Select Column " />
+                
+                <r:RibbonCommand x:Key="SelectCellCommand"
+                                 CanExecute="SelectCellCmdCanExecute"
+                                 Executed="SelectCellCmdExecuted"
+                                 LabelTitle="Select Cell"
+                                 SmallImageSource="icons\Table-Select Cell16.png"
+                                 LargeImageSource="icons\Table-Select Cell32.png"
+                                 ToolTipTitle="Select cell "
+                                 ToolTipDescription="Select Cell " />
+
+                <r:RibbonCommand x:Key="TableFormatCommand"
+                                 CanExecute="TableFormatCmdCanExecute"
+                                 Executed="TableFormatCmdExecuted"
+                                 LabelTitle="Properties"
+                                 SmallImageSource="icons\Table-Options32.png"
+                                 LargeImageSource="icons\Table-Options32.png"
+                                 ToolTipTitle="Table properties "
+                                 ToolTipDescription="Table Properties" />
+
+                <r:RibbonCommand x:Key="TableGridCommand"
+                                 CanExecute="TableGridCmdCanExecute"
+                                 Executed="TableGridCmdExecuted"
+                                 LabelTitle="View Gridlines"
+                                 SmallImageSource="icons\Rule Lines-Toggle32.png"
+                                 LargeImageSource="icons\Rule Lines-Toggle32.png"
+                                 ToolTipTitle="Table grid lines "
+                                 ToolTipDescription="Table Grid Lines" />
+
+
+                <!-- Bullets -->
+                <r:RibbonCommand x:Key="IncreaseIndentCommand"
+                                 CanExecute="BulletIncreaseIndentCmdCanExecute"
+                                 Executed="BulletIncreaseIndentCmdExecuted"
+                                 LabelTitle="Increase"
+                                 SmallImageSource="icons\Indent-Increase16.png"
+                                 LargeImageSource="icons\Indent-Increase.png"
+                                 ToolTipTitle="Split table below "
+                                 ToolTipDescription="Split Table Below " />
+
+                <r:RibbonCommand x:Key="DecreaseIndentCommand"
+                                 CanExecute="BulletDecreaseIndentCmdCanExecute"
+                                 Executed="BulletDecreaseIndentCmdExecuted"
+                                 LabelTitle="Decrease"
+                                 SmallImageSource="icons\Indent-Decrease16.png"
+                                 LargeImageSource="icons\Indent-Decrease.png"
+                                 ToolTipTitle="Split table below "
+                                 ToolTipDescription="Split Table Below " />
+
+                <r:RibbonCommand x:Key="ListPropertiesCommand"
+                                 CanExecute="BulletListCmdCanExecute"
+                                 Executed="BulletListCmdExecuted"
+                                 LabelTitle="Properties"
+                                 SmallImageSource="icons\List-Multilevel.png"
+                                 LargeImageSource="icons\List-Multilevel.png"
+                                 ToolTipTitle="Split table below "
+                                 ToolTipDescription="Split Table Below " />
+
+                <r:RibbonCommand x:Key="ListBulletsCommand"
+                                 CanExecute="BulletListCmdCanExecute"
+                                 Executed="BulletListCmdExecuted"
+                                 LabelTitle="Properties"
+                                 SmallImageSource="icons\Bullets.png"
+                                 LargeImageSource="icons\Bullets.png"
+                                 ToolTipTitle="Split table below "
+                                 ToolTipDescription="Split Table Below " />
+
+                <r:RibbonCommand x:Key="ListNumbersCommand"
+                                 CanExecute="BulletListCmdCanExecute"
+                                 Executed="BulletListCmdExecuted"
+                                 LabelTitle="Properties"
+                                 SmallImageSource="icons\Numbering.png"
+                                 LargeImageSource="icons\Numbering.png"
+                                 ToolTipTitle="Split table below "
+                                 ToolTipDescription="Split Table Below " />
+
+
+
+
+
+                <!-- Table Commands -->
+                <r:RibbonCommand x:Key="MetricCommand"
+                                 CanExecute="MetricUnitCmdCanExecute"
+                                 Executed="MetricUnitCmdExecuted"
+                                 LabelTitle="Metric"
+                                 SmallImageSource="icons\metric16.png"
+                                 LargeImageSource="icons\metric32.png"
+                                 ToolTipTitle="Metric"
+                                 ToolTipDescription="Metric" />
+
+                <r:RibbonCommand x:Key="ImperialCommand"
+                                 CanExecute="ImperialUnitCmdCanExecute"
+                                 Executed="ImperialUnitCmdExecuted"
+                                 LabelTitle="Imperial"
+                                 SmallImageSource="icons\imperial.png"
+                                 LargeImageSource="icons\imperial.png"
+                                 ToolTipTitle="Imperial"
+                                 ToolTipDescription="Imperial" />
+
+                <r:RibbonCommand x:Key="CustomCommand"
+                                 CanExecute="CustomUnitCmdCanExecute"
+                                 Executed="CustomUnitCmdExecuted"
+                                 LabelTitle="Custom"
+                                 SmallImageSource="icons\metric16.png"
+                                 LargeImageSource="icons\imperial.png"
+                                 ToolTipTitle="Custom"
+                                 ToolTipDescription="Custom" />
+
+                <r:RibbonCommand x:Key="APICommand"
+                                 CanExecute="APIUnitCmdCanExecute"
+                                 Executed="APIUnitCmdExecuted"
+                                 LabelTitle="API"
+                                 SmallImageSource="icons\metric16.png"
+                                 LargeImageSource="icons\imperial.png"
+                                 ToolTipTitle="API"
+                                 ToolTipDescription="API" />
+
+
+                <r:RibbonCommand x:Key="MainHeaderCommand"
+                                 LabelTitle="Header"
+                                 SmallImageSource="icons\header16.png"
+                                 LargeImageSource="icons\header32.png"
+                                 ToolTipTitle="Document Header"
+                                 ToolTipDescription="Document Header" />
+
+                <r:RibbonCommand x:Key="MainFPHeaderCommand"
+                                 LabelTitle="First Page Header"
+                                 SmallImageSource="icons\header16.png"
+                                 LargeImageSource="icons\header32.png"
+                                 ToolTipTitle="First Page Header"
+                                 ToolTipDescription="First Page Header" />
+
+                <r:RibbonCommand x:Key="MainFooterCommand"
+                                 LabelTitle="Footer"
+                                 SmallImageSource="icons\footer16.png"
+                                 LargeImageSource="icons\footer32.png"
+                                 ToolTipTitle="Document Footer"
+                                 ToolTipDescription="Document Footer" />
+
+                <r:RibbonCommand x:Key="MainFPFooterCommand"
+                                 LabelTitle="First Page Footer"
+                                 SmallImageSource="icons\footer16.png"
+                                 LargeImageSource="icons\footer32.png"
+                                 ToolTipTitle="First Page Header"
+                                 ToolTipDescription="First Page Footer" />
+
+                <r:RibbonCommand x:Key="AddNewHeaderCommand"
+                                 CanExecute="AddNewHeaderCmdCanExecute"
+                                 Executed="AddNewHeaderCmdExecuted"
+                                 LabelTitle="Add"
+                                 SmallImageSource="icons\header16.png"
+                                 LargeImageSource="icons\header32.png"
+                                 ToolTipTitle="Add Header"
+                                 ToolTipDescription="Add new Header" />
+
+                <r:RibbonCommand x:Key="DeleteHeaderCommand"
+                                 CanExecute="DeleteHeaderCmdCanExecute"
+                                 Executed="DeleteHeaderCmdExecuted"
+                                 LabelTitle="Delete"
+                                 SmallImageSource="icons\Delete16.png"
+                                 LargeImageSource="icons\Delete16.png"
+                                 ToolTipTitle="Delete Header"
+                                 ToolTipDescription="Delete Header" />
+
+                <r:RibbonCommand x:Key="ActivateHeaderCommand"
+                                 CanExecute="ActivateHeaderCmdCanExecute"
+                                 Executed="ActivateHeaderCmdExecuted"
+                                 LabelTitle="Activate"
+                                 
+                                 ToolTipTitle="Activate Header"
+                                 ToolTipDescription="Activate Header" />
+
+                <r:RibbonCommand x:Key="DeActivateHeaderCommand"
+                                 CanExecute="DeActivateHeaderCmdCanExecute"
+                                 Executed="DeActivateHeaderCmdExecuted"
+                                 LabelTitle="DeActivate"
+                                
+                                 ToolTipTitle="DeActivate Header"
+                                 ToolTipDescription="DeActivate Header" />
+
+                <r:RibbonCommand x:Key="AddNewFPHeaderCommand"
+                                 CanExecute="AddNewHeaderCmdCanExecute"
+                                 Executed="AddNewHeaderCmdExecuted"
+                                 LabelTitle="Add"
+                                 SmallImageSource="icons\header16.png"
+                                 LargeImageSource="icons\header16.png"
+                                 ToolTipTitle="Add Header"
+                                 ToolTipDescription="Add First Page Header" />
+
+                <r:RibbonCommand x:Key="DeleteFPHeaderCommand"
+                                 CanExecute="DeleteHeaderCmdCanExecute"
+                                 Executed="DeleteHeaderCmdExecuted"
+                                 LabelTitle="Delete"
+                                 SmallImageSource="icons\Delete16.png"
+                                 LargeImageSource="icons\Delete16.png"
+                                 ToolTipTitle="Delete Header"
+                                 ToolTipDescription="Delete First Page Header" />
+
+                <r:RibbonCommand x:Key="ActivateFPHeaderCommand"
+                                 CanExecute="ActivateHeaderCmdCanExecute"
+                                 Executed="ActivateHeaderCmdExecuted"
+                                 LabelTitle="Activate"
+                                
+                                 ToolTipTitle="Activate Header"
+                                 ToolTipDescription="Activate First Page Header" />
+
+                <r:RibbonCommand x:Key="DeActivateFPHeaderCommand"
+                                 CanExecute="DeActivateHeaderCmdCanExecute"
+                                 Executed="DeActivateHeaderCmdExecuted"
+                                 LabelTitle="DeActivate"
+                                
+                                 ToolTipTitle="DeActivate Header"
+                                 ToolTipDescription="DeActivate First Page Header" />
+
+
+                <r:RibbonCommand x:Key="AddNewFooterCommand"
+                                 CanExecute="AddNewHeaderCmdCanExecute"
+                                 Executed="AddNewHeaderCmdExecuted"
+                                 LabelTitle="Add"
+                                 SmallImageSource="icons\footer16.png"
+                                 LargeImageSource="icons\footer16.png"
+                                 ToolTipTitle="Add Footer"
+                                 ToolTipDescription="Add new Footer" />
+
+                <r:RibbonCommand x:Key="DeleteFooterCommand"
+                                 CanExecute="DeleteHeaderCmdCanExecute"
+                                 Executed="DeleteHeaderCmdExecuted"
+                                 LabelTitle="Delete"
+                                 SmallImageSource="icons\Delete16.png"
+                                 LargeImageSource="icons\Delete16.png"
+                                 ToolTipTitle="Delete Footer"
+                                 ToolTipDescription="Delete Footer" />
+
+                <r:RibbonCommand x:Key="ActivateFooterCommand"
+                                 CanExecute="ActivateHeaderCmdCanExecute"
+                                 Executed="ActivateHeaderCmdExecuted"
+                                 LabelTitle="Activate"
+                                
+                                 ToolTipTitle="Activate Footer"
+                                 ToolTipDescription="Activate Footer" />
+
+                <r:RibbonCommand x:Key="DeActivateFooterCommand"
+                                 CanExecute="DeActivateHeaderCmdCanExecute"
+                                 Executed="DeActivateHeaderCmdExecuted"
+                                 LabelTitle="DeActivate"
+                               
+                                 ToolTipTitle="DeActivate Footer"
+                                 ToolTipDescription="DeActivate Footer" />
+
+                <r:RibbonCommand x:Key="AddNewFPFooterCommand"
+                                 CanExecute="AddNewHeaderCmdCanExecute"
+                                 Executed="AddNewHeaderCmdExecuted"
+                                 LabelTitle="Add"
+                                 SmallImageSource="icons\footer16.png"
+                                 LargeImageSource="icons\footer16.png"
+                                 ToolTipTitle="Add Footer"
+                                 ToolTipDescription="Add First Page Footer" />
+
+                <r:RibbonCommand x:Key="DeleteFPFooterCommand"
+                                 CanExecute="DeleteHeaderCmdCanExecute"
+                                 Executed="DeleteHeaderCmdExecuted"
+                                 LabelTitle="Delete"
+                                 SmallImageSource="icons\Delete16.png"
+                                 LargeImageSource="icons\Delete16.png"
+                                 ToolTipTitle="Delete Footer"
+                                 ToolTipDescription="Delete First Page Footer" />
+
+                <r:RibbonCommand x:Key="ActivateFPFooterCommand"
+                                 CanExecute="ActivateHeaderCmdCanExecute"
+                                 Executed="ActivateHeaderCmdExecuted"
+                                 LabelTitle="Activate"
+                                
+                                 ToolTipTitle="Activate Footer"
+                                 ToolTipDescription="Activate First Page Footer" />
+
+                <r:RibbonCommand x:Key="DeActivateFPFooterCommand"
+                                 CanExecute="DeActivateHeaderCmdCanExecute"
+                                 Executed="DeActivateHeaderCmdExecuted"
+                                 LabelTitle="DeActivate"
+                               
+                                 ToolTipTitle="DeActivate Footer"
+                                 ToolTipDescription="DeActivate First Page Footer" />
+
+
+                <r:RibbonCommand x:Key="InsertPageNumberCommand"
+                                 CanExecute="InsertPageNumberCmdCanExecute"
+                                 Executed="InsertPageNumberCmdExecuted"
+                                 LabelTitle="Page #"
+                                 SmallImageSource="icons\Page Number32.png"
+                                 LargeImageSource="icons\Page Number32.png"
+                                 ToolTipTitle="Insert Page Number"
+                                 ToolTipDescription="Insert Page Number" />
+
+                <r:RibbonCommand x:Key="MergeCellsCommand"
+                                 CanExecute="MergeCellsCmdCanExecute"
+                                 Executed="MergeCellsCmdExecuted"
+                                 LabelTitle="Merge Cells"
+                                 SmallImageSource="icons\SplitTable32 in.png"
+                                 LargeImageSource="icons\SplitTable32 in.png"
+                                 ToolTipTitle="Merge Cells "
+                                 ToolTipDescription="Merge selected cells in this table " />
+
+                <r:RibbonCommand x:Key="SplitCellsCommand"
+                                 CanExecute="SplitCellsCmdCanExecute"
+                                 Executed="SplitCellsCmdExecuted"
+                                 LabelTitle="Split Cells"
+                                 SmallImageSource="icons\SplitTable32 out.png"
+                                 LargeImageSource="icons\SplitTable32 out.png"
+                                 ToolTipTitle="Split Cells "
+                                 ToolTipDescription="Split selected cells in this table. Only previously merged cells can be split" />
+
+            </r:Ribbon.Resources>
+
+            <!-- Application Menu -->
+            <r:Ribbon.ApplicationMenu>
+                <r:RibbonApplicationMenu x:Name="ribbonAppMenu">
+
+                    <r:RibbonApplicationMenu.Command>
+                        <r:RibbonCommand ToolTipTitle="R-Web Reporting Application"
+                                         ToolTipDescription="Click here to open, save, or print your documents."
+
+                            SmallImageSource="icons\RWEB32a logo.png"   
+                                         LargeImageSource="icons\logo3.png" />
+                    </r:RibbonApplicationMenu.Command>
+
+                    <!--<r:RibbonApplicationMenu.RecentItemList>
+                        <r:RibbonHighlightingList MostRecentFileSelected="RibbonHighlightingList_MostRecentFileSelected"
+                           ItemsSource="{Binding Source={StaticResource UserFiles}}">
+                        </r:RibbonHighlightingList>
+
+                    </r:RibbonApplicationMenu.RecentItemList>-->
+
+                    <r:RibbonApplicationSplitMenuItem Header="New" Command="{StaticResource NewCommand}">
+                        <r:RibbonApplicationSplitMenuItem  Command="{StaticResource NewWellReportCommand}"/>
+                        <r:RibbonApplicationSplitMenuItem  Command="{StaticResource NewDailyReportCommand}"/>
+                    </r:RibbonApplicationSplitMenuItem>
+
+                    <Separator />
+
+                    <r:RibbonApplicationSplitMenuItem Header="Open" Command="{StaticResource OpenCommand}">
+                        <r:RibbonApplicationSplitMenuItem  Command="{StaticResource OpenTemplateCommand}"/>
+                        <r:RibbonApplicationSplitMenuItem  Command="{StaticResource OpenDailyTemplateCommand}"/>
+                        <r:RibbonApplicationMenuItem Command="{StaticResource OpenFileCommand}"/>
+                    </r:RibbonApplicationSplitMenuItem>
+
+                    <Separator />
+
+                    <r:RibbonApplicationSplitMenuItem Header="Save" Command="{StaticResource HSaveCommand}">
+                        <r:RibbonApplicationSplitMenuItem  Command="{StaticResource SaveCommand}"/>
+                        <r:RibbonApplicationSplitMenuItem  Header ="SaveAs" Command="{StaticResource HSaveAsCommand}">
+                            <r:RibbonApplicationSplitMenuItem Command="{StaticResource SaveAsTemplateCommand}"/>
+                            <r:RibbonApplicationSplitMenuItem Command="{StaticResource SaveAsDailyTemplateCommand}"/>
+                        </r:RibbonApplicationSplitMenuItem>
+                    </r:RibbonApplicationSplitMenuItem>
+
+                    <Separator />
+
+                    <r:RibbonApplicationMenuItem Command="{StaticResource SaveAsDocxCommand}" CommandParameter="docx" />
+
+                    <Separator />
+
+                    <r:RibbonApplicationSplitMenuItem Header="Print" Command="{StaticResource HPrintCommand}">
+                        <r:RibbonApplicationMenuItem Command="{StaticResource PrintCommand}"/>
+                        <r:RibbonApplicationMenuItem Command="{StaticResource PrintPreviewCommand}"/>
+                    </r:RibbonApplicationSplitMenuItem>
+
+                    <Separator />
+
+                    <r:RibbonApplicationMenuItem Command="{StaticResource CloseCommand}"/>
+
+                    <Separator />
+
+                    <r:RibbonApplicationSplitMenuItem Header="Template" Command="{StaticResource HTemplateCommand}">
+                        <r:RibbonApplicationSplitMenuItem Command="{StaticResource NewMasterTemplateCommand}"/>
+                        <r:RibbonApplicationSplitMenuItem  Header ="Open" Command="{StaticResource OpenCommand1}">
+                            <r:RibbonApplicationSplitMenuItem Command="{StaticResource OpenMasterTemplateCommand}"/>
+                            <r:RibbonApplicationSplitMenuItem Command="{StaticResource OpenMasterDailyTemplateCommand}"/>
+                        </r:RibbonApplicationSplitMenuItem>
+                        <r:RibbonApplicationSplitMenuItem  Header ="Save As" Command="{StaticResource HSaveAsCommand}">
+                            <r:RibbonApplicationSplitMenuItem Command="{StaticResource SaveAsMasterTemplateCommand}"/>
+                            <r:RibbonApplicationSplitMenuItem Command="{StaticResource SaveAsMasterDailyTemplateCommand}"/>
+                            <r:RibbonApplicationSplitMenuItem Command="{StaticResource SaveAsAllReportTemplateCommand}"/>
+                        </r:RibbonApplicationSplitMenuItem>
+                    </r:RibbonApplicationSplitMenuItem>
+                    
+                    <Separator />
+
+
+                    <r:RibbonApplicationMenu.Footer>
+                        <DockPanel LastChildFill="False" >
+                            <r:RibbonButton DockPanel.Dock="Right" Margin="2" Command="{StaticResource ExitApplicationCommand}" />
+                            <!--<r:RibbonButton DockPanel.Dock="Right" Margin="2" Command="{StaticResource ApplicationOptionsCommand}" />-->
+                        </DockPanel>
+                    </r:RibbonApplicationMenu.Footer>
+                </r:RibbonApplicationMenu>
+            </r:Ribbon.ApplicationMenu>
+
+            <!-- Quick Access Toolbar-->
+            <r:Ribbon.QuickAccessToolBar>
+                <r:RibbonQuickAccessToolBar>
+                    <r:RibbonButton Command="{StaticResource SaveCommand}" r:RibbonQuickAccessToolBar.Placement="InCustomizeMenuAndToolBar"/>
+                    <Separator/>
+                    <r:RibbonToggleButton x:Name="cmdQuickLivePreview" Command="{StaticResource LivePreviewCommand}" r:RibbonQuickAccessToolBar.Placement="InCustomizeMenuAndToolBar"/>
+                    <Separator/>
+                    <r:RibbonButton Command="{StaticResource UndoCommand}" r:RibbonQuickAccessToolBar.Placement="InCustomizeMenuAndToolBar"/>
+
+                    <!--<r:RibbonButton Command="{StaticResource NewTemplateCommand}" r:RibbonQuickAccessToolBar.Placement="InCustomizeMenu"/>-->
+                    <r:RibbonButton Command="{StaticResource OpenTemplateCommand}" r:RibbonQuickAccessToolBar.Placement="InCustomizeMenu"/>
+
+                    <!--<r:RibbonButton Command="{StaticResource SaveAsCommand}" r:RibbonQuickAccessToolBar.Placement="InCustomizeMenu"/>-->
+
+
+                    <r:RibbonButton Command="{StaticResource RedoCommand}" r:RibbonQuickAccessToolBar.Placement="InCustomizeMenu"/>
+                    <r:RibbonButton Command="{StaticResource PrintCommand}" r:RibbonQuickAccessToolBar.Placement="InCustomizeMenu"/>
+                    <r:RibbonButton Command="{StaticResource SendCommand}" r:RibbonQuickAccessToolBar.Placement="InCustomizeMenu"/>
+
+                </r:RibbonQuickAccessToolBar>
+            </r:Ribbon.QuickAccessToolBar>
+
+            <!-- Home Tab -->
+            <r:RibbonTab Label="Home">
+                <r:RibbonTab.Groups>
+
+                    <!-- Save -->
+                    <r:RibbonGroup>
+                        <r:RibbonGroup.Command>
+                            <r:RibbonCommand LabelTitle="Save" />
+                        </r:RibbonGroup.Command>
+                        <r:RibbonGroup.GroupSizeDefinitions>
+                            <r:RibbonGroupSizeDefinitionCollection>
+                                <r:RibbonGroupSizeDefinition>
+                                    <r:RibbonControlSizeDefinition ImageSize="Large" IsLabelVisible="True"/>
+                                    <r:RibbonControlSizeDefinition ImageSize="Large" IsLabelVisible="True"/>
+                                </r:RibbonGroupSizeDefinition>
+                            </r:RibbonGroupSizeDefinitionCollection>
+                        </r:RibbonGroup.GroupSizeDefinitions>
+                        <!--<r:RibbonButton Command="{StaticResource SaveCommand}"/>-->
+                        <r:RibbonDropDownButton Command="{StaticResource HSaveCommand}">
+                            <r:RibbonDropDownButton.Items>
+                                <r:RibbonApplicationSplitMenuItem  Command="{StaticResource SaveCommand}"/>
+                                <r:RibbonApplicationSplitMenuItem  Header ="SaveAs" Command="{StaticResource HSaveAsCommand}">
+                                    <r:RibbonApplicationSplitMenuItem Command="{StaticResource SaveAsTemplateCommand}"/>
+                                    <r:RibbonApplicationSplitMenuItem Command="{StaticResource SaveAsDailyTemplateCommand}"/>
+                                </r:RibbonApplicationSplitMenuItem>
+                            </r:RibbonDropDownButton.Items>
+                        </r:RibbonDropDownButton>
+
+                        <r:RibbonButton Command="{StaticResource SaveAsDocxCommand}" CommandParameter="docx"/>
+
+                        <!--<r:RibbonDropDownButton Command="{StaticResource SaveAsCommand}">
+                            <r:RibbonDropDownButton.Items>
+                                <r:RibbonApplicationMenuItem Header="Word (*.doc)"  Command="{StaticResource SaveAsDocCommand}" CommandParameter="doc"/>
+                                <r:RibbonApplicationMenuItem Header="Word (*.docx" Command="{StaticResource SaveAsDocxCommand}" CommandParameter="docx"/>
+                                <r:RibbonApplicationMenuItem Header="Publish" Command="{StaticResource SaveAsCommand}" />
+                            </r:RibbonDropDownButton.Items>
+                        </r:RibbonDropDownButton>-->
+
+                    </r:RibbonGroup>
+
+                    <!-- New Reports -->
+                    <r:RibbonGroup>
+                        <r:RibbonGroup.Command>
+                            <r:RibbonCommand LabelTitle="Reports" />
+                        </r:RibbonGroup.Command>
+                        <r:RibbonGroup.GroupSizeDefinitions>
+                            <r:RibbonGroupSizeDefinitionCollection>
+                                <r:RibbonGroupSizeDefinition>
+                                    <r:RibbonControlSizeDefinition ImageSize="Large" IsLabelVisible="True"/>
+                                    <r:RibbonControlSizeDefinition ImageSize="Large" IsLabelVisible="True"/>
+                                </r:RibbonGroupSizeDefinition>
+                            </r:RibbonGroupSizeDefinitionCollection>
+                        </r:RibbonGroup.GroupSizeDefinitions>
+
+                        <!--<r:RibbonGroup.GroupSizeDefinitions>
+                            <r:RibbonGroupSizeDefinitionCollection>
+                                <r:RibbonGroupSizeDefinition>
+                                    <r:RibbonControlSizeDefinition  ImageSize="Large" IsLabelVisible="True"/>
+                                    <r:RibbonControlSizeDefinition  ImageSize="Large" IsLabelVisible="True"/>
+                                    <r:RibbonControlSizeDefinition  ImageSize="Large" IsLabelVisible="True"/>
+                                </r:RibbonGroupSizeDefinition>
+                            </r:RibbonGroupSizeDefinitionCollection>
+                        </r:RibbonGroup.GroupSizeDefinitions>-->
+
+                        <r:RibbonDropDownButton Command="{StaticResource NewCommand}">
+                            <r:RibbonDropDownButton.Items>
+                                <r:RibbonApplicationSplitMenuItem  Command="{StaticResource NewWellReportCommand}"/>
+                                <r:RibbonApplicationSplitMenuItem  Command="{StaticResource NewDailyReportCommand}"/>
+                            </r:RibbonDropDownButton.Items>
+                        </r:RibbonDropDownButton>
+
+                        <r:RibbonDropDownButton Command="{StaticResource OpenCommand}">
+                            <r:RibbonDropDownButton.Items>
+                                <r:RibbonApplicationSplitMenuItem  Command="{StaticResource OpenTemplateCommand}"/>
+                                <r:RibbonApplicationSplitMenuItem  Command="{StaticResource OpenDailyTemplateCommand}"/>
+                                <r:RibbonApplicationSplitMenuItem  Command="{StaticResource OpenFileCommand}" />
+                            </r:RibbonDropDownButton.Items>
+                        </r:RibbonDropDownButton>
+
+                        <!--<r:RibbonButton Command="{StaticResource NewDailyReportCommand}"/>
+                        <r:RibbonButton Command="{StaticResource NewWellReportCommand}" />
+                        <r:RibbonButton Command="{StaticResource OpenTemplateCommand}" />-->
+
+                    </r:RibbonGroup>
+
+                    
+
+
+
+
+                    <!-- Document -->
+                    <r:RibbonGroup>
+                        <r:RibbonGroup.Command>
+                            <r:RibbonCommand LabelTitle="Document" />
+                        </r:RibbonGroup.Command>
+                        <r:RibbonGroup.GroupSizeDefinitions>
+                            <r:RibbonGroupSizeDefinitionCollection>
+                                <r:RibbonGroupSizeDefinition>
+                                    <r:RibbonControlSizeDefinition  ImageSize="Large" IsLabelVisible="True"/>
+                                </r:RibbonGroupSizeDefinition>
+                            </r:RibbonGroupSizeDefinitionCollection>
+                        </r:RibbonGroup.GroupSizeDefinitions>
+
+                        <r:RibbonButton Command="{StaticResource OpenFileCommand}" Name="RibbonButton1" />
+
+
+                    </r:RibbonGroup>
+
+
+                    <!-- Clip board -->
+                    <r:RibbonGroup>
+                        <r:RibbonGroup.Command>
+                            <r:RibbonCommand LabelTitle="Clipboard" />
+                        </r:RibbonGroup.Command>
+                        <r:RibbonGroup.GroupSizeDefinitions>
+                            <r:RibbonGroupSizeDefinitionCollection>
+                                <r:RibbonGroupSizeDefinition>
+                                    <r:RibbonControlSizeDefinition  ImageSize="Large" IsLabelVisible="True"/>
+                                    <r:RibbonControlSizeDefinition  ImageSize="Small" IsLabelVisible="True"/>
+                                    <r:RibbonControlSizeDefinition  ImageSize="Small" IsLabelVisible="True"/>
+                                    <r:RibbonControlSizeDefinition  ImageSize="Small" IsLabelVisible="True"/>
+                                </r:RibbonGroupSizeDefinition>
+                            </r:RibbonGroupSizeDefinitionCollection>
+                        </r:RibbonGroup.GroupSizeDefinitions>
+                        <r:RibbonButton Command="{StaticResource PasteCommand}"/>
+                        <r:RibbonButton Command="{StaticResource CutCommand}" />
+                        <r:RibbonButton Command="{StaticResource CopyCommand}" />
+                        <r:RibbonButton Command="{StaticResource FormatPainterCommand}"/>
+                    </r:RibbonGroup>
+
+                    <!-- Editing -->
+                    <r:RibbonGroup>
+                        <r:RibbonGroup.Command>
+                            <r:RibbonCommand LabelTitle="Editing" />
+                        </r:RibbonGroup.Command>
+                        <r:RibbonGroup.GroupSizeDefinitions>
+                            <r:RibbonGroupSizeDefinitionCollection>
+                                <r:RibbonGroupSizeDefinition>
+                                    <r:RibbonControlSizeDefinition  ImageSize="Large" IsLabelVisible="True"/>
+                                    <r:RibbonControlSizeDefinition  ImageSize="Small" IsLabelVisible="True"/>
+                                    <r:RibbonControlSizeDefinition  ImageSize="Small" IsLabelVisible="True"/>
+                                </r:RibbonGroupSizeDefinition>
+                            </r:RibbonGroupSizeDefinitionCollection>
+                        </r:RibbonGroup.GroupSizeDefinitions>
+                        <!--<r:RibbonButton Command="{StaticResource UndoCommand}"/>-->
+                        <r:RibbonButton Command="{StaticResource FindCommand}"/>
+                        <r:RibbonButton Command="{StaticResource ReplaceCommand}" />
+                        <r:RibbonButton Command="{StaticResource SelectAllCommand}" />
+                        <!--<r:RibbonButton Command="{StaticResource RedoCommand}" />-->
+                    </r:RibbonGroup>
+
+                    <!-- Template -->
+                    <r:RibbonGroup>
+                        <r:RibbonGroup.Command>
+                            <r:RibbonCommand LabelTitle="Refresh" />
+                        </r:RibbonGroup.Command>
+                        <r:RibbonGroup.GroupSizeDefinitions>
+                            <r:RibbonGroupSizeDefinitionCollection>
+                                <r:RibbonGroupSizeDefinition>
+                                    <r:RibbonControlSizeDefinition  ImageSize="Large" IsLabelVisible="True"/>
+                                </r:RibbonGroupSizeDefinition>
+                            </r:RibbonGroupSizeDefinitionCollection>
+                        </r:RibbonGroup.GroupSizeDefinitions>
+                        <r:RibbonToggleButton x:Name="cmdRefreshDatabase" Command="{StaticResource RefreshDatabaseCommand}"/>
+                    </r:RibbonGroup>
+                    
+                    <r:RibbonGroup>
+                        <r:RibbonGroup.Command>
+                            <r:RibbonCommand LabelTitle="Preview" />
+                        </r:RibbonGroup.Command>
+                        <r:RibbonGroup.GroupSizeDefinitions>
+                            <r:RibbonGroupSizeDefinitionCollection>
+                                <r:RibbonGroupSizeDefinition>
+                                    <r:RibbonControlSizeDefinition  ImageSize="Large" IsLabelVisible="True"/>
+
+                                </r:RibbonGroupSizeDefinition>
+
+                            </r:RibbonGroupSizeDefinitionCollection>
+
+                        </r:RibbonGroup.GroupSizeDefinitions>
+                        <r:RibbonToggleButton x:Name="cmdLivePreview" Command="{StaticResource LivePreviewCommand}"/>
+
+
+
+
+                    </r:RibbonGroup>
+
+                    
+
+
+
+
+
+
+
+
+
+
+
+
+
+                </r:RibbonTab.Groups>
+            </r:RibbonTab>
+
+            <!-- Insert Tab -->
+            <r:RibbonTab Label="Insert">
+                <r:RibbonTab.Groups>
+                    <!-- Insert -->
+
+                    <!-- File -->
+                    <r:RibbonGroup>
+                        <r:RibbonGroup.Command>
+                            <r:RibbonCommand LabelTitle="Objects" />
+                        </r:RibbonGroup.Command>
+                        <r:RibbonGroup.GroupSizeDefinitions>
+                            <r:RibbonGroupSizeDefinitionCollection>
+                                <r:RibbonGroupSizeDefinition>
+                                    <r:RibbonControlSizeDefinition  ImageSize="Large" IsLabelVisible="True"/>
+                                    <r:RibbonControlSizeDefinition  ImageSize="Large" IsLabelVisible="True"/>
+                                    <r:RibbonControlSizeDefinition  ImageSize="Large" IsLabelVisible="True"/>
+
+
+                                </r:RibbonGroupSizeDefinition>
+
+                            </r:RibbonGroupSizeDefinitionCollection>
+
+                        </r:RibbonGroup.GroupSizeDefinitions>
+                        <r:RibbonButton Command="{StaticResource InsertFileCommand}"/>
+                        <r:RibbonButton Command="{StaticResource InsertImageCommand}"/>
+                        <r:RibbonButton Command="{StaticResource InsertTextFrameCommand}"/>
+
+
+                    </r:RibbonGroup>
+
+
+                    <r:RibbonGroup>
+                        <r:RibbonGroup.Command>
+                            <r:RibbonCommand LabelTitle="Break" />
+                        </r:RibbonGroup.Command>
+                        <r:RibbonGroup.GroupSizeDefinitions>
+                            <r:RibbonGroupSizeDefinitionCollection>
+                                <r:RibbonGroupSizeDefinition>
+                                    <r:RibbonControlSizeDefinition  ImageSize="Large" IsLabelVisible="True"/>
+                                    <r:RibbonControlSizeDefinition  ImageSize="Large" IsLabelVisible="True"/>
+                                </r:RibbonGroupSizeDefinition>
+                            </r:RibbonGroupSizeDefinitionCollection>
+                        </r:RibbonGroup.GroupSizeDefinitions>
+
+                        <r:RibbonButton Command="{StaticResource PageBreakCommand}"/>
+                        <r:RibbonDropDownButton Command="{StaticResource SectionBreakCommand}">
+                            <r:RibbonDropDownButton.Items>
+                                <r:RibbonApplicationMenuItem Header="Section"  Command="{StaticResource SectionBreakCommand}"/>
+                                <r:RibbonApplicationMenuItem Header="Text Wrapping" Command="{StaticResource TextWrappingBreakCommand}" />
+                                <r:RibbonApplicationMenuItem Header="New Line" Command="{StaticResource SectionBreakNewLineCommand}" />
+                            </r:RibbonDropDownButton.Items>
+                        </r:RibbonDropDownButton>
+                    </r:RibbonGroup>
+
+
+                    <r:RibbonGroup>
+                        <r:RibbonGroup.Command>
+                            <r:RibbonCommand LabelTitle="Headers and Footers" />
+                        </r:RibbonGroup.Command>
+                        <r:RibbonGroup.GroupSizeDefinitions>
+                            <r:RibbonGroupSizeDefinitionCollection>
+                                <r:RibbonGroupSizeDefinition>
+                                    <r:RibbonControlSizeDefinition  ImageSize="Large" IsLabelVisible="True"/>
+                                    <r:RibbonControlSizeDefinition  ImageSize="Large" IsLabelVisible="True"/>
+                                    <r:RibbonControlSizeDefinition  ImageSize="Large" IsLabelVisible="True"/>
+                                    <r:RibbonControlSizeDefinition  ImageSize="Large" IsLabelVisible="True"/>
+                                    <r:RibbonControlSizeDefinition  ImageSize="Large" IsLabelVisible="True"/>
+                                </r:RibbonGroupSizeDefinition>
+                            </r:RibbonGroupSizeDefinitionCollection>
+                        </r:RibbonGroup.GroupSizeDefinitions>
+
+                        <r:RibbonDropDownButton   Command="{StaticResource MainHeaderCommand}"     >
+                            <r:RibbonDropDownButton.Items>
+                                <r:RibbonMenuItem Command="{StaticResource AddNewHeaderCommand}" CommandParameter="HEADER"/>
+                                <r:RibbonMenuItem Command="{StaticResource DeleteHeaderCommand}" CommandParameter="HEADER"/>
+                                <r:RibbonMenuItem Command="{StaticResource ActivateHeaderCommand}" CommandParameter="HEADER"/>
+                                <r:RibbonMenuItem Command="{StaticResource DeActivateHeaderCommand}" CommandParameter="HEADER"/>
+                            </r:RibbonDropDownButton.Items>
+                        </r:RibbonDropDownButton>
+
+                        <r:RibbonDropDownButton   Command="{StaticResource MainFPHeaderCommand}"     >
+                            <r:RibbonDropDownButton.Items>
+                                <r:RibbonMenuItem Command="{StaticResource AddNewFPHeaderCommand}" CommandParameter="FIRSTPAGEHEADER"/>
+                                <r:RibbonMenuItem Command="{StaticResource DeleteFPHeaderCommand}" CommandParameter="FIRSTPAGEHEADER"/>
+                                <r:RibbonMenuItem Command="{StaticResource ActivateFPHeaderCommand}" CommandParameter="FIRSTPAGEHEADER"/>
+                                <r:RibbonMenuItem Command="{StaticResource DeActivateFPHeaderCommand}" CommandParameter="FIRSTPAGEHEADER"/>
+                            </r:RibbonDropDownButton.Items>
+                        </r:RibbonDropDownButton>
+
+                        <r:RibbonDropDownButton   Command="{StaticResource MainFooterCommand}"     >
+                            <r:RibbonDropDownButton.Items>
+                                <r:RibbonMenuItem Command="{StaticResource AddNewFooterCommand}" CommandParameter="FOOTER"/>
+                                <r:RibbonMenuItem Command="{StaticResource DeleteFooterCommand}" CommandParameter="FOOTER"/>
+                                <r:RibbonMenuItem Command="{StaticResource ActivateFooterCommand}" CommandParameter="FOOTER"/>
+                                <r:RibbonMenuItem Command="{StaticResource DeActivateFooterCommand}" CommandParameter="FOOTER"/>
+                            </r:RibbonDropDownButton.Items>
+                        </r:RibbonDropDownButton>
+
+                        <r:RibbonDropDownButton   Command="{StaticResource MainFPFooterCommand}"     >
+                            <r:RibbonDropDownButton.Items>
+                                <r:RibbonMenuItem Command="{StaticResource AddNewFPFooterCommand}" CommandParameter="FIRSTPAGEFOOTER"/>
+                                <r:RibbonMenuItem Command="{StaticResource DeleteFPFooterCommand}" CommandParameter="FIRSTPAGEFOOTER"/>
+                                <r:RibbonMenuItem Command="{StaticResource ActivateFPFooterCommand}" CommandParameter="FIRSTPAGEFOOTER"/>
+                                <r:RibbonMenuItem Command="{StaticResource DeActivateFPFooterCommand}" CommandParameter="FIRSTPAGEFOOTER"/>
+                            </r:RibbonDropDownButton.Items>
+                        </r:RibbonDropDownButton>
+
+                        <r:RibbonButton Command="{StaticResource InsertPageNumberCommand}"/>
+                    </r:RibbonGroup>
+
+                    <!-- TOC TOF TOA -->
+                    <r:RibbonGroup Visibility="Hidden">
+                        <r:RibbonGroup.Command>
+                            <r:RibbonCommand LabelTitle="References" />
+                        </r:RibbonGroup.Command>
+                        <r:RibbonGroup.GroupSizeDefinitions>
+                            <r:RibbonGroupSizeDefinitionCollection>
+                                <r:RibbonGroupSizeDefinition>
+                                    <r:RibbonControlSizeDefinition  ImageSize="Large" IsLabelVisible="True" />
+                                    <r:RibbonControlSizeDefinition  ImageSize="Large" IsLabelVisible="True" />
+                                    <r:RibbonControlSizeDefinition  ImageSize="Large" IsLabelVisible="True" />
+
+
+                                </r:RibbonGroupSizeDefinition>
+
+                            </r:RibbonGroupSizeDefinitionCollection>
+
+                        </r:RibbonGroup.GroupSizeDefinitions>
+                        <r:RibbonButton Command="{StaticResource InsertTableOfContentsCommand}"/>
+                        <r:RibbonButton Command="{StaticResource InsertTableOfFiguresCommand}"/>
+                        <r:RibbonButton Command="{StaticResource InsertTableOfAuthoritiesCommand}"/>
+
+
+                    </r:RibbonGroup>
+
+
+
+                </r:RibbonTab.Groups>
+            </r:RibbonTab>
+
+            <!-- Windows Tab -->
+            <r:RibbonTab Label="View">
+                <r:RibbonTab.Groups>
+                    <r:RibbonGroup>
+                        <r:RibbonGroup.Command>
+                            <r:RibbonCommand LabelTitle="Document Views" />
+                        </r:RibbonGroup.Command>
+                        <r:RibbonGroup.GroupSizeDefinitions>
+                            <r:RibbonGroupSizeDefinitionCollection>
+                                <r:RibbonGroupSizeDefinition>
+                                    <r:RibbonControlSizeDefinition  ImageSize="Large" IsLabelVisible="True"/>
+                                    <r:RibbonControlSizeDefinition  ImageSize="Large" IsLabelVisible="True"/>
+
+                                </r:RibbonGroupSizeDefinition>
+
+                            </r:RibbonGroupSizeDefinitionCollection>
+
+                        </r:RibbonGroup.GroupSizeDefinitions>
+                        <r:RibbonButton Command="{StaticResource PageViewCommand}"/>
+                        <r:RibbonButton Command="{StaticResource DraftViewCommand}"/>
+
+
+                    </r:RibbonGroup>
+
+                    <r:RibbonGroup>
+                        <r:RibbonGroup.Command>
+                            <r:RibbonCommand LabelTitle="Toolbars" />
+                        </r:RibbonGroup.Command>
+                        <r:RibbonGroup.GroupSizeDefinitions>
+                            <r:RibbonGroupSizeDefinitionCollection>
+                                <r:RibbonGroupSizeDefinition>
+                                    <r:RibbonControlSizeDefinition  ImageSize="Small" IsLabelVisible="True"/>
+                                    <r:RibbonControlSizeDefinition  ImageSize="Small" IsLabelVisible="True"/>
+                                    <r:RibbonControlSizeDefinition  ImageSize="Small" IsLabelVisible="True"/>
+                                    <r:RibbonControlSizeDefinition  ImageSize="Small" IsLabelVisible="True"/>
+
+                                </r:RibbonGroupSizeDefinition>
+
+                            </r:RibbonGroupSizeDefinitionCollection>
+
+                        </r:RibbonGroup.GroupSizeDefinitions>
+
+                        <r:RibbonCheckBox   Command="{StaticResource ButtonBarViewCommand}" x:Name="chkButtonbar"    CommandParameter="ButtonBar" IsChecked="True" >
+
+                        </r:RibbonCheckBox>
+                        <r:RibbonCheckBox x:Name="chkStatusbar" Command="{StaticResource StatusBarViewCommand}" IsChecked="True" CommandParameter="Statusbar"/>
+                        <r:RibbonCheckBox x:Name="chkHruler" Command="{StaticResource HRulerViewCommand}" IsChecked="True" CommandParameter="HRuler"/>
+                        <r:RibbonCheckBox x:Name="chkVruler" Command="{StaticResource VRulerViewCommand}" IsChecked="True" CommandParameter="VRuler"/>
+
+
+
+                    </r:RibbonGroup>
+
+                    <r:RibbonGroup>
+                        <r:RibbonGroup.Command>
+                            <r:RibbonCommand LabelTitle="Zoom" />
+                        </r:RibbonGroup.Command>
+                        <r:RibbonGroup.GroupSizeDefinitions>
+                            <r:RibbonGroupSizeDefinitionCollection>
+                                <r:RibbonGroupSizeDefinition>
+                                    <r:RibbonControlSizeDefinition  ImageSize="Large" IsLabelVisible="True"/>
+                                    <r:RibbonControlSizeDefinition  ImageSize="Large" IsLabelVisible="True"/>
+                                    <r:RibbonControlSizeDefinition  ImageSize="Small" IsLabelVisible="True"/>
+                                    <r:RibbonControlSizeDefinition  ImageSize="Small" IsLabelVisible="True"/>
+
+                                </r:RibbonGroupSizeDefinition>
+
+                            </r:RibbonGroupSizeDefinitionCollection>
+
+                        </r:RibbonGroup.GroupSizeDefinitions>
+
+                        <r:RibbonDropDownButton   Command="{StaticResource ZoomCommand}"     >
+                            <r:RibbonDropDownButton.Items>
+                                <MenuItem  Header="25%"  Command="{StaticResource ZoomCommand}" CommandParameter="25"/>
+                                <MenuItem   Header="25%"  Command="{StaticResource ZoomCommand}" CommandParameter="25"/>
+                                <MenuItem  Header="50%"  Command="{StaticResource ZoomCommand}" CommandParameter="50"/>
+                                <MenuItem  Header="75%"  Command="{StaticResource ZoomCommand}" CommandParameter="75"/>
+                                <MenuItem  Header="100%"  Command="{StaticResource ZoomCommand}" CommandParameter="100"/>
+                                <MenuItem  Header="150%"  Command="{StaticResource ZoomCommand}" CommandParameter="150"/>
+                                <MenuItem  Header="200%"  Command="{StaticResource ZoomCommand}" CommandParameter="200"/>
+                                <MenuItem  Header="300%"  Command="{StaticResource ZoomCommand}" CommandParameter="300"/>
+                            </r:RibbonDropDownButton.Items>
+                        </r:RibbonDropDownButton>
+                        <r:RibbonButton   Command="{StaticResource Zoom100Command}"     />
+                        <r:RibbonButton   Command="{StaticResource ZoomInCommand}"     />
+                        <r:RibbonButton   Command="{StaticResource ZoomOutCommand}"     />
+
+
+
+
+                    </r:RibbonGroup>
+
+
+
+
+
+
+
+
+                </r:RibbonTab.Groups>
+
+            </r:RibbonTab>
+
+            <!-- Format Tab -->
+            <r:RibbonTab Label="Format">
+                <r:RibbonTab.Groups>
+                    <!-- Template Group -->
+                    <r:RibbonGroup>
+                        <r:RibbonGroup.Command>
+                            <r:RibbonCommand LabelTitle="Format" />
+                        </r:RibbonGroup.Command>
+                        <r:RibbonGroup.GroupSizeDefinitions>
+                            <r:RibbonGroupSizeDefinitionCollection>
+                                <r:RibbonGroupSizeDefinition>
+                                    <r:RibbonControlSizeDefinition  ImageSize="Large" IsLabelVisible="True"/>
+                                    <r:RibbonControlSizeDefinition  ImageSize="Large" IsLabelVisible="True"/>
+                                    <r:RibbonControlSizeDefinition  ImageSize="Small" IsLabelVisible="True"/>
+                                    <r:RibbonControlSizeDefinition  ImageSize="Small" IsLabelVisible="True"/>
+                                </r:RibbonGroupSizeDefinition>
+
+                            </r:RibbonGroupSizeDefinitionCollection>
+
+                        </r:RibbonGroup.GroupSizeDefinitions>
+
+                        <r:RibbonButton Command="{StaticResource StylesCommand}"/>
+                        <r:RibbonButton Command="{StaticResource FormatParaCommand}"/>
+                        <r:RibbonButton Command="{StaticResource FormatCharCommand}"/>
+                        <r:RibbonButton Command="{StaticResource FormatTabsCommand}"/>
+
+                    </r:RibbonGroup>
+
+                    <r:RibbonGroup>
+                        <r:RibbonGroup.Command>
+                            <r:RibbonCommand LabelTitle="Sections" />
+                        </r:RibbonGroup.Command>
+                        <r:RibbonGroup.GroupSizeDefinitions>
+                            <r:RibbonGroupSizeDefinitionCollection>
+                                <r:RibbonGroupSizeDefinition>
+                                    <r:RibbonControlSizeDefinition  ImageSize="Large" IsLabelVisible="True"/>
+                                    <r:RibbonControlSizeDefinition  ImageSize="Large" IsLabelVisible="True"/>
+                                    <r:RibbonControlSizeDefinition  ImageSize="Large" IsLabelVisible="True"/>
+                                    <r:RibbonControlSizeDefinition  ImageSize="Large" IsLabelVisible="True"/>
+                                </r:RibbonGroupSizeDefinition>
+
+                            </r:RibbonGroupSizeDefinitionCollection>
+
+                        </r:RibbonGroup.GroupSizeDefinitions>
+                        <r:RibbonButton Command="{StaticResource FormatPageCommand}"/>
+                        <r:RibbonButton Command="{StaticResource FormatSectionCommand}"/>
+                        <r:RibbonButton Command="{StaticResource FormatHeaderCommand}"/>
+                        <r:RibbonButton Command="{StaticResource FormatPageNumberCommand}"/>
+
+                    </r:RibbonGroup>
+
+                    <r:RibbonGroup>
+                        <r:RibbonGroup.Command>
+                            <r:RibbonCommand LabelTitle="Objects" />
+                        </r:RibbonGroup.Command>
+                        <r:RibbonGroup.GroupSizeDefinitions>
+                            <r:RibbonGroupSizeDefinitionCollection>
+                                <r:RibbonGroupSizeDefinition>
+                                    <r:RibbonControlSizeDefinition  ImageSize="Large" IsLabelVisible="True"/>
+
+                                </r:RibbonGroupSizeDefinition>
+
+                            </r:RibbonGroupSizeDefinitionCollection>
+
+                        </r:RibbonGroup.GroupSizeDefinitions>
+                        <r:RibbonButton Command="{StaticResource FormatImageCommand}"/>
+
+
+
+                    </r:RibbonGroup>
+
+
+                    <r:RibbonGroup>
+                        <r:RibbonGroup.Command>
+                            <r:RibbonCommand LabelTitle="Bullets and Numbering" />
+                        </r:RibbonGroup.Command>
+                        <r:RibbonGroup.GroupSizeDefinitions>
+                            <r:RibbonGroupSizeDefinitionCollection>
+                                <r:RibbonGroupSizeDefinition>
+                                    <r:RibbonControlSizeDefinition  ImageSize="Large" IsLabelVisible="True"/>
+                                    <r:RibbonControlSizeDefinition  ImageSize="Large" IsLabelVisible="True"/>
+                                    <r:RibbonControlSizeDefinition  ImageSize="Large" IsLabelVisible="True"/>
+
+                                </r:RibbonGroupSizeDefinition>
+
+                            </r:RibbonGroupSizeDefinitionCollection>
+
+                        </r:RibbonGroup.GroupSizeDefinitions>
+
+                        <r:RibbonButton Command="{StaticResource ListPropertiesCommand}" CommandParameter="Attributes" />
+                        <r:RibbonButton Command="{StaticResource IncreaseIndentCommand}" />
+                        <r:RibbonButton Command="{StaticResource DecreaseIndentCommand}" />
+
+                        <!--<r:RibbonButton Command="{StaticResource ListBulletsCommand}" CommandParameter="Bullets" />
+                        <r:RibbonButton Command="{StaticResource ListNumbersCommand}" CommandParameter="ArabicNumbers" />-->
+
+
+
+
+
+                    </r:RibbonGroup>
+
+
+                    <r:RibbonGroup>
+                        <r:RibbonGroup.Command>
+                            <r:RibbonCommand LabelTitle="Colour" />
+                        </r:RibbonGroup.Command>
+                        <r:RibbonGroup.GroupSizeDefinitions>
+                            <r:RibbonGroupSizeDefinitionCollection>
+                                <r:RibbonGroupSizeDefinition>
+                                    <r:RibbonControlSizeDefinition  ImageSize="Large" IsLabelVisible="True"/>
+                                    <r:RibbonControlSizeDefinition  ImageSize="Small" IsLabelVisible="True"/>
+                                    <r:RibbonControlSizeDefinition  ImageSize="Small" IsLabelVisible="True"/>
+
+                                </r:RibbonGroupSizeDefinition>
+
+                            </r:RibbonGroupSizeDefinitionCollection>
+
+                        </r:RibbonGroup.GroupSizeDefinitions>
+                        <r:RibbonButton Command="{StaticResource FormatTextColorCommand}" CommandParameter="TEXT"/>
+                        <r:RibbonButton Command="{StaticResource FormatTextBackgroundColorCommand}" CommandParameter="TEXTBACKGROUND"/>
+                        <r:RibbonButton Command="{StaticResource FormatDocumentColorCommand}" CommandParameter="DOCUMENTBACKGROUND"/>
+
+
+
+                    </r:RibbonGroup>
+
+
+
+                </r:RibbonTab.Groups>
+
+            </r:RibbonTab>
+
+            <!-- Tables Tab -->
+            <r:RibbonTab Label="Table">
+                <r:RibbonTab.Groups>
+
+                    <r:RibbonGroup>
+                        <r:RibbonGroup.Command>
+                            <r:RibbonCommand LabelTitle="Table"/>
+                        </r:RibbonGroup.Command>
+                        <r:RibbonGroup.GroupSizeDefinitions>
+                            <r:RibbonGroupSizeDefinitionCollection>
+                                <r:RibbonGroupSizeDefinition>
+                                    <r:RibbonControlSizeDefinition  ImageSize="Large" IsLabelVisible="True" />
+                                    <r:RibbonControlSizeDefinition  ImageSize="Large" IsLabelVisible="True"/>
+                                    <r:RibbonControlSizeDefinition  ImageSize="Large" IsLabelVisible="True"/>
+                                </r:RibbonGroupSizeDefinition>
+                            </r:RibbonGroupSizeDefinitionCollection>
+                        </r:RibbonGroup.GroupSizeDefinitions>
+
+                        <r:RibbonDropDownButton   Command="{StaticResource SelectTCommand}"     >
+                            <r:RibbonDropDownButton.Items>
+                                <r:RibbonMenuItem Command="{StaticResource SelectCellCommand}" />
+                                <r:RibbonMenuItem Command="{StaticResource SelectRowCommand}" />
+                                <r:RibbonMenuItem Command="{StaticResource SelectTableCommand}" />
+                                <!--<r:RibbonMenuItem Command="{StaticResource SelectColumnCommand}" />-->
+                            </r:RibbonDropDownButton.Items>
+                        </r:RibbonDropDownButton>
+                        <r:RibbonButton Command="{StaticResource TableFormatCommand}" />
+                        <r:RibbonToggleButton IsChecked="True" Command="{StaticResource TableGridCommand}" />
+                    </r:RibbonGroup>
+
+
+                    <r:RibbonGroup>
+                        <r:RibbonGroup.Command>
+                            <r:RibbonCommand LabelTitle="Rows and Columns"/>
+                        </r:RibbonGroup.Command>
+                        <r:RibbonGroup.GroupSizeDefinitions>
+                            <r:RibbonGroupSizeDefinitionCollection>
+                                <r:RibbonGroupSizeDefinition>
+                                    <r:RibbonControlSizeDefinition  ImageSize="Large" IsLabelVisible="True"/>
+                                    <r:RibbonControlSizeDefinition  ImageSize="Large" IsLabelVisible="True"/>
+                                    <r:RibbonControlSizeDefinition  ImageSize="Large" IsLabelVisible="True"/>
+                                    <r:RibbonControlSizeDefinition  ImageSize="Large" IsLabelVisible="True"/>
+                                    <r:RibbonControlSizeDefinition  ImageSize="Large" IsLabelVisible="True"/>
+                                    <r:RibbonControlSizeDefinition  ImageSize="Large" IsLabelVisible="True"/>
+                                    <r:RibbonControlSizeDefinition  ImageSize="Large" IsLabelVisible="True"/>
+                                </r:RibbonGroupSizeDefinition>
+                            </r:RibbonGroupSizeDefinitionCollection>
+                        </r:RibbonGroup.GroupSizeDefinitions>
+
+                        <r:RibbonButton Command="{StaticResource InsertTableCommand}"/>
+                        <r:RibbonButton Command="{StaticResource GroupTableCommand}"/>
+                        <!--<r:RibbonButton Command="{StaticResource TableInsertTenRows}" />-->
+
+                        <r:RibbonDropDownButton   Command="{StaticResource DeleteTCommand}"     >
+                            <r:RibbonDropDownButton.Items>
+                                <r:RibbonMenuItem Command="{StaticResource DeleteTableColumnCommand}" />
+                                <r:RibbonMenuItem Command="{StaticResource DeleteTableRowCommand}" />
+                                <r:RibbonMenuItem Command="{StaticResource DeleteTableCommand}" />
+                            </r:RibbonDropDownButton.Items>
+                        </r:RibbonDropDownButton>
+
+                        <r:RibbonButton Command="{StaticResource TableRowAboveCommand}" CommandParameter="ABOVE"/>
+                        <r:RibbonButton Command="{StaticResource TableRowBelowCommand}" CommandParameter="BELOW"/>
+                        <r:RibbonButton Command="{StaticResource TableColumnToLeftCommand}" CommandParameter="LEFT"/>
+                        <r:RibbonButton Command="{StaticResource TableColumnToRightCommand}" CommandParameter="RIGHT"/>
+
+                        
+                    </r:RibbonGroup>
+
+
+
+                    <r:RibbonGroup>
+                        <r:RibbonGroup.Command>
+                            <r:RibbonCommand LabelTitle="Split" />
+                        </r:RibbonGroup.Command>
+                        <r:RibbonGroup.GroupSizeDefinitions>
+                            <r:RibbonGroupSizeDefinitionCollection>
+                                <r:RibbonGroupSizeDefinition>
+                                    <r:RibbonControlSizeDefinition  ImageSize="Large" IsLabelVisible="True"/>
+                                    <r:RibbonControlSizeDefinition  ImageSize="Large" IsLabelVisible="True"/>
+                                </r:RibbonGroupSizeDefinition>
+
+                            </r:RibbonGroupSizeDefinitionCollection>
+
+                        </r:RibbonGroup.GroupSizeDefinitions>
+
+                        <r:RibbonButton Command="{StaticResource SplitTableAboveCommand}" CommandParameter="ABOVE"/>
+                        <r:RibbonButton Command="{StaticResource SplitTableBelowCommand}" CommandParameter="BELOW"/>
+                    </r:RibbonGroup>
+
+                    <r:RibbonGroup>
+                        <r:RibbonGroup.Command>
+                            <r:RibbonCommand LabelTitle="Cells" />
+                        </r:RibbonGroup.Command>
+
+                        <r:RibbonGroup.GroupSizeDefinitions>
+                            <r:RibbonGroupSizeDefinitionCollection>
+                                <r:RibbonGroupSizeDefinition>
+                                    <r:RibbonControlSizeDefinition ImageSize="Large" IsLabelVisible="True"/>
+                                    <r:RibbonControlSizeDefinition ImageSize="Large" IsLabelVisible="True"/>
+                                </r:RibbonGroupSizeDefinition>
+                            </r:RibbonGroupSizeDefinitionCollection>
+                        </r:RibbonGroup.GroupSizeDefinitions>
+
+                        <r:RibbonButton Command="{StaticResource MergeCellsCommand}" />
+                        <r:RibbonButton Command="{StaticResource SplitCellsCommand}" />
+                    </r:RibbonGroup>
+                </r:RibbonTab.Groups>
+
+            </r:RibbonTab>
+
+            <!-- Settings -->
+            <r:RibbonTab Label="Settings">
+                <!-- Template -->
+                <r:RibbonGroup>
+                    <r:RibbonGroup.Command>
+                        <r:RibbonCommand LabelTitle="Template" />
+                    </r:RibbonGroup.Command>
+                    <r:RibbonGroup.GroupSizeDefinitions>
+                        <r:RibbonGroupSizeDefinitionCollection>
+                            <r:RibbonGroupSizeDefinition>
+
+                                <r:RibbonControlSizeDefinition  ImageSize="Large" IsLabelVisible="True"/>
+                                <r:RibbonControlSizeDefinition  ImageSize="Large" IsLabelVisible="True"/>
+                                <r:RibbonControlSizeDefinition  ImageSize="Small" IsLabelVisible="True"/>
+                                <r:RibbonControlSizeDefinition  ImageSize="Small" IsLabelVisible="True"/>
+                            </r:RibbonGroupSizeDefinition>
+
+                        </r:RibbonGroupSizeDefinitionCollection>
+
+                    </r:RibbonGroup.GroupSizeDefinitions>
+
+                    <r:RibbonToggleButton x:Name="cmdMetric" IsChecked="True"  Command="{StaticResource MetricCommand}"/>
+                    <r:RibbonToggleButton x:Name="cmdImperial" Command="{StaticResource ImperialCommand}"/>
+                    <r:RibbonToggleButton x:Name="cmdCustom" Command="{StaticResource CustomCommand}"/>
+                    <r:RibbonToggleButton x:Name="cmdAPI" Command="{StaticResource APICommand}"/>
+
+
+
+                </r:RibbonGroup>
+
+                <!-- Database Group -->
+                <r:RibbonGroup>
+                    <r:RibbonGroup.Command>
+                        <r:RibbonCommand LabelTitle="Database" />
+                    </r:RibbonGroup.Command>
+                    <r:RibbonGroup.GroupSizeDefinitions>
+                        <r:RibbonGroupSizeDefinitionCollection>
+                            <r:RibbonGroupSizeDefinition>
+                                <r:RibbonControlSizeDefinition  ImageSize="Large" IsLabelVisible="True"/>
+                                <r:RibbonControlSizeDefinition  ImageSize="Small" IsLabelVisible="True"/>
+                                <r:RibbonControlSizeDefinition  ImageSize="Small" IsLabelVisible="True"/>
+                                <r:RibbonControlSizeDefinition  ImageSize="Small" IsLabelVisible="True"/>
+                            </r:RibbonGroupSizeDefinition>
+                        </r:RibbonGroupSizeDefinitionCollection>
+                    </r:RibbonGroup.GroupSizeDefinitions>
+                    <r:RibbonButton Command="{StaticResource SelectProjectCommand}"/>
+                    <r:RibbonButton Command="{StaticResource ChangeDatabaseCommand}"/>
+                    <r:RibbonButton Command="{StaticResource RefreshDatabaseCommand}"/>
+
+                    <!--<r:RibbonButton Command="{StaticResource OpenMasterTemplateFolderCommand}"/>-->
+                    <r:RibbonButton Command="{StaticResource ChangeTemplateFolderCommand}"/>
+
+
+                </r:RibbonGroup>
+
+
+                <r:RibbonGroup>
+                    <r:RibbonGroup.Command>
+                        <r:RibbonCommand LabelTitle="Options" />
+                    </r:RibbonGroup.Command>
+                    <r:RibbonGroup.GroupSizeDefinitions>
+                        <r:RibbonGroupSizeDefinitionCollection>
+                            <r:RibbonGroupSizeDefinition>
+                                <r:RibbonControlSizeDefinition  ImageSize="Large" IsLabelVisible="True"/>
+
+                            </r:RibbonGroupSizeDefinition>
+                        </r:RibbonGroupSizeDefinitionCollection>
+                    </r:RibbonGroup.GroupSizeDefinitions>
+                    <r:RibbonButton Command="{StaticResource ApplicationOptionsCommand}"/>
+
+
+
+                </r:RibbonGroup>
+            </r:RibbonTab>
+        </r:Ribbon>
+        <!--<StatusBar  DockPanel.Dock="Bottom" Height="30"  VerticalContentAlignment="Stretch" HorizontalAlignment="Stretch">
+            <Label Content="Well:"/>
+            
+        </StatusBar>-->
+        <StatusBar DockPanel.Dock="Bottom">
+            <StatusBar.ItemsPanel>
+                <ItemsPanelTemplate>
+                    <Grid>
+                        <Grid.RowDefinitions>
+                            <RowDefinition Height="*"/>
+                        </Grid.RowDefinitions>
+                        <Grid.ColumnDefinitions>
+                            <ColumnDefinition Width="Auto"/>
+                            <ColumnDefinition Width="Auto"/>
+                            <ColumnDefinition Width="Auto"/>
+                            <ColumnDefinition Width="*"/>
+                            <ColumnDefinition Width="Auto"/>
+                            <ColumnDefinition Width="Auto"/>
+                        </Grid.ColumnDefinitions>
+                    </Grid>
+                </ItemsPanelTemplate>
+            </StatusBar.ItemsPanel>
+            <StatusBarItem>
+                <TextBox  IsReadOnly="True" ToolTip="Current well" x:Name="txtCurrentWell" Width="Auto" Margin="5" Text="well not set" Background="{StaticResource StatusBarTextBackground}" Padding="1" Foreground="Black" OpacityMask="Black" FontStretch="Normal" BorderThickness="1" />
+            </StatusBarItem>
+            <StatusBarItem x:Name="sbiDGRDate" Grid.Column="1" Visibility="Collapsed">
+                <TextBox IsReadOnly="True" ToolTip="DGR Date" x:Name="txtDGRDate" Width="Auto" Margin="3"  Background="#FFFFE674" BorderThickness="1" />
+            </StatusBarItem>
+            <StatusBarItem x:Name="sbDocumentType" Grid.Column="2" >
+                <TextBox IsReadOnly="True" ToolTip="Document Type" x:Name="txtDocumentType" Width="Auto" Margin="3"  Background="{StaticResource StatusBarTextBackground}" BorderThickness="1" />
+            </StatusBarItem>
+            <StatusBarItem Grid.Column="3" HorizontalAlignment="Right">
+                <TextBox IsReadOnly="True" ToolTip="Database connection" x:Name="txtDBConnection" Margin="3"  HorizontalAlignment="Right" Background="{StaticResource StatusBarTextBackground}" BorderThickness="1" />
+            </StatusBarItem>
+
+            <StatusBarItem Grid.Column="4">
+                <TextBox IsReadOnly="True" ToolTip="Logged in user" x:Name="txtCurrentUser" Width="Auto" Margin="3" Text="" Background="{StaticResource StatusBarTextBackground}" HorizontalAlignment="Right" BorderThickness="1" />
+            </StatusBarItem>
+            <StatusBarItem Grid.Column="5">
+                <TextBox IsReadOnly="True" ToolTip="Version" x:Name="txtVersion" Width="Auto" Margin="3"  Background="{StaticResource StatusBarTextBackground}" Text= "version (set at run-time)"  HorizontalAlignment="Right" BorderThickness="1" />
+            </StatusBarItem>
+
+        </StatusBar>
+        <DockPanel x:Name="dockPanel" LastChildFill="True">
+            <ad:DockingManager x:Name="dockManager">
+
+                <ad:ResizingPanel Orientation="Vertical">
+                    <ad:ResizingPanel Orientation="Horizontal"  >
+                        <ad:DockablePane ad:ResizingPanel.ResizeWidth="200" x:Name="dpWellExplorer">
+                            <ad:DockableContent x:Name="dcWellExplorer" IsCloseable="False" Title="Data Items      ">
+                                <!-- Data Item Search control loaded here -->
+                            </ad:DockableContent>
+
+                        </ad:DockablePane>
+
+                        <ad:DocumentPane  x:Name="documentsHost" SelectionChanged="documentsHost_SelectionChanged">
+                            <!-- the text controls are loaded in here -->
+                        </ad:DocumentPane>
+                        
+                        <ad:DockablePane ad:ResizingPanel.ResizeWidth="250" x:Name="dpFieldExplorer">
+                            <ad:DockableContent  x:Name="dcFieldExplorer" IsCloseable="False" Title="Document Fields      ">
+                                <!-- Field Explorer loaded here -->
+                            </ad:DockableContent>
+                        </ad:DockablePane>
+
+                    </ad:ResizingPanel>
+
+
+                    <ad:DockablePane ad:ResizingPanel.ResizeHeight="220" x:Name="dpDataExplorer" HorizontalContentAlignment="Center"  >
+                        <ad:DockableContent x:Name="dcDataExplorer" IsCloseable="False" Title="Field/Table Definitions      "    >
+                            <!-- Data Explorer loaded here -->
+                        </ad:DockableContent>
+                    </ad:DockablePane>
+                </ad:ResizingPanel>
+            </ad:DockingManager>
+        </DockPanel>
+
+    </DockPanel>
+</r:RibbonWindow>

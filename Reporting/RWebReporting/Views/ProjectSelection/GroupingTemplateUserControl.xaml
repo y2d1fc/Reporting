@@ -1,0 +1,40 @@
+﻿<UserControl x:Class="GroupingTemplateUserControl"
+             xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:r="clr-namespace:RWebReporting"
+             xmlns:v="clr-namespace:RWebReporting.ViewModels.ProjectSelection">
+
+    <UserControl.Resources>
+        <HierarchicalDataTemplate 
+            DataType="{x:Type v:GroupTemplateViewModel}" 
+            ItemsSource="{Binding GroupTemplateList}">
+            <Grid>
+                <Grid.ColumnDefinitions>
+                    <ColumnDefinition Width="Auto"/>
+                    <ColumnDefinition Width="*"/>
+                </Grid.ColumnDefinitions>
+                <Image Width="16" Height="16" Source="/icons/Open.png" />
+                <TextBlock Text="{Binding FolderName}" Grid.Column="1" VerticalAlignment="Center" Margin="3,1,1,1" HorizontalAlignment="Left"/>
+            </Grid>
+        </HierarchicalDataTemplate>
+    </UserControl.Resources>
+
+    <Grid>
+        <Grid.RowDefinitions>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="*"/>
+        </Grid.RowDefinitions>
+        <TextBlock Text="Grouping:" Margin="3" FontWeight="Bold"/>
+        <TreeView Margin="6" 
+                  Grid.Row="1" 
+                  ItemsSource="{Binding GroupTemplateList}" 
+                  ScrollViewer.VerticalScrollBarVisibility="Auto">
+            <TreeView.ItemContainerStyle>
+                <Style TargetType="{x:Type TreeViewItem}">
+                    <Setter Property="IsExpanded" Value="True"/>
+                    <Setter Property="IsSelected" Value="{Binding IsSelected, Mode=TwoWay}"/>
+                </Style>
+            </TreeView.ItemContainerStyle>
+        </TreeView>
+    </Grid>
+</UserControl>

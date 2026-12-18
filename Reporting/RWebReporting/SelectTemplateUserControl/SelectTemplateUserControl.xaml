@@ -1,0 +1,28 @@
+﻿<UserControl x:Class="SelectTemplateUserControl"
+             xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+             xmlns:r="clr-namespace:RWebReporting"
+             xmlns:wt="http://schemas.microsoft.com/wpf/2008/toolkit"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml">
+    <Grid>
+        <Grid.RowDefinitions>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="*"/>
+        </Grid.RowDefinitions>
+        <TextBlock Grid.Row="0" Text="Select Template:" Margin="3" FontWeight="Bold"/>
+        <wt:DataGrid 
+                ItemsSource="{Binding FileCollection}" 
+                Margin="3"
+                Grid.Row="1"
+                AutoGenerateColumns="False">
+            <wt:DataGrid.Columns>
+                <wt:DataGridTextColumn Header="Name" Binding="{Binding Name}" Width="Auto"/>
+                <wt:DataGridTextColumn Header="Modified" Binding="{Binding Path=LastWriteTime, StringFormat='dd/MM/yyyy hh:mm:ss tt'}" Width="Auto"/>
+            </wt:DataGrid.Columns>
+            <wt:DataGrid.ItemContainerStyle>
+                <Style TargetType="{x:Type wt:DataGridRow}">
+                    <Setter Property="IsSelected" Value="{Binding Path=IsSelected, Mode=TwoWay}"/>
+                </Style>
+            </wt:DataGrid.ItemContainerStyle>
+        </wt:DataGrid>
+    </Grid>
+</UserControl>

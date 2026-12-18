@@ -1,0 +1,41 @@
+﻿<UserControl x:Class="SelectDGRHideUserControl"
+             xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             >
+    <Grid>
+        <Grid.RowDefinitions>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="*"/>
+        </Grid.RowDefinitions>
+        <TextBlock Text="Hide DGR:" FontWeight="Bold" Margin="3"/>
+        
+        <Grid Grid.Row="2">
+            <Grid.RowDefinitions>
+                <RowDefinition Height="Auto"/>
+                <RowDefinition Height="Auto"/>
+                <RowDefinition Height="Auto"/>
+                <RowDefinition Height="Auto"/>
+            </Grid.RowDefinitions>
+            <Grid.ColumnDefinitions>
+                <ColumnDefinition Width="*"/>
+                <ColumnDefinition Width="*"/>
+                <ColumnDefinition Width="*"/>
+            </Grid.ColumnDefinitions>
+
+            <CheckBox Grid.Row="0" Grid.Column="0" Content="Fluorescence Section   " IsChecked="{Binding IsChecked, Mode=TwoWay}"/>
+            <CheckBox Grid.Row="1" Grid.Column="0" Content="Mudlogging Section" IsChecked="{Binding IsCheckedMS, Mode=TwoWay}" />
+            <CheckBox Grid.Row="2" Grid.Column="0" Content="Sampling Section" IsChecked="{Binding IsCheckedSS, Mode=TwoWay}"/>
+            <CheckBox Grid.Row="3" Grid.Column="0" Content="Gas Section" IsChecked="{Binding IsCheckedGS, Mode=TwoWay}"/>
+
+            <CheckBox Grid.Row="0" Grid.Column="1" Content="Lithology Section" IsChecked="{Binding IsCheckedLS, Mode=TwoWay}"/>
+            <CheckBox Grid.Row="1" Grid.Column="1" Content="Wireline Section" IsChecked="{Binding IsCheckedWS, Mode=TwoWay}"/>
+            <CheckBox Grid.Row="2" Grid.Column="1" Content="Fm Pressure Section" IsChecked="{Binding IsCheckedFPS, Mode=TwoWay}"/>
+            <CheckBox Grid.Row="3" Grid.Column="1" Content="Formation Tops Section   " IsChecked="{Binding IsCheckedFTS, Mode=TwoWay}"/>
+
+            <CheckBox Grid.Row="0" Grid.Column="2" Content="Remarks Section" IsChecked="{Binding IsCheckedRS, Mode=TwoWay}"/>
+            <CheckBox Grid.Row="1" Grid.Column="2" Content="MWD Section" IsChecked="{Binding IsCheckedMWDS, Mode=TwoWay}"/>
+            <CheckBox Grid.Row="2" Grid.Column="2" Content="Calcimetry Section   " IsChecked="{Binding IsCheckedCS, Mode=TwoWay}"/>
+            <CheckBox Grid.Row="3" Grid.Column="2" Content="Survey" IsChecked="{Binding IsCheckedS, Mode=TwoWay}"/>
+        </Grid>
+    </Grid>
+</UserControl>

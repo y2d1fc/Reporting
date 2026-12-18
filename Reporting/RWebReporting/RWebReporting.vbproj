@@ -1,0 +1,1243 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<Project ToolsVersion="4.0" DefaultTargets="Build" xmlns="http://schemas.microsoft.com/developer/msbuild/2003">
+  <PropertyGroup>
+    <Configuration Condition=" '$(Configuration)' == '' ">Debug</Configuration>
+    <Platform Condition=" '$(Platform)' == '' ">AnyCPU</Platform>
+    <ProjectGuid>{1352F073-B8FD-4F8C-A4A6-76BFE135310B}</ProjectGuid>
+    <ProjectTypeGuids>{60dc8134-eba5-43b8-bcc9-bb4bc16c2548};{F184B08F-C81C-45F6-A57F-5ABD9991F28F}</ProjectTypeGuids>
+    <OutputType>WinExe</OutputType>
+    <RootNamespace>RWebReporting</RootNamespace>
+    <AssemblyName>RWebReporting</AssemblyName>
+    <TargetFrameworkVersion>v4.0</TargetFrameworkVersion>
+    <MyType>Custom</MyType>
+    <OptionExplicit>On</OptionExplicit>
+    <OptionCompare>Binary</OptionCompare>
+    <OptionStrict>On</OptionStrict>
+    <OptionInfer>On</OptionInfer>
+    <IsWebBootstrapper>false</IsWebBootstrapper>
+    <ManifestCertificateThumbprint>C98C281C222DE5A4801DB6A00831E80BE6CD3D41</ManifestCertificateThumbprint>
+    <ManifestKeyFile>RWebReporting_TemporaryKey.pfx</ManifestKeyFile>
+    <GenerateManifests>true</GenerateManifests>
+    <SignManifests>false</SignManifests>
+    <ExpressionBlendVersion>3.0.1927.0</ExpressionBlendVersion>
+    <ApplicationIcon>Images\ImgReporting.ico</ApplicationIcon>
+    <FileUpgradeFlags>
+    </FileUpgradeFlags>
+    <UpgradeBackupLocation>
+    </UpgradeBackupLocation>
+    <OldToolsVersion>3.5</OldToolsVersion>
+    <TargetFrameworkProfile>
+    </TargetFrameworkProfile>
+    <PublishUrl>I:\RWebPublish\</PublishUrl>
+    <Install>true</Install>
+    <InstallFrom>Disk</InstallFrom>
+    <UpdateEnabled>false</UpdateEnabled>
+    <UpdateMode>Foreground</UpdateMode>
+    <UpdateInterval>7</UpdateInterval>
+    <UpdateIntervalUnits>Days</UpdateIntervalUnits>
+    <UpdatePeriodically>false</UpdatePeriodically>
+    <UpdateRequired>false</UpdateRequired>
+    <MapFileExtensions>true</MapFileExtensions>
+    <ApplicationRevision>11</ApplicationRevision>
+    <ApplicationVersion>1.0.62.%2a</ApplicationVersion>
+    <UseApplicationTrust>false</UseApplicationTrust>
+    <PublishWizardCompleted>true</PublishWizardCompleted>
+    <BootstrapperEnabled>true</BootstrapperEnabled>
+  </PropertyGroup>
+  <PropertyGroup Condition=" '$(Configuration)|$(Platform)' == 'Debug|AnyCPU' ">
+    <DebugSymbols>true</DebugSymbols>
+    <DebugType>full</DebugType>
+    <DefineDebug>true</DefineDebug>
+    <DefineTrace>true</DefineTrace>
+    <IncrementalBuild>true</IncrementalBuild>
+    <OutputPath>..\Output\RWebReporting\bin\Debug\</OutputPath>
+    <DocumentationFile>RWebReporting.xml</DocumentationFile>
+    <NoWarn>42314,42353,42354,42355</NoWarn>
+    <PlatformTarget>x86</PlatformTarget>
+    <CodeAnalysisRuleSet>AllRules.ruleset</CodeAnalysisRuleSet>
+    <WarningsAsErrors>41999,42016,42017,42018,42019,42020,42021,42022,42032,42036</WarningsAsErrors>
+    <UseVSHostingProcess>true</UseVSHostingProcess>
+  </PropertyGroup>
+  <PropertyGroup Condition=" '$(Configuration)|$(Platform)' == 'Release|AnyCPU' ">
+    <DebugSymbols>false</DebugSymbols>
+    <DefineDebug>false</DefineDebug>
+    <DefineTrace>true</DefineTrace>
+    <IncrementalBuild>false</IncrementalBuild>
+    <Optimize>true</Optimize>
+    <OutputPath>bin\Release\</OutputPath>
+    <DocumentationFile>RWebReporting.xml</DocumentationFile>
+    <NoWarn>42314,42353,42354,42355</NoWarn>
+    <PlatformTarget>x86</PlatformTarget>
+    <CodeAnalysisRuleSet>AllRules.ruleset</CodeAnalysisRuleSet>
+    <WarningsAsErrors>41999,42016,42017,42018,42019,42020,42021,42022,42032,42036</WarningsAsErrors>
+  </PropertyGroup>
+  <PropertyGroup>
+    <ApplicationManifest>My Project\app.manifest</ApplicationManifest>
+  </PropertyGroup>
+  <PropertyGroup>
+    <SignAssembly>false</SignAssembly>
+  </PropertyGroup>
+  <ItemGroup>
+    <Reference Include="AttachedCommandBehavior">
+      <HintPath>..\Output\AttachedCommandBehavior\bin\Debug\AttachedCommandBehavior.dll</HintPath>
+      <Private>True</Private>
+    </Reference>
+    <Reference Include="AvalonDock">
+      <HintPath>..\Output\AvalonDock\v35\bin\Debug\AvalonDock.dll</HintPath>
+      <Private>False</Private>
+    </Reference>
+    <Reference Include="bbv.Common.EventBroker, Version=0.0.0.0, Culture=neutral, PublicKeyToken=917bca444d1f2b4c, processorArchitecture=MSIL">
+      <SpecificVersion>False</SpecificVersion>
+      <HintPath>.\bbv.Common.EventBroker.dll</HintPath>
+      <Private>False</Private>
+    </Reference>
+    <Reference Include="DocumentFormat.OpenXml">
+      <HintPath>..\Control Binary\DocumentFormat.OpenXml.dll</HintPath>
+      <Private>False</Private>
+    </Reference>
+    <Reference Include="FtirControl, Version=1.0.0.2, Culture=neutral, processorArchitecture=x86">
+      <SpecificVersion>False</SpecificVersion>
+      <HintPath>.\FtirControl.dll</HintPath>
+    </Reference>
+    <Reference Include="Interop.HornerGraphics">
+      <HintPath>obj\Debug\Interop.HornerGraphics.dll</HintPath>
+      <EmbedInteropTypes>True</EmbedInteropTypes>
+    </Reference>
+    <Reference Include="log4net, Version=1.2.10.0, Culture=neutral, PublicKeyToken=1b44e1d426115821, processorArchitecture=MSIL">
+      <SpecificVersion>False</SpecificVersion>
+      <HintPath>.\log4net.dll</HintPath>
+      <Private>False</Private>
+    </Reference>
+    <Reference Include="Microsoft.Office.Interop.Word, Version=12.0.0.0, Culture=neutral, PublicKeyToken=71e9bce111e9429c">
+      <EmbedInteropTypes>True</EmbedInteropTypes>
+    </Reference>
+    <Reference Include="Microsoft.SqlServer.ConnectionInfo, Version=10.0.0.0, Culture=neutral, PublicKeyToken=89845dcd8080cc91, processorArchitecture=MSIL">
+      <SpecificVersion>False</SpecificVersion>
+      <HintPath>..\Microsoft.SqlServer.ConnectionInfo.dll</HintPath>
+    </Reference>
+    <Reference Include="Microsoft.SqlServer.Smo, Version=10.0.0.0, Culture=neutral, PublicKeyToken=89845dcd8080cc91, processorArchitecture=MSIL">
+      <SpecificVersion>False</SpecificVersion>
+      <HintPath>..\Microsoft.SqlServer.Smo.dll</HintPath>
+    </Reference>
+    <Reference Include="RibbonControlsLibrary, Version=3.5.31016.1, Culture=neutral, PublicKeyToken=31bf3856ad364e35, processorArchitecture=MSIL">
+      <SpecificVersion>False</SpecificVersion>
+      <HintPath>..\Control Binary\RibbonControlsLibrary.dll</HintPath>
+      <Private>False</Private>
+    </Reference>
+    <Reference Include="RWeb.ApplicationBase">
+      <HintPath>..\..\..\..\Project RWEB6\output\RWeb6-Output\bin\All\RWeb.ApplicationBase.dll</HintPath>
+      <Private>True</Private>
+    </Reference>
+    <Reference Include="RWeb.Business.Interface">
+      <HintPath>..\..\..\..\Project RWEB6\output\RWeb6-Output\bin\All\RWeb.Business.Interface.dll</HintPath>
+      <Private>True</Private>
+    </Reference>
+    <Reference Include="RWeb.Data">
+      <HintPath>..\..\..\..\Project RWEB6\output\RWeb6-Output\bin\All\RWeb.Data.dll</HintPath>
+      <Private>True</Private>
+    </Reference>
+    <Reference Include="RWeb.Data.Entities">
+      <HintPath>..\..\..\..\Project RWEB6\output\RWeb6-Output\bin\All\RWeb.Data.Entities.dll</HintPath>
+      <Private>True</Private>
+    </Reference>
+    <Reference Include="RWeb.Data.Persistence">
+      <HintPath>..\..\..\..\Project RWEB6\output\RWeb6-Output\bin\All\RWeb.Data.Persistence.dll</HintPath>
+      <Private>True</Private>
+    </Reference>
+    <Reference Include="RWeb.Importer">
+      <HintPath>..\..\..\..\Project RWEB6\output\RWeb6-Output\bin\All\RWeb.Importer.dll</HintPath>
+      <Private>True</Private>
+    </Reference>
+    <Reference Include="RWeb.Infrastructure">
+      <HintPath>..\..\..\..\Project RWEB6\output\RWeb6-Output\bin\All\RWeb.Infrastructure.dll</HintPath>
+      <Private>True</Private>
+    </Reference>
+    <Reference Include="RWeb.Infrastructure.License">
+      <HintPath>..\..\..\..\Project RWEB6\output\RWeb6-Output\bin\All\RWeb.Infrastructure.License.dll</HintPath>
+      <Private>True</Private>
+    </Reference>
+    <Reference Include="RWeb.Infrastructure.Security.Authentication">
+      <HintPath>..\..\..\..\Project RWEB6\output\RWeb6-Output\bin\All\RWeb.Infrastructure.Security.Authentication.dll</HintPath>
+      <Private>True</Private>
+    </Reference>
+    <Reference Include="RWeb.Infrastructure.Security.Authorization">
+      <HintPath>..\..\..\..\Project RWEB6\output\RWeb6-Output\bin\All\RWeb.Infrastructure.Security.Authorization.dll</HintPath>
+      <Private>True</Private>
+    </Reference>
+    <Reference Include="RWeb.Infrastructure.Security.RWebSecurity">
+      <HintPath>..\..\..\..\Project RWEB6\output\RWeb6-Output\bin\All\RWeb.Infrastructure.Security.RWebSecurity.dll</HintPath>
+      <Private>True</Private>
+    </Reference>
+    <Reference Include="RWeb.Infrastructure.Session">
+      <HintPath>..\..\..\..\Project RWEB6\output\RWeb6-Output\bin\All\RWeb.Infrastructure.Session.dll</HintPath>
+      <Private>True</Private>
+    </Reference>
+    <Reference Include="RWeb.Infrastructure.Unit">
+      <HintPath>..\..\..\..\Project RWEB6\output\RWeb6-Output\bin\All\RWeb.Infrastructure.Unit.dll</HintPath>
+      <Private>True</Private>
+    </Reference>
+    <Reference Include="RWeb.Library.UnitOfMeasure">
+      <HintPath>..\..\..\..\Project RWEB6\output\RWeb6-Output\bin\All\RWeb.Library.UnitOfMeasure.dll</HintPath>
+      <Private>True</Private>
+    </Reference>
+    <Reference Include="RWeb.Modules.FTiR, Version=1.0.0.1, Culture=neutral, PublicKeyToken=bdcefd1a0f1ca177, processorArchitecture=x86">
+      <SpecificVersion>False</SpecificVersion>
+      <HintPath>.\RWeb.Modules.FTiR.dll</HintPath>
+    </Reference>
+    <Reference Include="RWeb.Modules.FTiR.FtirControl.Interface, Version=1.0.0.3, Culture=neutral, PublicKeyToken=bdcefd1a0f1ca177, processorArchitecture=MSIL">
+      <SpecificVersion>False</SpecificVersion>
+      <HintPath>..\..\..\..\GEOMIN\FTIR\output\RWeb6-Output\bin\All\RWeb.Modules.FTiR.FtirControl.Interface.dll</HintPath>
+    </Reference>
+    <Reference Include="RWeb.UI.Components">
+      <HintPath>..\..\..\..\Project RWEB6\output\RWeb6-Output\bin\All\RWeb.UI.Components.dll</HintPath>
+      <Private>True</Private>
+    </Reference>
+    <Reference Include="RWeb.UI.Components.Interface">
+      <HintPath>..\..\..\..\Project RWEB6\output\RWeb6-Output\bin\All\RWeb.UI.Components.Interface.dll</HintPath>
+      <Private>True</Private>
+    </Reference>
+    <Reference Include="RWeb.UI.Components.VB">
+      <HintPath>..\..\..\..\Project RWEB6\output\RWeb6-Output\bin\All\RWeb.UI.Components.VB.dll</HintPath>
+      <Private>True</Private>
+    </Reference>
+    <Reference Include="System.configuration" />
+    <Reference Include="System.Core">
+      <RequiredTargetFramework>3.5</RequiredTargetFramework>
+    </Reference>
+    <Reference Include="System.Data.Entity">
+      <RequiredTargetFramework>3.5</RequiredTargetFramework>
+    </Reference>
+    <Reference Include="System.Data.Linq">
+      <RequiredTargetFramework>3.5</RequiredTargetFramework>
+    </Reference>
+    <Reference Include="System.Drawing" />
+    <Reference Include="System.Web" />
+    <Reference Include="System.Windows.Controls.DataVisualization.Toolkit, Version=4.0.0.0, Culture=neutral, processorArchitecture=MSIL">
+      <SpecificVersion>False</SpecificVersion>
+      <HintPath>.\System.Windows.Controls.DataVisualization.Toolkit.dll</HintPath>
+      <Private>True</Private>
+    </Reference>
+    <Reference Include="System.Windows.Forms" />
+    <Reference Include="System.Windows.Forms.DataVisualization" />
+    <Reference Include="System.Xaml" />
+    <Reference Include="System.Xml.Linq">
+      <RequiredTargetFramework>3.5</RequiredTargetFramework>
+    </Reference>
+    <Reference Include="System.Data.DataSetExtensions">
+      <RequiredTargetFramework>3.5</RequiredTargetFramework>
+    </Reference>
+    <Reference Include="TextControlWrapper">
+      <HintPath>..\Output\TextControlWrapper\bin\Debug\TextControlWrapper.dll</HintPath>
+      <Private>True</Private>
+    </Reference>
+    <Reference Include="TimeVsDepth">
+      <HintPath>.\TimeVsDepth.dll</HintPath>
+      <Private>True</Private>
+    </Reference>
+    <Reference Include="TXDocumentServer, Version=19.0.500.500, Culture=neutral, PublicKeyToken=6b83fe9a75cfb638, processorArchitecture=MSIL">
+      <SpecificVersion>False</SpecificVersion>
+      <HintPath>.\TXDocumentServer.dll</HintPath>
+    </Reference>
+    <Reference Include="TXTextControl, Version=19.0.1200.500, Culture=neutral, PublicKeyToken=6b83fe9a75cfb638, processorArchitecture=MSIL">
+      <SpecificVersion>False</SpecificVersion>
+      <HintPath>.\TXTextControl.dll</HintPath>
+    </Reference>
+    <Reference Include="TXTextControl.Windows.Forms, Version=19.0.400.500, Culture=neutral, PublicKeyToken=6b83fe9a75cfb638, processorArchitecture=MSIL">
+      <SpecificVersion>False</SpecificVersion>
+      <HintPath>.\TXTextControl.Windows.Forms.dll</HintPath>
+    </Reference>
+    <Reference Include="UIAutomationProvider">
+      <RequiredTargetFramework>3.0</RequiredTargetFramework>
+      <Private>False</Private>
+    </Reference>
+    <Reference Include="WindowsBase">
+      <RequiredTargetFramework>3.0</RequiredTargetFramework>
+    </Reference>
+    <Reference Include="PresentationCore">
+      <RequiredTargetFramework>3.0</RequiredTargetFramework>
+      <EmbedInteropTypes>False</EmbedInteropTypes>
+    </Reference>
+    <Reference Include="PresentationFramework">
+      <RequiredTargetFramework>3.0</RequiredTargetFramework>
+      <EmbedInteropTypes>False</EmbedInteropTypes>
+    </Reference>
+    <Reference Include="System" />
+    <Reference Include="System.Data" />
+    <Reference Include="System.Xml" />
+    <Reference Include="WindowsFormsIntegration">
+      <RequiredTargetFramework>3.0</RequiredTargetFramework>
+      <Private>False</Private>
+      <EmbedInteropTypes>False</EmbedInteropTypes>
+    </Reference>
+    <Reference Include="WPFToolkit, Version=3.5.40128.1, Culture=neutral, PublicKeyToken=31bf3856ad364e35, processorArchitecture=MSIL">
+      <SpecificVersion>False</SpecificVersion>
+      <HintPath>..\Control Binary\WPFToolkit.dll</HintPath>
+      <Private>False</Private>
+    </Reference>
+    <Reference Include="Xceed.Wpf.Toolkit">
+      <HintPath>.\Xceed.Wpf.Toolkit.dll</HintPath>
+      <Private>False</Private>
+    </Reference>
+    <Reference Include="Xml.Schema.Linq">
+      <HintPath>..\Control Binary\Xml.Schema.Linq.dll</HintPath>
+      <Private>True</Private>
+    </Reference>
+  </ItemGroup>
+  <ItemGroup>
+    <ApplicationDefinition Include="Application.xaml">
+      <Generator>MSBuild:Compile</Generator>
+      <SubType>Designer</SubType>
+      <Generator>MSBuild:Compile</Generator>
+      <SubType>Designer</SubType>
+    </ApplicationDefinition>
+    <Compile Include="AppSettingsWindows2.xaml.vb">
+      <DependentUpon>AppSettingsWindows2.xaml</DependentUpon>
+    </Compile>
+    <Compile Include="CrossTabStyles\LessonByCategoryStyle.vb" />
+    <Compile Include="CrossTabStyles\LessonByFormationStyle.vb" />
+    <Compile Include="CrossTabStyles\LWDServiceStyle.vb" />
+    <Compile Include="CrossTabStyles\LWDStyle.vb" />
+    <Compile Include="CrossTabStyles\WirelineLoggingDetailStyle.vb" />
+    <Compile Include="CrossTabStyles\WirelineLoggingSyle.vb" />
+    <Compile Include="CrossTabStyles\WirelinePressureStyle.vb" />
+    <Compile Include="DropdownObjectList.vb" />
+    <Compile Include="DropdownParameterList.vb" />
+    <Compile Include="DropdownTypeList.vb" />
+    <Compile Include="DropdownWellList.vb" />
+    <Compile Include="FillListBoxList.vb" />
+    <Compile Include="GroupTemplate.vb" />
+    <Compile Include="State\DObjectState.vb" />
+    <Compile Include="State\DTypeState.vb" />
+    <Compile Include="State\ReportParameterState.vb" />
+    <Compile Include="TableOfContents.vb" />
+    <Compile Include="TemplateAndWellSelection.vb" />
+    <Compile Include="TemplateManager.vb" />
+    <Compile Include="TextUtility\ChardField.vb" />
+    <Compile Include="TextUtility\Cryptograph.vb" />
+    <Compile Include="TextUtility\ReportingConfiguration.vb" />
+    <Compile Include="TextUtility\ReportingConfigurationTransaction.vb" />
+    <Compile Include="TextUtility\ReportingSection.vb" />
+    <Compile Include="TextUtility\ucBaseEditor.designer.vb">
+      <DependentUpon>ucBaseEditor.vb</DependentUpon>
+    </Compile>
+    <Compile Include="TextUtility\ucBaseEditor.vb">
+      <SubType>UserControl</SubType>
+    </Compile>
+    <Compile Include="TextUtility\UserCancelledException.vb" />
+    <Compile Include="ViewModels\FieldExplorer\CustomObjectViewModel.vb" />
+    <Compile Include="ViewModels\FieldExplorer\CustomParameterViewModel.vb" />
+    <Compile Include="ViewModels\FieldExplorer\CustomTypeViewModel.vb" />
+    <Compile Include="ViewModels\FieldExplorer\MergeCustomListViewModel.vb" />
+    <Compile Include="ViewModels\FieldExplorer\MergeCustomViewModel.vb" />
+    <Compile Include="ViewModels\ProjectSelection\GroupTemplateViewModel.vb" />
+    <Compile Include="ViewModels\TemplateSelection\SelectTemplateAndWellDialogViewModel.vb" />
+    <Compile Include="ViewModels\TemplateSelection\SelectTemplateDialogViewModel.vb" />
+    <Compile Include="Views\ProgressBarReportingRWEB5.Designer.vb">
+      <DependentUpon>ProgressBarReportingRWEB5.vb</DependentUpon>
+    </Compile>
+    <Compile Include="Views\ProgressBarReportingRWEB5.vb">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="Views\ProgressBarWPF.xaml.vb">
+      <DependentUpon>ProgressBarWPF.xaml</DependentUpon>
+    </Compile>
+    <Compile Include="Views\TemplateSelection\SelectTemplateAndWellDialogView.xaml.vb">
+      <DependentUpon>SelectTemplateAndWellDialogView.xaml</DependentUpon>
+    </Compile>
+    <Compile Include="Views\TemplateSelection\SelectTemplateDialogView.xaml.vb">
+      <DependentUpon>SelectTemplateDialogView.xaml</DependentUpon>
+    </Compile>
+    <Page Include="AppSettingsWindow.xaml">
+      <SubType>Designer</SubType>
+      <Generator>MSBuild:Compile</Generator>
+    </Page>
+    <Page Include="AppSettingsWindows2.xaml">
+      <Generator>MSBuild:Compile</Generator>
+      <SubType>Designer</SubType>
+    </Page>
+    <Page Include="DGRSelectionWindow.xaml">
+      <SubType>Designer</SubType>
+      <Generator>MSBuild:Compile</Generator>
+    </Page>
+    <Page Include="Views\FieldExplorer\CustomObjectView.xaml">
+      <Generator>MSBuild:Compile</Generator>
+      <SubType>Designer</SubType>
+    </Page>
+    <Page Include="Views\FieldExplorer\CustomParameterView.xaml">
+      <Generator>MSBuild:Compile</Generator>
+      <SubType>Designer</SubType>
+    </Page>
+    <Page Include="Views\FieldExplorer\CustomTypeView.xaml">
+      <Generator>MSBuild:Compile</Generator>
+      <SubType>Designer</SubType>
+    </Page>
+    <Page Include="Views\FieldExplorer\DatasetParameterView.xaml">
+      <SubType>Designer</SubType>
+      <Generator>MSBuild:Compile</Generator>
+    </Page>
+    <Page Include="Views\FieldExplorer\MergeCustomListView.xaml">
+      <Generator>MSBuild:Compile</Generator>
+      <SubType>Designer</SubType>
+    </Page>
+    <Page Include="Views\FieldExplorer\MergeCustomView.xaml">
+      <Generator>MSBuild:Compile</Generator>
+      <SubType>Designer</SubType>
+    </Page>
+    <Page Include="Views\FieldExplorer\MergeFieldItemView.xaml">
+      <SubType>Designer</SubType>
+      <Generator>MSBuild:Compile</Generator>
+    </Page>
+    <Page Include="Views\FieldExplorer\MergeFieldListView.xaml">
+      <SubType>Designer</SubType>
+      <Generator>MSBuild:Compile</Generator>
+    </Page>
+    <Page Include="Views\FieldExplorer\MergeTableListView.xaml">
+      <SubType>Designer</SubType>
+      <Generator>MSBuild:Compile</Generator>
+    </Page>
+    <Page Include="Views\FieldExplorer\MergeTableView.xaml">
+      <SubType>Designer</SubType>
+      <Generator>MSBuild:Compile</Generator>
+    </Page>
+    <Page Include="Views\FieldExplorer\NewSortColumnView.xaml">
+      <SubType>Designer</SubType>
+      <Generator>MSBuild:Compile</Generator>
+    </Page>
+    <Page Include="Views\FieldExplorer\SortColumnListView.xaml">
+      <SubType>Designer</SubType>
+      <Generator>MSBuild:Compile</Generator>
+    </Page>
+    <Page Include="Views\FieldExplorer\SortColumnView.xaml">
+      <SubType>Designer</SubType>
+      <Generator>MSBuild:Compile</Generator>
+    </Page>
+    <Page Include="Views\FieldExplorer\ucFieldExplorer.xaml">
+      <Generator>MSBuild:Compile</Generator>
+      <SubType>Designer</SubType>
+    </Page>
+    <Page Include="Views\FormatPageNumber\PageNumberTypeUserControl.xaml">
+      <SubType>Designer</SubType>
+      <Generator>MSBuild:Compile</Generator>
+    </Page>
+    <Page Include="Views\FormatPageNumber\FormatPageNumberDialog.xaml">
+      <SubType>Designer</SubType>
+      <Generator>MSBuild:Compile</Generator>
+    </Page>
+    <Page Include="GroupDefinitionWindow.xaml">
+      <SubType>Designer</SubType>
+      <Generator>MSBuild:Compile</Generator>
+    </Page>
+    <Page Include="Views\FormatPageNumber\InsertPageNumberDialog.xaml">
+      <SubType>Designer</SubType>
+      <Generator>MSBuild:Compile</Generator>
+    </Page>
+    <Page Include="InsertTableWindow.xaml">
+      <SubType>Designer</SubType>
+      <Generator>MSBuild:Compile</Generator>
+      <Generator>MSBuild:Compile</Generator>
+      <SubType>Designer</SubType>
+    </Page>
+    <Page Include="LoginWindow.xaml">
+      <SubType>Designer</SubType>
+      <Generator>MSBuild:Compile</Generator>
+      <Generator>MSBuild:Compile</Generator>
+      <SubType>Designer</SubType>
+    </Page>
+    <Page Include="MasterTemplateFileWindow.xaml">
+      <SubType>Designer</SubType>
+      <Generator>MSBuild:Compile</Generator>
+      <Generator>MSBuild:Compile</Generator>
+      <SubType>Designer</SubType>
+    </Page>
+    <Page Include="Views\FormatPageNumber\SectionListView.xaml">
+      <SubType>Designer</SubType>
+      <Generator>MSBuild:Compile</Generator>
+    </Page>
+    <Page Include="Views\ProgressBarWPF.xaml">
+      <SubType>Designer</SubType>
+      <Generator>MSBuild:Compile</Generator>
+    </Page>
+    <Page Include="Views\ProjectSelection\GroupingTemplateUserControl.xaml">
+      <SubType>Designer</SubType>
+      <Generator>MSBuild:Compile</Generator>
+    </Page>
+    <Page Include="Views\ProjectSelection\ProjectSelectionDialog.xaml">
+      <SubType>Designer</SubType>
+      <Generator>MSBuild:Compile</Generator>
+      <Generator>MSBuild:Compile</Generator>
+      <SubType>Designer</SubType>
+    </Page>
+    <Page Include="RWebLoginWindow.xaml">
+      <SubType>Designer</SubType>
+      <Generator>MSBuild:Compile</Generator>
+      <Generator>MSBuild:Compile</Generator>
+      <SubType>Designer</SubType>
+    </Page>
+    <Page Include="RWebReportingWindow.xaml">
+      <SubType>Designer</SubType>
+      <Generator>MSBuild:Compile</Generator>
+      <Generator>MSBuild:Compile</Generator>
+      <SubType>Designer</SubType>
+    </Page>
+    <Page Include="Views\FormatPageNumber\NumberFormatUserControl.xaml">
+      <SubType>Designer</SubType>
+      <Generator>MSBuild:Compile</Generator>
+    </Page>
+    <Page Include="Views\ProjectSelection\SelectDgrDateUserControl.xaml">
+      <SubType>Designer</SubType>
+      <Generator>MSBuild:Compile</Generator>
+    </Page>
+    <Page Include="Views\SelectParameters\SelectParametersCategoryView.xaml">
+      <SubType>Designer</SubType>
+      <Generator>MSBuild:Compile</Generator>
+    </Page>
+    <Page Include="Views\SelectParameters\SelectParametersView.xaml">
+      <SubType>Designer</SubType>
+      <Generator>MSBuild:Compile</Generator>
+    </Page>
+    <Page Include="Views\SelectParameters\SelectParametersCategoryListView.xaml">
+      <SubType>Designer</SubType>
+      <Generator>MSBuild:Compile</Generator>
+    </Page>
+    <Page Include="Views\TemplateSelection\SelectTemplateAndWellDialogView.xaml">
+      <Generator>MSBuild:Compile</Generator>
+      <SubType>Designer</SubType>
+    </Page>
+    <Page Include="Views\TemplateSelection\SelectTemplateDialogView.xaml">
+      <SubType>Designer</SubType>
+      <Generator>MSBuild:Compile</Generator>
+    </Page>
+    <Page Include="Views\TemplateSelection\TemplateListView.xaml">
+      <SubType>Designer</SubType>
+      <Generator>MSBuild:Compile</Generator>
+    </Page>
+    <Page Include="Views\ProjectSelection\SelectWellUserControl.xaml">
+      <SubType>Designer</SubType>
+      <Generator>MSBuild:Compile</Generator>
+    </Page>
+    <Page Include="Views\DataExplorer\ucDataExplorer.xaml">
+      <SubType>Designer</SubType>
+      <Generator>MSBuild:Compile</Generator>
+      <Generator>MSBuild:Compile</Generator>
+      <SubType>Designer</SubType>
+    </Page>
+    <Page Include="ucDataObjectSearchControl.xaml">
+      <SubType>Designer</SubType>
+      <Generator>MSBuild:Compile</Generator>
+      <Generator>MSBuild:Compile</Generator>
+      <SubType>Designer</SubType>
+    </Page>
+    <Compile Include="AgileDateProvider.vb" />
+    <Compile Include="Application.xaml.vb">
+      <DependentUpon>Application.xaml</DependentUpon>
+      <SubType>Code</SubType>
+    </Compile>
+    <Compile Include="AppSettingsWindow.xaml.vb">
+      <DependentUpon>AppSettingsWindow.xaml</DependentUpon>
+    </Compile>
+    <Compile Include="DGRSelectionWindow.xaml.vb">
+      <DependentUpon>DGRSelectionWindow.xaml</DependentUpon>
+    </Compile>
+    <Compile Include="IRWebReportingWindow.vb" />
+    <Compile Include="TemplateOperation.vb" />
+    <Compile Include="TextUtility\BlankTemplateException.vb" />
+    <Compile Include="TextUtility\NoWellException.vb" />
+    <Compile Include="ViewModels\DataExplorer\DataExplorerViewModel.vb" />
+    <Compile Include="ViewModels\DataExplorer\PreviewColumnViewModel.vb" />
+    <Compile Include="ViewModels\DataExplorer\PreviewListViewModel.vb" />
+    <Compile Include="ViewModels\DataExplorer\PreviewRowViewModel.vb" />
+    <Compile Include="ViewModels\FieldExplorer\MergeFieldListViewModel.vb" />
+    <Compile Include="ViewModels\FieldExplorer\MergeTableListViewModel.vb" />
+    <Compile Include="ViewModels\FieldExplorer\NewSortColumnViewModel.vb" />
+    <Compile Include="ViewModels\FieldExplorer\SortColumnListViewModel.vb" />
+    <Compile Include="ViewModels\FieldExplorer\SortColumnViewModel.vb" />
+    <Compile Include="ViewModels\FieldExplorer\SortCriterionParser.vb" />
+    <Compile Include="ViewModels\FieldExplorer\SortCriterionParserResult.vb" />
+    <Compile Include="ViewModels\FieldExplorer\SortDirection.vb" />
+    <Compile Include="ViewModels\FormatPageNumber\NumberFormatViewModel.vb" />
+    <Compile Include="ViewModels\FormatPageNumber\SectionListViewModel.vb" />
+    <Compile Include="ViewModels\FormatPageNumber\SectionViewModel.vb" />
+    <Compile Include="ViewModels\OkCancelDialogViewModelBase.vb" />
+    <Compile Include="ViewModels\OkDialogViewModelBase.vb" />
+    <Compile Include="TextUtility\Utilities.vb" />
+    <Compile Include="ViewModels\ProjectSelection\ProjectViewModel.vb" />
+    <Compile Include="ViewModels\ProjectSelection\WellDefinitionSelectedEventArgs.vb" />
+    <Compile Include="ViewModels\ProjectSelection\WellDefinitionViewModel.vb" />
+    <Compile Include="ViewModels\ViewModelBase.vb" />
+    <Compile Include="ViewModels\FieldExplorer\DatasetParameterViewModel.vb" />
+    <Compile Include="ViewModels\FieldExplorer\FieldExplorerViewModel.vb" />
+    <Compile Include="ViewModels\FieldExplorer\MergeFieldItemViewModel.vb" />
+    <Compile Include="ViewModels\FieldExplorer\MergeTableViewModel.vb" />
+    <Compile Include="ViewModels\SelectParameters\ButtonsViewModel.vb" />
+    <Compile Include="ViewModels\SelectParameters\ParameterListViewModel.vb" />
+    <Compile Include="ViewModels\SelectParameters\ParameterViewModel.vb" />
+    <Compile Include="ViewModels\SelectParameters\CategoryListViewModel.vb" />
+    <Compile Include="ViewModels\FormatPageNumber\FormatPageNumberDialogViewModel.vb" />
+    <Compile Include="ViewModels\FormatPageNumber\PageNumberTypeViewModel.vb" />
+    <Compile Include="ViewModels\SelectParameters\CategoryListCategoryViewModel.vb" />
+    <Compile Include="ViewModels\SelectParameters\SelectParametersViewModel.vb" />
+    <Compile Include="ViewModels\ViewModelCommandBase.vb" />
+    <Compile Include="Views\FieldExplorer\ucFieldExplorer.xaml.vb">
+      <DependentUpon>ucFieldExplorer.xaml</DependentUpon>
+    </Compile>
+    <Compile Include="Views\FormatPageNumber\FormatPageNumberDialog.xaml.vb">
+      <DependentUpon>FormatPageNumberDialog.xaml</DependentUpon>
+    </Compile>
+    <Compile Include="GroupDefinitionWindow.xaml.vb">
+      <DependentUpon>GroupDefinitionWindow.xaml</DependentUpon>
+    </Compile>
+    <Compile Include="Views\FormatPageNumber\InsertPageNumberDialog.xaml.vb">
+      <DependentUpon>InsertPageNumberDialog.xaml</DependentUpon>
+    </Compile>
+    <Compile Include="ViewModels\FormatPageNumber\InsertPageNumberDialogViewModel.vb" />
+    <Compile Include="ViewModels\ProjectSelection\ProjectSelectionDialogViewModel.vb" />
+    <Compile Include="ViewModels\FormatPageNumber\NumberFormatListViewModel.vb" />
+    <Compile Include="Views\FormatPageNumber\SectionListView.xaml.vb">
+      <DependentUpon>SectionListView.xaml</DependentUpon>
+    </Compile>
+    <Compile Include="ViewModels\ProjectSelection\SelectDgrDateUserControlViewModel.vb" />
+    <Compile Include="Views\SelectParameters\SelectParametersCategoryView.xaml.vb">
+      <DependentUpon>SelectParametersCategoryView.xaml</DependentUpon>
+    </Compile>
+    <Compile Include="Views\SelectParameters\SelectParametersView.xaml.vb">
+      <DependentUpon>SelectParametersView.xaml</DependentUpon>
+    </Compile>
+    <Compile Include="ViewModels\TemplateSelection\TemplateListViewModel.vb" />
+    <Compile Include="ViewModels\ProjectSelection\SelectWellViewModel.vb" />
+    <Compile Include="State\SectionState.vb" />
+    <Compile Include="State\SelectionState.vb" />
+    <Compile Include="State\SerializableDictionary.vb" />
+    <Compile Include="State\TemplateFileState.vb" />
+    <Compile Include="State\UserFiles.vb" />
+    <Compile Include="TextUtility\CustomTextControl.vb">
+      <SubType>Component</SubType>
+    </Compile>
+    <Compile Include="TextUtility\TableOfContentsGenerator.vb" />
+    <Compile Include="TextUtility\TXPackage.vb" />
+    <Compile Include="TextUtility\UpdateParametersMessage.vb" />
+  </ItemGroup>
+  <ItemGroup>
+    <Import Include="System.Linq" />
+    <Import Include="System.Xml.Linq" />
+    <Import Include="Microsoft.VisualBasic" />
+    <Import Include="System" />
+    <Import Include="System.Collections" />
+    <Import Include="System.Collections.Generic" />
+    <Import Include="System.Diagnostics" />
+    <Import Include="System.Windows" />
+    <Import Include="System.Windows.Controls" />
+    <Import Include="System.Windows.Data" />
+    <Import Include="System.Windows.Documents" />
+    <Import Include="System.Windows.Input" />
+    <Import Include="System.Windows.Shapes" />
+    <Import Include="System.Windows.Media" />
+    <Import Include="System.Windows.Media.Imaging" />
+    <Import Include="System.Windows.Navigation" />
+  </ItemGroup>
+  <ItemGroup>
+    <Compile Include="InsertTableWindow.xaml.vb">
+      <DependentUpon>InsertTableWindow.xaml</DependentUpon>
+    </Compile>
+    <Compile Include="LoginWindow.xaml.vb">
+      <DependentUpon>LoginWindow.xaml</DependentUpon>
+    </Compile>
+    <Compile Include="MasterTemplateFileWindow.xaml.vb">
+      <DependentUpon>MasterTemplateFileWindow.xaml</DependentUpon>
+    </Compile>
+    <Compile Include="MostRecentFiles.vb" />
+    <Compile Include="My Project\AssemblyInfo.vb">
+      <SubType>Code</SubType>
+    </Compile>
+    <Compile Include="My Project\MyExtensions\MyWpfExtension.vb">
+      <VBMyExtensionTemplateID>Microsoft.VisualBasic.WPF.MyExtension</VBMyExtensionTemplateID>
+      <VBMyExtensionTemplateVersion>1.0.0.0</VBMyExtensionTemplateVersion>
+    </Compile>
+    <Compile Include="My Project\Resources.Designer.vb">
+      <AutoGen>True</AutoGen>
+      <DesignTime>True</DesignTime>
+      <DependentUpon>Resources.resx</DependentUpon>
+    </Compile>
+    <Compile Include="My Project\Settings.Designer.vb">
+      <AutoGen>True</AutoGen>
+      <DependentUpon>Settings.settings</DependentUpon>
+      <DesignTimeSharedInput>True</DesignTimeSharedInput>
+    </Compile>
+    <Compile Include="Views\ProjectSelection\ProjectSelectionDialog.xaml.vb">
+      <DependentUpon>ProjectSelectionDialog.xaml</DependentUpon>
+    </Compile>
+    <Compile Include="RWebLoginWindow.xaml.vb">
+      <DependentUpon>RWebLoginWindow.xaml</DependentUpon>
+    </Compile>
+    <Compile Include="RWebReportingWindow.xaml.vb">
+      <DependentUpon>RWebReportingWindow.xaml</DependentUpon>
+    </Compile>
+    <Compile Include="Settings.vb" />
+    <Compile Include="State\DocumentState.vb" />
+    <Compile Include="State\FieldState.vb" />
+    <Compile Include="State\ParameterState.vb" />
+    <Compile Include="State\StateHelper.vb" />
+    <Compile Include="State\TableState.vb" />
+    <Compile Include="TextUtility\FileHandler.vb" />
+    <Compile Include="TextUtility\InsertItemMessage.vb" />
+    <Compile Include="TextUtility\MergeFieldItem.vb" />
+    <Compile Include="TextUtility\MergeTable.vb" />
+    <Compile Include="TextUtility\FieldDefinition.vb" />
+    <Compile Include="TextUtility\ucTableEditor.Designer.vb">
+      <DependentUpon>ucTableEditor.vb</DependentUpon>
+    </Compile>
+    <Compile Include="TextUtility\ucTableEditor.vb">
+      <SubType>UserControl</SubType>
+    </Compile>
+    <Compile Include="TextUtility\WordProcessingMLPostProcessor.vb" />
+    <Compile Include="Views\DataExplorer\ucDataExplorer.xaml.vb">
+      <DependentUpon>ucDataExplorer.xaml</DependentUpon>
+    </Compile>
+    <Compile Include="ucDataObjectSearchControl.xaml.vb">
+      <DependentUpon>ucDataObjectSearchControl.xaml</DependentUpon>
+    </Compile>
+    <Compile Include="UserSettingManager.vb" />
+    <Content Include="HornerGraphics.ocx">
+      <CopyToOutputDirectory>Always</CopyToOutputDirectory>
+    </Content>
+    <Content Include="PlatformGraphics.ocx">
+      <CopyToOutputDirectory>Always</CopyToOutputDirectory>
+    </Content>
+    <Content Include="PressureGraphics.ocx">
+      <CopyToOutputDirectory>Always</CopyToOutputDirectory>
+    </Content>
+    <Content Include="RWeb.ApplicationBase.dll" />
+    <Content Include="RWeb.Business.dll" />
+    <Content Include="RWeb.Business.Interface.dll" />
+    <Content Include="RWeb.Data.dll" />
+    <Content Include="RWeb.Data.Entities.dll" />
+    <Content Include="RWeb.Data.Persistence.dll" />
+    <Content Include="RWeb.Importer.dll" />
+    <Content Include="RWeb.Infrastructure.dll" />
+    <Content Include="RWeb.Infrastructure.pdb" />
+    <Content Include="RWeb.Infrastructure.Security.Authentication.dll" />
+    <Content Include="RWeb.Infrastructure.Security.Authorization.dll" />
+    <Content Include="RWeb.Infrastructure.Security.RWebSecurity.dll" />
+    <Content Include="RWeb.Infrastructure.Session.dll" />
+    <Content Include="RWeb.Infrastructure.Unit.dll" />
+    <Content Include="RWeb.Library.UnitOfMeasure.dll" />
+    <Content Include="RWeb.Modules.FTiR.dll" />
+    <Content Include="RWeb.Modules.FTiR.FtirControl.Interface.dll" />
+    <Content Include="RWeb.Modules.Shared.dll" />
+    <Content Include="RWeb.UI.Components.dll" />
+    <Content Include="RWeb.UI.Components.Interface.dll" />
+    <Content Include="RWeb.UI.Components.VB.dll" />
+    <Content Include="SixAMGraphics.ocx">
+      <CopyToOutputDirectory>Always</CopyToOutputDirectory>
+    </Content>
+    <Content Include="SurveyGraphics.ocx">
+      <CopyToOutputDirectory>Always</CopyToOutputDirectory>
+    </Content>
+    <Content Include="WellsketchGraphics.ocx">
+      <CopyToOutputDirectory>Always</CopyToOutputDirectory>
+    </Content>
+    <EmbeddedResource Include="licenses.licx" />
+    <EmbeddedResource Include="My Project\licenses.licx" />
+    <EmbeddedResource Include="My Project\Resources.resx">
+      <Generator>VbMyResourcesResXFileCodeGenerator</Generator>
+      <LastGenOutput>Resources.Designer.vb</LastGenOutput>
+      <CustomToolNamespace>My.Resources</CustomToolNamespace>
+      <SubType>Designer</SubType>
+    </EmbeddedResource>
+    <EmbeddedResource Include="TextUtility\ucBaseEditor.resx">
+      <DependentUpon>ucBaseEditor.vb</DependentUpon>
+      <SubType>Designer</SubType>
+    </EmbeddedResource>
+    <EmbeddedResource Include="TextUtility\ucTableEditor.resx">
+      <DependentUpon>ucTableEditor.vb</DependentUpon>
+      <SubType>Designer</SubType>
+    </EmbeddedResource>
+    <EmbeddedResource Include="Views\ProgressBarReportingRWEB5.resx">
+      <DependentUpon>ProgressBarReportingRWEB5.vb</DependentUpon>
+      <SubType>Designer</SubType>
+    </EmbeddedResource>
+    <None Include="app.config">
+      <SubType>Designer</SubType>
+    </None>
+    <None Include="ClassDiagram1.cd" />
+    <None Include="ClassDiagram2.cd" />
+    <None Include="ClassDiagram3.cd" />
+    <None Include="My Project\app.manifest" />
+    <None Include="My Project\Settings.settings">
+      <Generator>SettingsSingleFileGenerator</Generator>
+      <LastGenOutput>Settings.Designer.vb</LastGenOutput>
+      <SubType>Designer</SubType>
+    </None>
+    <None Include="RWebReporting_TemporaryKey.pfx" />
+    <Resource Include="icons\SplitTable32 in.png" />
+    <Resource Include="icons\SplitTable32 out.png" />
+    <Content Include="Microsoft.Practices.EnterpriseLibrary.Common.dll">
+      <CopyToOutputDirectory>Always</CopyToOutputDirectory>
+    </Content>
+    <Content Include="Microsoft.Practices.EnterpriseLibrary.Data.dll">
+      <CopyToOutputDirectory>Always</CopyToOutputDirectory>
+    </Content>
+    <Content Include="Microsoft.Practices.EnterpriseLibrary.Logging.dll">
+      <CopyToOutputDirectory>Always</CopyToOutputDirectory>
+    </Content>
+    <Content Include="Microsoft.Practices.ObjectBuilder2.dll">
+      <CopyToOutputDirectory>Always</CopyToOutputDirectory>
+    </Content>
+    <Content Include="Microsoft.Practices.Unity.dll">
+      <CopyToOutputDirectory>Always</CopyToOutputDirectory>
+    </Content>
+    <Content Include="PDSISCalc.dll">
+      <CopyToOutputDirectory>Always</CopyToOutputDirectory>
+    </Content>
+    <Content Include="tx19_bmp.flt">
+      <CopyToOutputDirectory>Always</CopyToOutputDirectory>
+    </Content>
+    <Content Include="tx19_gif.flt">
+      <CopyToOutputDirectory>Always</CopyToOutputDirectory>
+    </Content>
+    <Content Include="tx19_ic.ini">
+      <CopyToOutputDirectory>Always</CopyToOutputDirectory>
+    </Content>
+    <Content Include="tx19_jpg.flt">
+      <CopyToOutputDirectory>Always</CopyToOutputDirectory>
+    </Content>
+    <Content Include="tx19_png.flt">
+      <CopyToOutputDirectory>Always</CopyToOutputDirectory>
+    </Content>
+    <Content Include="tx19_tif.flt">
+      <CopyToOutputDirectory>Always</CopyToOutputDirectory>
+    </Content>
+    <Resource Include="Images\SortHS.png" />
+    <Resource Include="Images\SortUpHS.png" />
+    <Resource Include="Images\BuilderDialog_movedown.png" />
+    <Resource Include="Images\BuilderDialog_moveup.png" />
+    <Resource Include="Images\BuilderDialog_movedown-disabled.png" />
+    <Resource Include="Images\BuilderDialog_moveup-disabled.png" />
+    <Resource Include="icons\Paste32.png" />
+    <Resource Include="icons\Paste16.png" />
+    <Resource Include="icons\Cut16.png" />
+    <Resource Include="icons\Copy16.png" />
+    <Resource Include="icons\Search32.png" />
+    <Resource Include="icons\Search16.png" />
+    <Resource Include="icons\SelectAll32.png" />
+    <Resource Include="icons\SelectAll16.png" />
+    <Resource Include="icons\replace16.png" />
+    <Resource Include="icons\replace32.png" />
+    <Resource Include="icons\Undo32.png" />
+    <Resource Include="icons\Undo16.png" />
+    <Resource Include="icons\Redo16.png" />
+    <Resource Include="icons\Redo32.png" />
+    <Resource Include="icons\Execute32.png" />
+    <Resource Include="icons\Execute16.png" />
+    <Resource Include="icons\metric32.png" />
+    <Resource Include="icons\metric16.png" />
+    <Resource Include="icons\imperial.png" />
+    <Resource Include="icons\Database-Connections32.png" />
+    <Resource Include="icons\Database-Connections16.png" />
+    <Resource Include="icons\DB-Refresh32.png" />
+    <Resource Include="icons\DB-Refresh16.png" />
+    <Resource Include="icons\Database-Schema32.png" />
+    <Resource Include="icons\Database-Schema16.png" />
+    <Resource Include="icons\Folder-Options32.png" />
+    <Resource Include="icons\Folder-Options16.png" />
+    <Resource Include="icons\Image32.png" />
+    <Resource Include="icons\Image16.png" />
+    <Resource Include="icons\Insert-File32.png" />
+    <Resource Include="icons\Insert-File16.png" />
+    <Resource Include="icons\Text Box32.png" />
+    <Resource Include="icons\Text Box16.png" />
+    <Resource Include="icons\Internet Link16.png" />
+    <Resource Include="icons\Internet Link32.png" />
+    <Resource Include="icons\Page-Break32.png" />
+    <Resource Include="icons\Page-Break16.png" />
+    <Resource Include="icons\SectionBreak32.png" />
+    <Resource Include="icons\SectionBreak16.png" />
+    <Resource Include="icons\text16.png" />
+    <Resource Include="icons\text32.png" />
+    <Resource Include="icons\text_rich16.png" />
+    <Resource Include="icons\text_rich32.png" />
+    <Resource Include="icons\View-Page View32.png" />
+    <Resource Include="icons\View-Draft32.png" />
+    <Resource Include="icons\View-Draft16.png" />
+    <Resource Include="icons\View-Page View16.png" />
+    <Resource Include="icons\Ruler-Formatting32.png" />
+    <Resource Include="icons\Zoom-In32.png" />
+    <Resource Include="icons\Zoom-Out32.png" />
+    <Resource Include="icons\Zoom32.png" />
+    <Resource Include="icons\Zoom 10032.png" />
+    <Resource Include="icons\Zoom16.png" />
+    <Resource Include="icons\Zoom 10016.png" />
+    <Resource Include="icons\Zoom-In16.png" />
+    <Resource Include="icons\Zoom-Out16.png" />
+    <Resource Include="icons\Header and Footer32.png" />
+    <Resource Include="icons\Header and Footer-Toggle32.png" />
+    <Resource Include="icons\Styles32.png" />
+    <Resource Include="icons\Font32.png" />
+    <Resource Include="icons\Format-Paragraph32.png" />
+    <Resource Include="icons\Text-Colors32.png" />
+    <Resource Include="icons\Text-Colors16.png" />
+    <Resource Include="icons\palette_text32.png" />
+    <Resource Include="icons\Page Setup32.png" />
+    <Resource Include="icons\SectionPage32.png" />
+    <Resource Include="icons\Columns32.png" />
+    <Resource Include="icons\Table-Select All32.png" />
+    <Resource Include="icons\Table-Select All16.png" />
+    <Resource Include="icons\Table-Select Cell16.png" />
+    <Resource Include="icons\Table-Select Row16.png" />
+    <Resource Include="icons\Table-Select Cell32.png" />
+    <Resource Include="icons\Table-Select32.png" />
+    <Resource Include="icons\Table-Select Row32.png" />
+    <Resource Include="icons\Table-Options32.png" />
+    <Resource Include="icons\Rule Lines-Toggle32.png" />
+    <Resource Include="icons\Table-Delete Column32.png" />
+    <Resource Include="icons\Table-Delete Row32.png" />
+    <Resource Include="icons\Table-Delete32.png" />
+    <Resource Include="icons\Table-Insert Column To Left32.png" />
+    <Resource Include="icons\Table-Insert Column To Right32.png" />
+    <Resource Include="icons\Table-Insert Row Above32.png" />
+    <Resource Include="icons\Table-Insert Row Below32.png" />
+    <Resource Include="icons\Table-New32.png" />
+    <Resource Include="icons\Table-Remove32.png" />
+    <Resource Include="icons\Table-Delete Column16.png" />
+    <Resource Include="icons\Table-Delete Row16.png" />
+    <Resource Include="icons\Table-Delete16.png" />
+    <Resource Include="icons\Table-Insert Column To Left16.png" />
+    <Resource Include="icons\Table-Insert Column To Right16.png" />
+    <Resource Include="icons\Table-Insert Row Above16.png" />
+    <Resource Include="icons\Table-Insert Row Below16.png" />
+    <Resource Include="icons\Table-New16.png" />
+    <Resource Include="icons\Table-Split Cells.png" />
+    <Resource Include="icons\SplitTable32.png" />
+    <Resource Include="icons\Bullets.png" />
+    <Resource Include="icons\Indent-Decrease16.png" />
+    <Resource Include="icons\Indent-Increase16.png" />
+    <Resource Include="icons\Numbering.png" />
+    <Resource Include="icons\List-Multilevel.png" />
+    <Resource Include="icons\Indent-Decrease.png" />
+    <Resource Include="icons\Indent-Increase.png" />
+    <Resource Include="icons\Save As Template.png" />
+    <Resource Include="icons\Table Of Contents.png" />
+    <Resource Include="icons\Template-Edit.png" />
+    <Resource Include="icons\Template-New.png" />
+    <Resource Include="icons\Templates.png" />
+    <Resource Include="icons\Save-As.png" />
+    <Resource Include="icons\Save32.png" />
+    <Resource Include="icons\Preview.png" />
+    <Resource Include="icons\Print.png" />
+    <Resource Include="icons\Save.png" />
+    <Resource Include="icons\Open.png" />
+    <Resource Include="icons\Document-Edit.png" />
+    <Resource Include="icons\Close.png" />
+    <Resource Include="icons\masterTemplate16.png" />
+    <Resource Include="icons\mastertemplate32.png" />
+    <Resource Include="icons\mail16.png" />
+    <Resource Include="icons\mail32.png" />
+    <Resource Include="icons\window_sidebar16.png" />
+    <Resource Include="icons\window_sidebar32.png" />
+    <Resource Include="icons\exit16.png" />
+    <Resource Include="icons\exit32.png" />
+    <Resource Include="icons\preferences16.png" />
+    <Resource Include="icons\preferences32.png" />
+    <Resource Include="icons\data_connection.png" />
+    <Resource Include="icons\data_connection32.png" />
+    <Resource Include="icons\logo3.png" />
+    <Resource Include="Images\add2.png" />
+    <Resource Include="Images\appImage.png" />
+    <Resource Include="Images\copy16.png" />
+    <Resource Include="Images\copy32.png" />
+    <Resource Include="Images\CopySmall16.png" />
+    <Resource Include="Images\cut16.png" />
+    <Resource Include="Images\cut32.png" />
+    <Resource Include="Images\CutSmall16.png" />
+    <Resource Include="Images\data.png" />
+    <Resource Include="Images\data_connection.png" />
+    <Resource Include="Images\data_connection32.png" />
+    <Resource Include="Images\data_find.png" />
+    <Resource Include="Images\data_refresh.png" />
+    <Resource Include="Images\data_refresh32.png" />
+    <Resource Include="Images\delete2.png" />
+    <Resource Include="Images\disk_blue16.png" />
+    <Resource Include="Images\disk_blue32.png" />
+    <Resource Include="Images\document16.png" />
+    <Resource Include="Images\document32.png" />
+    <Resource Include="Images\documents16.png" />
+    <Resource Include="Images\documents32.png" />
+    <Resource Include="Images\documents_gear16.png" />
+    <Resource Include="Images\documents_gear32.png" />
+    <Resource Include="Images\document_dirty16.png" />
+    <Resource Include="Images\document_dirty32.png" />
+    <Resource Include="Images\document_new16.png" />
+    <Resource Include="Images\document_new32.png" />
+    <Resource Include="Images\exit16.png" />
+    <Resource Include="Images\exit32.png" />
+    <Resource Include="Images\film16.png" />
+    <Resource Include="Images\film32.png" />
+    <Resource Include="Images\find16.png" />
+    <Resource Include="Images\find32.png" />
+    <Resource Include="Images\find_selection.png" />
+    <Resource Include="Images\folder_closed16.png" />
+    <Resource Include="Images\folder_closed32.png" />
+    <Resource Include="Images\folder_document16.png" />
+    <Resource Include="Images\folder_document32.png" />
+    <Resource Include="Images\folder_out16.png" />
+    <Resource Include="Images\folder_out32.png" />
+    <Resource Include="Images\geosys.ico" />
+    <Resource Include="Images\geosys.png" />
+    <Resource Include="Images\geosys24.png" />
+    <Resource Include="Images\imperial.png" />
+    <Resource Include="Images\lightbulb_on16.png" />
+    <Resource Include="Images\lightbulb_on32.png" />
+    <Resource Include="Images\lightning16.png" />
+    <Resource Include="Images\lightning32.png" />
+    <Resource Include="Images\link16.png" />
+    <Resource Include="Images\link32.png" />
+    <Resource Include="Images\logo.png" />
+    <Resource Include="Images\logo2.png" />
+    <Resource Include="Images\logo3.png" />
+    <Resource Include="Images\mail16.png" />
+    <Resource Include="Images\mail32.png" />
+    <Resource Include="Images\masterTemplate16.png" />
+    <Resource Include="Images\mastertemplate32.png" />
+    <Resource Include="Images\metric.png" />
+    <Resource Include="Images\metric16.png" />
+    <Resource Include="Images\paste16.png" />
+    <Resource Include="Images\paste32.png" />
+    <Resource Include="Images\PasteLarge32.png" />
+    <Resource Include="Images\preferences16.png" />
+    <Resource Include="Images\preferences32.png" />
+    <Resource Include="Images\printer16.png" />
+    <Resource Include="Images\printer32.png" />
+    <Resource Include="Images\redo16.png" />
+    <Resource Include="Images\redo32.png" />
+    <Resource Include="Images\replace16.png" />
+    <Resource Include="Images\replace32.png" />
+    <Resource Include="Images\ReportLarge32.png" />
+    <Resource Include="Images\ReportSmall16.png" />
+    <Resource Include="Images\RWeblogo.png" />
+    <Resource Include="Images\RWeblogo128.png" />
+    <Resource Include="Images\RWeblogo256.png" />
+    <Resource Include="Images\RWeblogo48.png" />
+    <Resource Include="Images\save_as16.png" />
+    <Resource Include="Images\save_as32.png" />
+    <Resource Include="Images\selection16.png" />
+    <Resource Include="Images\selection32.png" />
+    <Resource Include="Images\selection_up16.png" />
+    <Resource Include="Images\selection_up32.png" />
+    <Resource Include="Images\table.png" />
+    <Resource Include="Images\table_selection_column.png" />
+    <Resource Include="Images\table_sql.png" />
+    <Resource Include="Images\text16.png" />
+    <Resource Include="Images\text32.png" />
+    <Resource Include="Images\text_rich16.png" />
+    <Resource Include="Images\text_rich32.png" />
+    <Resource Include="Images\undo16.png" />
+    <Resource Include="Images\undo32.png" />
+    <Resource Include="Images\upload32.png" />
+    <Resource Include="Images\wellTemplate16.png" />
+    <Resource Include="Images\wellTemplate32.png" />
+    <Resource Include="Images\window_sidebar16.png" />
+    <Resource Include="Images\window_sidebar32.png" />
+    <Resource Include="Images\worker.png" />
+    <Resource Include="icons\dbTable-Field32.png" />
+    <Resource Include="icons\dbTable32.png" />
+    <Resource Include="icons\dbTable16.png" />
+    <Resource Include="icons\dbTable-Field16.png" />
+    <Resource Include="icons\Query16.png" />
+    <Resource Include="icons\Format Painter16.png" />
+    <Resource Include="icons\Footer32.png" />
+    <Resource Include="icons\Header32.png" />
+    <Resource Include="icons\Header16.png" />
+    <Resource Include="icons\Footer16.png" />
+    <Resource Include="icons\Delete16.png" />
+    <Resource Include="icons\Page Number32.png" />
+    <AppDesigner Include="My Project\" />
+  </ItemGroup>
+  <ItemGroup>
+    <BootstrapperPackage Include="Microsoft.Net.Client.3.5">
+      <Visible>False</Visible>
+      <ProductName>.NET Framework 3.5 SP1 Client Profile</ProductName>
+      <Install>false</Install>
+    </BootstrapperPackage>
+    <BootstrapperPackage Include="Microsoft.Net.Framework.2.0">
+      <Visible>False</Visible>
+      <ProductName>.NET Framework 2.0 %28x86%29</ProductName>
+      <Install>false</Install>
+    </BootstrapperPackage>
+    <BootstrapperPackage Include="Microsoft.Net.Framework.3.0">
+      <Visible>False</Visible>
+      <ProductName>.NET Framework 3.0 %28x86%29</ProductName>
+      <Install>false</Install>
+    </BootstrapperPackage>
+    <BootstrapperPackage Include="Microsoft.Net.Framework.3.5">
+      <Visible>False</Visible>
+      <ProductName>.NET Framework 3.5</ProductName>
+      <Install>false</Install>
+    </BootstrapperPackage>
+    <BootstrapperPackage Include="Microsoft.Net.Framework.3.5.SP1">
+      <Visible>False</Visible>
+      <ProductName>.NET Framework 3.5 SP1</ProductName>
+      <Install>true</Install>
+    </BootstrapperPackage>
+    <BootstrapperPackage Include="Microsoft.Windows.Installer.3.1">
+      <Visible>False</Visible>
+      <ProductName>Windows Installer 3.1</ProductName>
+      <Install>true</Install>
+    </BootstrapperPackage>
+  </ItemGroup>
+  <ItemGroup>
+    <COMReference Include="ADODB">
+      <Guid>{2A75196C-D9EB-4129-B803-931327F72D5C}</Guid>
+      <VersionMajor>2</VersionMajor>
+      <VersionMinor>8</VersionMinor>
+      <Lcid>0</Lcid>
+      <WrapperTool>tlbimp</WrapperTool>
+      <Isolated>False</Isolated>
+      <EmbedInteropTypes>True</EmbedInteropTypes>
+    </COMReference>
+    <COMReference Include="HornerGraphics">
+      <Guid>{8E8974CF-BE10-4908-80F5-4D5F26E83802}</Guid>
+      <VersionMajor>1</VersionMajor>
+      <VersionMinor>0</VersionMinor>
+      <Lcid>0</Lcid>
+      <WrapperTool>tlbimp</WrapperTool>
+      <Isolated>False</Isolated>
+      <EmbedInteropTypes>True</EmbedInteropTypes>
+    </COMReference>
+    <COMReference Include="PDSIHornerPlot">
+      <Guid>{25BD836B-7CEE-41B5-8741-AA97583A5ED7}</Guid>
+      <VersionMajor>10</VersionMajor>
+      <VersionMinor>1</VersionMinor>
+      <Lcid>0</Lcid>
+      <WrapperTool>tlbimp</WrapperTool>
+      <Isolated>False</Isolated>
+      <EmbedInteropTypes>True</EmbedInteropTypes>
+    </COMReference>
+    <COMReference Include="PDSISCalc">
+      <Guid>{0ACF599A-3E22-4ACC-975B-5E703EF74D9F}</Guid>
+      <VersionMajor>1</VersionMajor>
+      <VersionMinor>0</VersionMinor>
+      <Lcid>0</Lcid>
+      <WrapperTool>tlbimp</WrapperTool>
+      <Isolated>False</Isolated>
+      <EmbedInteropTypes>True</EmbedInteropTypes>
+    </COMReference>
+    <COMReference Include="PDSIUOM">
+      <Guid>{934B2EED-2B59-4DA3-B98B-FB3506B036ED}</Guid>
+      <VersionMajor>1</VersionMajor>
+      <VersionMinor>1</VersionMinor>
+      <Lcid>0</Lcid>
+      <WrapperTool>tlbimp</WrapperTool>
+      <Isolated>False</Isolated>
+      <EmbedInteropTypes>True</EmbedInteropTypes>
+    </COMReference>
+    <COMReference Include="PlatformGraphics">
+      <Guid>{3A5C02E7-9E02-45F1-A463-1EBAE56FC474}</Guid>
+      <VersionMajor>8</VersionMajor>
+      <VersionMinor>0</VersionMinor>
+      <Lcid>0</Lcid>
+      <WrapperTool>tlbimp</WrapperTool>
+      <Isolated>False</Isolated>
+      <EmbedInteropTypes>True</EmbedInteropTypes>
+      <Private>False</Private>
+    </COMReference>
+    <COMReference Include="PressureGraphics">
+      <Guid>{03794646-1C17-4A0E-9895-2360D735BC90}</Guid>
+      <VersionMajor>2</VersionMajor>
+      <VersionMinor>0</VersionMinor>
+      <Lcid>0</Lcid>
+      <WrapperTool>tlbimp</WrapperTool>
+      <Isolated>False</Isolated>
+      <EmbedInteropTypes>True</EmbedInteropTypes>
+    </COMReference>
+    <COMReference Include="SixAMGraphics">
+      <Guid>{A8C236E7-BA84-42B1-AAC6-B7BA3FC0BC16}</Guid>
+      <VersionMajor>1</VersionMajor>
+      <VersionMinor>0</VersionMinor>
+      <Lcid>0</Lcid>
+      <WrapperTool>tlbimp</WrapperTool>
+      <Isolated>False</Isolated>
+      <EmbedInteropTypes>True</EmbedInteropTypes>
+    </COMReference>
+    <COMReference Include="SurveyGraphics">
+      <Guid>{97718ED6-3607-4367-94DF-E04B6CD84525}</Guid>
+      <VersionMajor>1</VersionMajor>
+      <VersionMinor>0</VersionMinor>
+      <Lcid>0</Lcid>
+      <WrapperTool>tlbimp</WrapperTool>
+      <Isolated>False</Isolated>
+      <EmbedInteropTypes>True</EmbedInteropTypes>
+    </COMReference>
+    <COMReference Include="WellsketchGraphics">
+      <Guid>{96F4CAE1-6755-45AE-88E1-4A29943F7F8C}</Guid>
+      <VersionMajor>6</VersionMajor>
+      <VersionMinor>0</VersionMinor>
+      <Lcid>0</Lcid>
+      <WrapperTool>tlbimp</WrapperTool>
+      <Isolated>False</Isolated>
+      <EmbedInteropTypes>True</EmbedInteropTypes>
+    </COMReference>
+  </ItemGroup>
+  <ItemGroup>
+    <Resource Include="icons\RWeb logo.png" />
+    <Resource Include="icons\Table-Select Cell16 edited.png" />
+    <Resource Include="icons\Table-Select Cell32 edited.png" />
+    <Resource Include="icons\RWeb32 logo.png" />
+    <Resource Include="icons\RWeb64 logo.png" />
+    <Resource Include="icons\RWeb64A logo.png" />
+    <Resource Include="icons\RWeb64AA logo.PNG" />
+    <Resource Include="icons\RWeb24A logo.PNG" />
+    <Resource Include="icons\RWeb32A logo.png" />
+    <Resource Include="Images\ImgReporting.ico" />
+  </ItemGroup>
+  <ItemGroup>
+    <ProjectReference Include="..\RWebObjects\RWebObjects.vbproj">
+      <Project>{6D1D0244-33DE-4D82-9B8F-0726626D1F38}</Project>
+      <Name>RWebObjects</Name>
+      <Private>True</Private>
+    </ProjectReference>
+  </ItemGroup>
+  <ItemGroup>
+    <Content Include="tx19_css.dll">
+      <CopyToOutputDirectory>Always</CopyToOutputDirectory>
+    </Content>
+    <Content Include="tx19_doc.dll">
+      <CopyToOutputDirectory>Always</CopyToOutputDirectory>
+    </Content>
+    <Content Include="tx19_dox.dll">
+      <CopyToOutputDirectory>Always</CopyToOutputDirectory>
+    </Content>
+    <Content Include="tx19_htm.dll">
+      <CopyToOutputDirectory>Always</CopyToOutputDirectory>
+    </Content>
+    <Content Include="tx19_pdf.dll">
+      <CopyToOutputDirectory>Always</CopyToOutputDirectory>
+    </Content>
+    <Content Include="tx19_rtf.dll">
+      <CopyToOutputDirectory>Always</CopyToOutputDirectory>
+    </Content>
+    <Content Include="tx19_xml.dll">
+      <CopyToOutputDirectory>Always</CopyToOutputDirectory>
+    </Content>
+    <Content Include="TXDocumentServer.dll">
+      <CopyToOutputDirectory>Always</CopyToOutputDirectory>
+    </Content>
+    <Content Include="txic.dll">
+      <CopyToOutputDirectory>Always</CopyToOutputDirectory>
+    </Content>
+    <Content Include="txkernel.dll">
+      <CopyToOutputDirectory>Always</CopyToOutputDirectory>
+    </Content>
+    <Content Include="txpdf.dll">
+      <CopyToOutputDirectory>Always</CopyToOutputDirectory>
+    </Content>
+    <Content Include="TXTextControl.dll">
+      <CopyToOutputDirectory>Always</CopyToOutputDirectory>
+    </Content>
+    <Content Include="TXTextControl.Windows.Forms.dll">
+      <CopyToOutputDirectory>Always</CopyToOutputDirectory>
+    </Content>
+    <Content Include="txtools.dll">
+      <CopyToOutputDirectory>Always</CopyToOutputDirectory>
+    </Content>
+  </ItemGroup>
+  <Import Project="$(MSBuildToolsPath)\Microsoft.VisualBasic.targets" />
+</Project>

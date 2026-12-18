@@ -1,0 +1,27 @@
+﻿<Window x:Class="MasterTemplateFileWindow"
+    xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+    Title="New Well Template" Height="175" Width="300" WindowStartupLocation="CenterScreen">
+    <Grid>
+        <Grid.RowDefinitions>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Name="row2" Height="Auto"/>
+            <RowDefinition Height="*"/>
+        </Grid.RowDefinitions>
+        
+        <StackPanel Grid.Row="0">
+            <TextBlock Text="Name:" Margin="6"/>
+            <TextBox x:Name="txtFileName" Text="" Margin="6,-2"/>
+        </StackPanel>
+
+        <StackPanel Grid.Row="1" Name="spCategory">
+            <TextBlock Text="Category:" Margin="6"/>
+            <ComboBox x:Name="cbTypeTemplate" Text="" Margin="6,-2"/>
+        </StackPanel>
+
+        <WrapPanel Grid.Row="2" HorizontalAlignment="Right" Margin="3,3,3,3" VerticalAlignment="Bottom">
+            <Button x:Name="cmdOk" Content="OK" Margin="3,3,3,3" Width="70" Click="cmdOk_Click"  IsDefault="True"/>
+            <Button x:Name="cmdCancel" Content="Cancel" Margin="3,3,3,3" Width="70" Click="cmdCancel_Click" IsCancel="True"/>
+        </WrapPanel>
+    </Grid>
+</Window>

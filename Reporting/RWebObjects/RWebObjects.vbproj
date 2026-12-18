@@ -1,0 +1,403 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<Project ToolsVersion="4.0" DefaultTargets="Build" xmlns="http://schemas.microsoft.com/developer/msbuild/2003">
+  <PropertyGroup>
+    <Configuration Condition=" '$(Configuration)' == '' ">Debug</Configuration>
+    <Platform Condition=" '$(Platform)' == '' ">AnyCPU</Platform>
+    <ProductVersion>9.0.30729</ProductVersion>
+    <SchemaVersion>2.0</SchemaVersion>
+    <ProjectGuid>{6D1D0244-33DE-4D82-9B8F-0726626D1F38}</ProjectGuid>
+    <OutputType>Library</OutputType>
+    <RootNamespace>RWebObjects</RootNamespace>
+    <AssemblyName>RWebObjects</AssemblyName>
+    <FileAlignment>512</FileAlignment>
+    <MyType>Windows</MyType>
+    <TargetFrameworkVersion>v4.0</TargetFrameworkVersion>
+    <OptionExplicit>On</OptionExplicit>
+    <OptionCompare>Binary</OptionCompare>
+    <OptionStrict>On</OptionStrict>
+    <OptionInfer>On</OptionInfer>
+    <FileUpgradeFlags>
+    </FileUpgradeFlags>
+    <UpgradeBackupLocation>
+    </UpgradeBackupLocation>
+    <OldToolsVersion>3.5</OldToolsVersion>
+    <PublishUrl>publish\</PublishUrl>
+    <Install>true</Install>
+    <InstallFrom>Disk</InstallFrom>
+    <UpdateEnabled>false</UpdateEnabled>
+    <UpdateMode>Foreground</UpdateMode>
+    <UpdateInterval>7</UpdateInterval>
+    <UpdateIntervalUnits>Days</UpdateIntervalUnits>
+    <UpdatePeriodically>false</UpdatePeriodically>
+    <UpdateRequired>false</UpdateRequired>
+    <MapFileExtensions>true</MapFileExtensions>
+    <ApplicationRevision>0</ApplicationRevision>
+    <ApplicationVersion>1.0.0.%2a</ApplicationVersion>
+    <IsWebBootstrapper>false</IsWebBootstrapper>
+    <UseApplicationTrust>false</UseApplicationTrust>
+    <BootstrapperEnabled>true</BootstrapperEnabled>
+    <TargetFrameworkProfile>
+    </TargetFrameworkProfile>
+  </PropertyGroup>
+  <PropertyGroup Condition=" '$(Configuration)|$(Platform)' == 'Debug|AnyCPU' ">
+    <DebugSymbols>true</DebugSymbols>
+    <DebugType>full</DebugType>
+    <DefineDebug>true</DefineDebug>
+    <DefineTrace>true</DefineTrace>
+    <OutputPath>..\Output\RWebObjects\bin\Debug\</OutputPath>
+    <DocumentationFile>RWebObjects.xml</DocumentationFile>
+    <NoWarn>42353,42354,42355</NoWarn>
+    <PlatformTarget>x86</PlatformTarget>
+    <CodeAnalysisRuleSet>BasicCorrectnessRules.ruleset</CodeAnalysisRuleSet>
+    <WarningsAsErrors>41999,42016,42017,42018,42019,42020,42021,42022,42032,42036</WarningsAsErrors>
+    <UseVSHostingProcess>true</UseVSHostingProcess>
+  </PropertyGroup>
+  <PropertyGroup Condition=" '$(Configuration)|$(Platform)' == 'Release|AnyCPU' ">
+    <DebugType>pdbonly</DebugType>
+    <DefineDebug>false</DefineDebug>
+    <DefineTrace>true</DefineTrace>
+    <Optimize>true</Optimize>
+    <OutputPath>bin\Release\</OutputPath>
+    <DocumentationFile>RWebObjects.xml</DocumentationFile>
+    <NoWarn>42353,42354,42355</NoWarn>
+    <PlatformTarget>x86</PlatformTarget>
+    <CodeAnalysisRuleSet>AllRules.ruleset</CodeAnalysisRuleSet>
+    <WarningsAsErrors>41999,42016,42017,42018,42019,42020,42021,42022,42032,42036</WarningsAsErrors>
+  </PropertyGroup>
+  <ItemGroup>
+    <Reference Include="Microsoft.Practices.EnterpriseLibrary.Common">
+      <HintPath>..\RWebReporting\Microsoft.Practices.EnterpriseLibrary.Common.dll</HintPath>
+    </Reference>
+    <Reference Include="Microsoft.Practices.EnterpriseLibrary.Data">
+      <HintPath>..\RWebReporting\Microsoft.Practices.EnterpriseLibrary.Data.dll</HintPath>
+    </Reference>
+    <Reference Include="Microsoft.Practices.EnterpriseLibrary.Logging">
+      <HintPath>..\RWebReporting\Microsoft.Practices.EnterpriseLibrary.Logging.dll</HintPath>
+    </Reference>
+    <Reference Include="Microsoft.Practices.ObjectBuilder2">
+      <HintPath>..\RWebReporting\Microsoft.Practices.ObjectBuilder2.dll</HintPath>
+    </Reference>
+    <Reference Include="Microsoft.Practices.Unity">
+      <HintPath>..\RWebReporting\Microsoft.Practices.Unity.dll</HintPath>
+    </Reference>
+    <Reference Include="RWeb.Infrastructure, Version=1.0.0.0, Culture=neutral, PublicKeyToken=bdcefd1a0f1ca177, processorArchitecture=x86">
+      <SpecificVersion>False</SpecificVersion>
+      <HintPath>..\RWebReporting\RWeb.Infrastructure.dll</HintPath>
+      <Private>False</Private>
+    </Reference>
+    <Reference Include="RWeb.Modules.FTiR, Version=1.0.0.1, Culture=neutral, PublicKeyToken=bdcefd1a0f1ca177, processorArchitecture=x86">
+      <SpecificVersion>False</SpecificVersion>
+      <HintPath>..\RWebReporting\RWeb.Modules.FTiR.dll</HintPath>
+      <Private>False</Private>
+    </Reference>
+    <Reference Include="RWeb.Modules.FTiR.FtirControl.Interface, Version=1.0.0.3, Culture=neutral, PublicKeyToken=bdcefd1a0f1ca177, processorArchitecture=MSIL">
+      <SpecificVersion>False</SpecificVersion>
+      <HintPath>..\RWebReporting\RWeb.Modules.FTiR.FtirControl.Interface.dll</HintPath>
+      <Private>False</Private>
+    </Reference>
+    <Reference Include="System" />
+    <Reference Include="System.configuration" />
+    <Reference Include="System.Data" />
+    <Reference Include="System.Data.Linq">
+      <RequiredTargetFramework>3.5</RequiredTargetFramework>
+    </Reference>
+    <Reference Include="System.Windows.Forms" />
+    <Reference Include="System.Xml" />
+    <Reference Include="System.Core">
+      <RequiredTargetFramework>3.5</RequiredTargetFramework>
+    </Reference>
+    <Reference Include="System.Xml.Linq">
+      <RequiredTargetFramework>3.5</RequiredTargetFramework>
+    </Reference>
+    <Reference Include="System.Data.DataSetExtensions">
+      <RequiredTargetFramework>3.5</RequiredTargetFramework>
+    </Reference>
+    <Reference Include="WindowsBase">
+      <RequiredTargetFramework>3.0</RequiredTargetFramework>
+    </Reference>
+  </ItemGroup>
+  <ItemGroup>
+    <Import Include="Microsoft.VisualBasic" />
+    <Import Include="System" />
+    <Import Include="System.Collections" />
+    <Import Include="System.Collections.Generic" />
+    <Import Include="System.Data" />
+    <Import Include="System.Diagnostics" />
+    <Import Include="System.Linq" />
+    <Import Include="System.Xml.Linq" />
+  </ItemGroup>
+  <ItemGroup>
+    <Compile Include="BaseClass.vb" />
+    <Compile Include="BaseProperty.vb" />
+    <Compile Include="CrossTab\CrossTab.vb" />
+    <Compile Include="DateAndCost\BatchDrillingCost.vb" />
+    <Compile Include="DateAndCost\BatchDrillingCostMultiWells.vb" />
+    <Compile Include="DateAndCost\BatchDrillingDays.vb" />
+    <Compile Include="DateAndCost\BatchDrillingPhase.vb" />
+    <Compile Include="DateAndCost\BatchDrillingRig.vb" />
+    <Compile Include="DateAndCost\Non-Batch.vb" />
+    <Compile Include="Details\BitRecord.vb" />
+    <Compile Include="BooleanProperty.vb" />
+    <Compile Include="Details\BottomHoleLocation.vb" />
+    <Compile Include="Details\Contractor.vb" />
+    <Compile Include="Details\DrillingData.vb" />
+    <Compile Include="Details\SurveyFilter.vb" />
+    <Compile Include="Details\Target.vb" />
+    <Compile Include="Details\WellTD.vb" />
+    <Compile Include="DGRHideProperty.vb" />
+    <Compile Include="DgrTest\CasingDataMultiWell.vb" />
+    <Compile Include="DgrTest\CasingSummaryMultiWell.vb" />
+    <Compile Include="DgrTest\Dgr24Survey.vb" />
+    <Compile Include="DgrTest\DgrSurvey.vb" />
+    <Compile Include="DgrTest\FormationTopsMultiWell.vb" />
+    <Compile Include="DgrTest\LessonLearn.vb" />
+    <Compile Include="DgrTest\LessonLearnByCategoryCrossTab.vb" />
+    <Compile Include="DgrTest\LessonLearnByFormationCrossTab.vb" />
+    <Compile Include="DgrTest\LessonLearnFormationMultiWell.vb" />
+    <Compile Include="DgrTest\LessonLearnMultiWell.vb" />
+    <Compile Include="DgrTest\LinkedDocumentsMultiWell.vb" />
+    <Compile Include="Dgr\DgrBiostratigraphy.vb" />
+    <Compile Include="Dgr\DgrGasInorganicCO2.vb" />
+    <Compile Include="Dgr\DgrGasInorganicCO2BackgroundOnly.vb" />
+    <Compile Include="Dgr\DgrGasInorganicCO2Other.vb" />
+    <Compile Include="Dgr\DgrGasInorganicCO2PeakOnly.vb" />
+    <Compile Include="Dgr\DgrGasInorganicSummary.vb" />
+    <Compile Include="Dgr\DgrGasInorganicSummaryBackgroundOnly.vb" />
+    <Compile Include="Dgr\DgrGasInorganicSummaryOther.vb" />
+    <Compile Include="Dgr\DgrGasInorganicSummaryPeakOnly.vb" />
+    <Compile Include="Dgr\DgrGasSummaryBackgroundOnly.vb" />
+    <Compile Include="Dgr\DgrGasSummaryOther.vb" />
+    <Compile Include="Dgr\DgrGasSummaryPeakOnly.vb" />
+    <Compile Include="Dgr\DgrLithology.vb" />
+    <Compile Include="Dgr\DgrLithologyIntervalsWellsite.vb" />
+    <Compile Include="Dgr\DgrLwdTool.vb" />
+    <Compile Include="Document\LinkedDocument.vb" />
+    <Compile Include="DropdownCatMainList.vb" />
+    <Compile Include="DropdownCatMinorList.vb" />
+    <Compile Include="DropdownCatPrimaryList.vb" />
+    <Compile Include="FormationTopsDefined\FormationTopsDefinedLithologyIntervals.vb" />
+    <Compile Include="FormationTopsDefined\FormationTopsFilteredDf.vb" />
+    <Compile Include="FTiR\DGRFTIRBrittleness.vb" />
+    <Compile Include="FTiR\DGRFTiRMineralogy.vb.vb" />
+    <Compile Include="FTiR\DGRFTiROrganic.vb" />
+    <Compile Include="FTiR\DGRFTIRThermal.vb" />
+    <Compile Include="FTiR\FTiRBrittleness.vb" />
+    <Compile Include="FTiR\FTIRMethod.vb" />
+    <Compile Include="FTiR\FTiRMineralogy.vb" />
+    <Compile Include="FTiR\FTiROrganic.vb" />
+    <Compile Include="FTiR\FTiRReport.vb" />
+    <Compile Include="FTiR\FTIRThermalData.vb" />
+    <Compile Include="Logger.vb" />
+    <Compile Include="LoggingWhileDrilling\LwdCrossTab.vb" />
+    <Compile Include="LoggingWhileDrilling\LwdServiceCrosstab.vb" />
+    <Compile Include="LWDPressure\LWDPressureCrossTab.vb" />
+    <Compile Include="LWDPressure\LWDPressureData.vb" />
+    <Compile Include="LWDPressure\LWDPressureRunData.vb" />
+    <Compile Include="LWDPressure\LWDPressureToolData.vb" />
+    <Compile Include="Parameters\PrintDate.vb" />
+    <Compile Include="Personnel\DrillingSupervisor.vb" />
+    <Compile Include="Personnel\Geologist.vb" />
+    <Compile Include="Personnel\WellGeologist.vb" />
+    <Compile Include="PlatformSlot\PlatformSlotLocationDetail.vb" />
+    <Compile Include="ReportParameter.vb" />
+    <Compile Include="RotarySwc\RotarySwcGeneral.vb" />
+    <Compile Include="RotarySwc\RotarySwcHeader.vb" />
+    <Compile Include="SurveyFiltered\SurveyDDetails.vb" />
+    <Compile Include="SurveyFiltered\SurveyDetails.vb" />
+    <Compile Include="SurveyFiltered\SurveyDHeader.vb" />
+    <Compile Include="SurveyFiltered\SurveyHeader.vb" />
+    <Compile Include="TDC\ActualCost.vb" />
+    <Compile Include="TDC\ActualDepth.vb" />
+    <Compile Include="TDC\PlannedCost.vb" />
+    <Compile Include="TDC\PlannedDepth.vb" />
+    <Compile Include="WirelinePressures\WirelinePressureCrossTab.vb" />
+    <Compile Include="WirelineSampling\WirelineSampleGeneral.vb" />
+    <Compile Include="WirelineTemperature\GeothermalGradient.vb" />
+    <Compile Include="Details\SurveyDetail.vb" />
+    <Compile Include="FormationTops\Copy of FormationTopsFiltered.vb" />
+    <Compile Include="Summaries\CasingSummary.vb" />
+    <Compile Include="Discussions\Discussion.vb" />
+    <Compile Include="Conversion.vb" />
+    <Compile Include="Summaries\SurveySummary.vb" />
+    <Compile Include="FormationTops\FormationTopsFiltered.vb" />
+    <Compile Include="Lessons\LessonByFormation.vb" />
+    <Compile Include="Lessons\LessonByCategory.vb" />
+    <Compile Include="Summaries\DrillingSummary.vb" />
+    <Compile Include="Summaries\GeologicalSummary.vb" />
+    <Compile Include="Summaries\CoringSummary.vb" />
+    <Compile Include="Summaries\LwdSummary.vb" />
+    <Compile Include="Personnel\PersonnelSummary.vb" />
+    <Compile Include="Summaries\RotaryCoringSummary.vb" />
+    <Compile Include="Summaries\SideWallCoreShotSummary.vb" />
+    <Compile Include="FormationTops\FormationTops.vb" />
+    <Compile Include="FormationTops\FormationHeader.vb" />
+    <Compile Include="bin\Coring\CoringDescription.vb" />
+    <Compile Include="bin\Coring\CoringHeader.vb" />
+    <Compile Include="SwcShots\SwcShotDescription.vb" />
+    <Compile Include="SwcShots\SwcShotRemarks.vb" />
+    <Compile Include="SwcShots\SwcShotData.vb" />
+    <Compile Include="SwcShots\SwcTotalsData.vb" />
+    <Compile Include="SwcShots\SwcHeaderData.vb" />
+    <Compile Include="TableLU_Unit.vb" />
+    <Compile Include="TableLU_Unit_Categories.vb" />
+    <Compile Include="TablePos_Conv.vb" />
+    <Compile Include="TableUnitConversion.vb" />
+    <Compile Include="WirelineSampling\WirelineSampleFluid.vb" />
+    <Compile Include="WirelineSampling\WirelineSampleHydrocarbonFluid.vb" />
+    <Compile Include="WirelineSampling\WirelineSampleHydrocarbonGas.vb" />
+    <Compile Include="WirelineSampling\WirelineSampleHeader.vb" />
+    <Compile Include="Summaries\SummaryTemperatureData.vb" />
+    <Compile Include="Details\WellHydrcarbonShows.vb" />
+    <Compile Include="Details\WellOilBasedMud.vb" />
+    <Compile Include="Details\WellWaterBasedMud.vb" />
+    <Compile Include="WirelineTemperature\GeothermalGradientCorrection.vb" />
+    <Compile Include="WirelineTemperature\GeothermalGradientNormalize.vb" />
+    <Compile Include="WirelineTemperature\WirelineHornerDetail.vb" />
+    <Compile Include="WirelineTemperature\WirelineHornerHeader.vb" />
+    <Compile Include="WirelineTemperature\WirelineHornerSummary.vb" />
+    <Compile Include="Wireline\WirelineLogingCrossTab.vb" />
+    <Compile Include="Wireline\WirelineLogingDetailCrossTab.vb" />
+    <Compile Include="Wireline\WirelineRunSummaryData.vb" />
+    <Compile Include="Wireline\WirelineTemperatureData.vb" />
+    <Compile Include="Wireline\WirelineOilBasedMud.vb" />
+    <Compile Include="Wireline\WirelineWaterBasedMud.vb" />
+    <Compile Include="Wireline\WirelineCasingData.vb" />
+    <Compile Include="Wireline\WirelineOperationsData.vb" />
+    <Compile Include="Wireline\WirelineWellData.vb" />
+    <Compile Include="RotarySwc\RotarySwcDescription.vb" />
+    <Compile Include="RotarySwc\RotarySwcData.vb" />
+    <Compile Include="LoggingWhileDrilling\LwdTimeAnalysis.vb" />
+    <Compile Include="LoggingWhileDrilling\LwdOperations.vb" />
+    <Compile Include="LoggingWhileDrilling\LwdDataAcquisition.vb" />
+    <Compile Include="LoggingWhileDrilling\LwdTool.vb" />
+    <Compile Include="LoggingWhileDrilling\LwdTelemetryBattery.vb" />
+    <Compile Include="LoggingWhileDrilling\LwdTelemetry.vb" />
+    <Compile Include="LoggingWhileDrilling\LwdMudDataOilBased.vb" />
+    <Compile Include="LoggingWhileDrilling\LwdMudDataWaterBased.vb" />
+    <Compile Include="LoggingWhileDrilling\LwdBitData.vb" />
+    <Compile Include="LoggingWhileDrilling\LwdDrillingData.vb" />
+    <Compile Include="LoggingWhileDrilling\LwdHoleData.vb" />
+    <Compile Include="CuttingsDescriptions\CuttingsDescriptions.vb" />
+    <Compile Include="DataRepository.vb" />
+    <Compile Include="DatasetParameter.vb" />
+    <Compile Include="DateTimeProperty.vb" />
+    <Compile Include="Dgr\DgrCalcimetry.vb" />
+    <Compile Include="Dgr\DgrFluorescence.vb" />
+    <Compile Include="Dgr\DgrGasSummary.vb" />
+    <Compile Include="Dgr\DgrGeologists.vb" />
+    <Compile Include="Dgr\DgrHeader.vb" />
+    <Compile Include="Dgr\DgrLithologyIntervals.vb" />
+    <Compile Include="Dgr\DgrOperationsSummary.vb" />
+    <Compile Include="DoubleProperty.vb" />
+    <Compile Include="Summaries\FormationTopsSummary.vb" />
+    <Compile Include="Details\GasSummary.vb" />
+    <Compile Include="Summaries\HoleSummary.vb" />
+    <Compile Include="IntegerProperty.vb" />
+    <Compile Include="Details\LithologyIntervals.vb" />
+    <Compile Include="Details\LocationDetail.vb" />
+    <Compile Include="LoggingWhileDrilling\LwdRunData.vb" />
+    <Compile Include="My Project\AssemblyInfo.vb" />
+    <Compile Include="My Project\Application.Designer.vb">
+      <AutoGen>True</AutoGen>
+      <DependentUpon>Application.myapp</DependentUpon>
+    </Compile>
+    <Compile Include="My Project\Resources.Designer.vb">
+      <AutoGen>True</AutoGen>
+      <DesignTime>True</DesignTime>
+      <DependentUpon>Resources.resx</DependentUpon>
+    </Compile>
+    <Compile Include="My Project\Settings.Designer.vb">
+      <AutoGen>True</AutoGen>
+      <DependentUpon>Settings.settings</DependentUpon>
+      <DesignTimeSharedInput>True</DesignTimeSharedInput>
+    </Compile>
+    <Compile Include="ObjectShreder.vb" />
+    <Compile Include="Summaries\ParticipatingInterests.vb" />
+    <Compile Include="Summaries\PrimaryDates.vb" />
+    <Compile Include="Project.vb" />
+    <Compile Include="ReportCategory.vb" />
+    <Compile Include="RWebServer.vb" />
+    <Compile Include="RWebUser.vb" />
+    <Compile Include="SecurityLevel.vb" />
+    <Compile Include="SecurityManager.vb" />
+    <Compile Include="SideTrackDefinition.vb" />
+    <Compile Include="StringProperty.vb" />
+    <Compile Include="UnitConvertor.vb" />
+    <Compile Include="Summaries\WellCompletionDetails.vb" />
+    <Compile Include="Details\WellDailyOperations.vb" />
+    <Compile Include="WellDefinition.vb" />
+    <Compile Include="Details\WellDiary.vb" />
+    <Compile Include="WellObject.vb" />
+    <Compile Include="Summaries\WellSectionDates.vb" />
+    <Compile Include="Summaries\WellStatus.vb" />
+    <Compile Include="WirelinePressures\WirelinePressureData.vb" />
+    <Compile Include="WirelinePressures\WirelinePressureRunData.vb" />
+    <Compile Include="WirelinePressures\WirelinePressureToolData.vb" />
+  </ItemGroup>
+  <ItemGroup>
+    <EmbeddedResource Include="My Project\Resources.resx">
+      <Generator>VbMyResourcesResXFileCodeGenerator</Generator>
+      <LastGenOutput>Resources.Designer.vb</LastGenOutput>
+      <CustomToolNamespace>My.Resources</CustomToolNamespace>
+      <SubType>Designer</SubType>
+    </EmbeddedResource>
+  </ItemGroup>
+  <ItemGroup>
+    <None Include="ClassDiagram1.cd" />
+    <None Include="My Project\Application.myapp">
+      <Generator>MyApplicationCodeGenerator</Generator>
+      <LastGenOutput>Application.Designer.vb</LastGenOutput>
+    </None>
+    <None Include="My Project\Settings.settings">
+      <Generator>SettingsSingleFileGenerator</Generator>
+      <CustomToolNamespace>My</CustomToolNamespace>
+      <LastGenOutput>Settings.Designer.vb</LastGenOutput>
+    </None>
+  </ItemGroup>
+  <ItemGroup>
+    <BootstrapperPackage Include="Microsoft.Net.Client.3.5">
+      <Visible>False</Visible>
+      <ProductName>.NET Framework 3.5 SP1 Client Profile</ProductName>
+      <Install>false</Install>
+    </BootstrapperPackage>
+    <BootstrapperPackage Include="Microsoft.Net.Framework.3.5.SP1">
+      <Visible>False</Visible>
+      <ProductName>.NET Framework 3.5 SP1</ProductName>
+      <Install>true</Install>
+    </BootstrapperPackage>
+    <BootstrapperPackage Include="Microsoft.Windows.Installer.3.1">
+      <Visible>False</Visible>
+      <ProductName>Windows Installer 3.1</ProductName>
+      <Install>true</Install>
+    </BootstrapperPackage>
+  </ItemGroup>
+  <ItemGroup>
+    <COMReference Include="PDSIHornerPlot">
+      <Guid>{25BD836B-7CEE-41B5-8741-AA97583A5ED7}</Guid>
+      <VersionMajor>10</VersionMajor>
+      <VersionMinor>1</VersionMinor>
+      <Lcid>0</Lcid>
+      <WrapperTool>tlbimp</WrapperTool>
+      <Isolated>False</Isolated>
+      <EmbedInteropTypes>True</EmbedInteropTypes>
+    </COMReference>
+    <COMReference Include="PDSISCalc">
+      <Guid>{0ACF599A-3E22-4ACC-975B-5E703EF74D9F}</Guid>
+      <VersionMajor>1</VersionMajor>
+      <VersionMinor>0</VersionMinor>
+      <Lcid>0</Lcid>
+      <WrapperTool>tlbimp</WrapperTool>
+      <Isolated>False</Isolated>
+      <EmbedInteropTypes>True</EmbedInteropTypes>
+    </COMReference>
+  </ItemGroup>
+  <ItemGroup />
+  <Import Project="$(MSBuildToolsPath)\Microsoft.VisualBasic.targets" />
+  <!-- To modify your build process, add your task inside one of the targets below and uncomment it. 
+       Other similar extension points exist, see Microsoft.Common.targets.
+  <Target Name="BeforeBuild">
+  </Target>
+  <Target Name="AfterBuild">
+  </Target>
+  -->
+</Project>

@@ -1,0 +1,83 @@
+﻿<Window x:Class="SelectParametersView"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xmlns:r="clr-namespace:RWebReporting"
+        Title="Select Parameters" Width="600" Height="520" ResizeMode="NoResize" ShowInTaskbar="False" WindowStartupLocation="CenterScreen">
+    <Grid>
+        <Grid.ColumnDefinitions>
+            <ColumnDefinition Width="Auto"/>
+            <ColumnDefinition Width="*"/>
+            <ColumnDefinition Width="Auto"/>
+        </Grid.ColumnDefinitions>
+        <Grid.RowDefinitions>
+            <RowDefinition Height="370"/>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="*"/>
+            <RowDefinition Height="Auto"/>
+        </Grid.RowDefinitions>
+        
+        
+
+        <!-- Dataset tree -->
+        <r:SelectParametersCategoryListView 
+            Grid.Column="0" Grid.Row="0" Grid.RowSpan="4"
+            DataContext="{Binding Path=CategoryList}" 
+            Width="200" Padding="3"/>
+
+        <Grid Name="gFiltering" Grid.Column="1" Grid.Row="1" Grid.ColumnSpan="2" Visibility="Hidden">
+            <Grid.ColumnDefinitions>
+                <ColumnDefinition Width="Auto"/>
+                <ColumnDefinition Width="*"/>
+            </Grid.ColumnDefinitions>
+            <Grid.RowDefinitions>
+                <RowDefinition Height="Auto"/>
+                <RowDefinition Height="Auto"/>
+                <RowDefinition Height="Auto"/>
+            </Grid.RowDefinitions>
+
+            <Label Grid.Column="0" Grid.Row="0">Primary Category:</Label>
+            <ComboBox Name="PrimaryCategory" ItemsSource="{Binding DCatPrimaryList}" SelectedValue="{Binding DCatPrimaryKey}" DisplayMemberPath="DCatPrimaryDescription" SelectedValuePath="DCatPrimaryKey"  Grid.Column="1" Grid.Row="0"  />
+
+            <Label Grid.Column="0" Grid.Row="1">Main Category:</Label>
+            <ComboBox Name="MainCategory" ItemsSource="{Binding DCatMainList}" SelectedValue="{Binding DCatMainKey}" DisplayMemberPath="DCatMainDescription" SelectedValuePath="DCatMainKey" Grid.Column="1" Grid.Row="1" />
+
+            <Label Grid.Column="0" Grid.Row="2">Minor Category:</Label>
+            <ComboBox Name="MinorCategory" ItemsSource="{Binding DCatMinorList}" SelectedValue="{Binding DCatMinorKey}" DisplayMemberPath="DCatMinorDescription" SelectedValuePath="DCatMinorKey" Grid.Column="1" Grid.Row="2" />
+
+        </Grid> 
+        
+        <!--<StackPanel Grid.Column="1" Grid.Row="1"  >
+            <Label Grid.Column="1" Grid.Row="1">Primary Category:</Label>
+            <ComboBox Grid.Column="2" Grid.Row="1" />
+            
+            
+        </StackPanel>--> 
+        
+        <!-- Parameter list -->
+        <r:SelectParametersCategoryView 
+            Grid.Column="1" Grid.ColumnSpan="3" Grid.Row="0" 
+            DataContext="{Binding Path=CategoryParameters}" 
+            HorizontalAlignment="Stretch" VerticalAlignment="Stretch" Padding="3"/>
+
+        
+        <!-- Command buttons -->
+        <StackPanel 
+            Grid.Column="1" Grid.Row="4" 
+            DataContext="{Binding Buttons}"
+            Orientation="Horizontal">
+            <Button
+                Command="{Binding SelectAllCommand}" CommandParameter="True"
+                Width="70" Margin="3">Select all</Button>
+            <Button
+                Command="{Binding SelectAllCommand}" CommandParameter="False"
+                Width="70" Margin="0,3,3,3">Deselect all</Button>
+        </StackPanel>
+        
+        <Button 
+            Grid.Column="3" Grid.Row="4" 
+            Command="{Binding OkCommand}" IsDefault="True"
+            HorizontalAlignment="Right" Width="70" Margin="3">
+            OK
+        </Button>
+    </Grid>
+</Window>

@@ -1,0 +1,14 @@
+﻿<UserControl x:Class="NumberFormatUserControl"
+             xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml">
+    <DockPanel>
+        <Label Target="{Binding ElementName=NumberFormatComboBox}" Padding="0,5,5,5">Number _format:</Label>
+        <ComboBox x:Name="NumberFormatComboBox" ItemsSource="{Binding NumberFormats}" DisplayMemberPath="Caption" SelectedIndex="{Binding SelectedIndex}" Margin="3">
+            <ComboBox.ItemContainerStyle>
+                <Style TargetType="{x:Type ComboBoxItem}">
+                    <Setter Property="IsSelected" Value="{Binding IsSelected, Mode=TwoWay}"/>
+                </Style>
+            </ComboBox.ItemContainerStyle>
+        </ComboBox>
+    </DockPanel>
+</UserControl>

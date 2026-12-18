@@ -1,0 +1,14 @@
+﻿<UserControl x:Class="SelectParametersCategoryView"
+             xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:r="clr-namespace:RWebReporting.ViewModels.SelectParameters">
+    <ListView ItemsSource="{Binding AvailableParameters}" HorizontalAlignment="Stretch" VerticalAlignment="Stretch">
+        <ListView.ItemTemplate>
+            <DataTemplate DataType="{x:Type Type=r:ParameterViewModel}">
+                <DockPanel LastChildFill="True">
+                    <CheckBox DockPanel.Dock="Left" IsChecked="{Binding IsChecked}" Padding="3" Content="{Binding Description}"/>
+                </DockPanel>
+            </DataTemplate>
+        </ListView.ItemTemplate>
+    </ListView>
+</UserControl>

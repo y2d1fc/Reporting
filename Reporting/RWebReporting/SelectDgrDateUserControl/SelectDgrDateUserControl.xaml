@@ -1,0 +1,12 @@
+﻿<UserControl x:Class="SelectDgrDateUserControl"
+             xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml">
+    <Grid>
+        <Grid.RowDefinitions>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="*"/>
+        </Grid.RowDefinitions>
+        <TextBlock Text="Select a Date:" FontWeight="Bold" Margin="3"/>
+        <ComboBox ItemsSource="{Binding DgrParameterList}" DisplayMemberPath="Description" Grid.Row="1" Margin="3" Width="200" HorizontalAlignment="Left"/>
+    </Grid>
+</UserControl>

@@ -1,0 +1,23 @@
+﻿<UserControl x:Class="PageNumberTypeUserControl"
+             xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml">
+    <Grid>
+        <Grid.RowDefinitions>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="Auto"/>
+        </Grid.RowDefinitions>
+        <DockPanel Grid.Row="0" LastChildFill="True">
+            <TextBlock DockPanel.Dock="Left" Margin="3">Page numbering</TextBlock>
+            <Border BorderBrush="Silver" Height="2" BorderThickness="0,0,2,2" Background="DarkGray" />
+        </DockPanel>
+        <RadioButton Grid.Row="1" IsChecked="{Binding ContinueFromPreviousSection, Mode=TwoWay}" Margin="3">_Continue from previous section</RadioButton>
+        <RadioButton Grid.Row="2" IsChecked="{Binding UseStartNumber, Mode=TwoWay}" Margin="3">
+            <StackPanel Orientation="Horizontal">
+                <Label Target="{Binding ElementName=StartNumberTextBox}" Padding="0" Margin="0,3,3,3">Start _at:</Label>
+                <TextBox x:Name="StartNumberTextBox" Text="{Binding StartNumber, Mode=TwoWay}" Margin="3" MinWidth="70" />
+            </StackPanel>
+        </RadioButton>
+    </Grid>
+    
+</UserControl>

@@ -1,0 +1,17 @@
+﻿<Window x:Class="SelectTemplateDialogView"
+    xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+    xmlns:local="clr-namespace:RWebReporting"
+    Title="Select Template" mc:Ignorable="d" xmlns:d="http://schemas.microsoft.com/expression/blend/2008" xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006" MinHeight="300" MaxHeight="540" MinWidth="400" MaxWidth="720" ResizeMode="NoResize" ShowInTaskbar="False" WindowStartupLocation="CenterScreen">
+    <Grid>
+        <Grid.RowDefinitions>
+            <RowDefinition Height="*"/>
+            <RowDefinition Height="Auto"/>
+        </Grid.RowDefinitions>
+        <local:TemplateListView Grid.Row="0" DataContext="{Binding TemplateList}" x:Name="TemplateListView1" />
+        <WrapPanel Grid.Row="1" HorizontalAlignment="Right" Margin="3,20,3,3">
+            <Button Command="{Binding OkCommand}" Content="OK" Margin="3,3,3,3" Width="70" IsDefault="True"/>
+            <Button Command="{Binding CancelCommand}" Content="Cancel" Margin="3,3,3,3" Width="70" IsCancel="True"/>
+        </WrapPanel>
+    </Grid>
+</Window>

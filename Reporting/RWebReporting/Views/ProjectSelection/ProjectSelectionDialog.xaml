@@ -1,0 +1,29 @@
+﻿<Window x:Class="ProjectSelectionWindow"
+    xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+    xmlns:r="clr-namespace:RWebReporting"
+    xmlns:acb="clr-namespace:AttachedCommandBehavior;assembly=AttachedCommandBehavior"
+    xmlns:wt="http://schemas.microsoft.com/wpf/2008/toolkit"
+        Title="Well Selection" MinHeight="300" MaxHeight="540" MinWidth="400" MaxWidth="720" ResizeMode="NoResize" WindowStartupLocation="CenterScreen">
+    <Grid>
+        <Grid.RowDefinitions>
+            <RowDefinition Height="*"/>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="Auto"/>
+        </Grid.RowDefinitions>
+        <r:SelectWellUserControl 
+            Grid.Row="0"
+            Margin="6" 
+            Visibility="{Binding WellSelectionRequired, Converter={StaticResource b2v}}" 
+            DataContext="{Binding SelectWell}"/>
+        <r:SelectDgrDateUserControl 
+            Grid.Row="1"
+            Margin="6"
+            Visibility="{Binding DgrDateSelectionRequired, Converter={StaticResource b2v}}" 
+            DataContext="{Binding SelectDgrDate}"/>
+        <WrapPanel Grid.Row="2" HorizontalAlignment="Right" Margin="3,20,3,3">
+            <Button Command="{Binding OkCommand}" Content="OK" Margin="3,3,3,3" Width="70" IsDefault="True" />
+            <Button Command="{Binding CancelCommand}" Content="Cancel" Margin="3,3,3,3" Width="70" IsCancel="True"/>
+        </WrapPanel>
+    </Grid>
+</Window>

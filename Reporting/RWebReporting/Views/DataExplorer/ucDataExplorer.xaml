@@ -1,0 +1,255 @@
+﻿<UserControl x:Class="ucDataExplorer"
+    xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+    xmlns:local="clr-namespace:RWebReporting"
+    xmlns:Custom="http://schemas.microsoft.com/wpf/2008/toolkit"
+    xmlns:TextUtility="clr-namespace:RWebReporting.TextUtility"
+    xmlns:Mapping="clr-namespace:System.Data.Linq.Mapping;assembly=System.Data.Linq"
+    xmlns:RWebObjects="clr-namespace:RWebObjects;assembly=RWebObjects" Width="Auto" Height="Auto" MinWidth="200" MinHeight="100">
+    <UserControl.Resources>
+        <Style TargetType="{x:Type Custom:DataGridCell}">
+            <EventSetter Event="PreviewMouseLeftButtonDown" Handler="DataGridCell_PreviewMouseLeftButtonDown"></EventSetter>
+
+        </Style>
+
+
+    </UserControl.Resources>
+    <Grid>
+        <Grid.ColumnDefinitions>
+            <ColumnDefinition Width="Auto"/>
+            <ColumnDefinition Width="Auto"/>
+            <ColumnDefinition Width=".3*"/>
+            <ColumnDefinition Width=".7*"/>
+        </Grid.ColumnDefinitions>
+
+
+
+
+        <Border x:Name="tableBorder" Grid.Column="3" Visibility="Visible" Background="White" BorderBrush="#8C8E94" Margin="6,3,3,3" BorderThickness="1,1,1,1">
+            <Grid>
+                <Grid.RowDefinitions>
+                    <RowDefinition Height="Auto"/>
+                    <RowDefinition Height="*"/>
+                </Grid.RowDefinitions>
+                <TextBlock Text="Preview of Selected Data Fields" Margin="6,3,3,3" Grid.Row="0"/>
+                <Grid Grid.Row="1">
+                    <Grid.RowDefinitions>
+                        <RowDefinition Height="*"/>
+                        <RowDefinition Height="Auto"/>
+                    </Grid.RowDefinitions>
+                    <ListView Name="lvPreviewList" ItemsSource="{Binding PreviewList.Rows}"
+                          HorizontalAlignment="Stretch" 
+                          VerticalAlignment="Stretch" 
+                          Margin="0,0,0,0"
+                          BorderBrush="{x:Null}" 
+                          Background="Transparent"/>
+
+                    <WrapPanel Grid.Row="1">
+                        <Button Name="btnTemplate1" Content="Insert Table" ContextMenuService.IsEnabled="False" Width="150" Height="25">
+                            <Button.ContextMenu>
+                                <ContextMenu>
+                                    <MenuItem Header="Standard" Width="150" Name="btnInsertFormattedTable" HorizontalAlignment="Left" Command="{Binding InsertFormattedTableField}" Grid.Row="1" Margin="3" />
+                                    <MenuItem Header="Advanced" Width="150" Name="btnInsertTableTemplate" HorizontalAlignment="Left" Command="{Binding InsertGroupedTableField}" Grid.Row="1" Margin="3" />
+                                </ContextMenu>
+                            </Button.ContextMenu>
+                        </Button>
+
+                        <Button Name="btnTemplate2" Content="Insert Cross Tab" ContextMenuService.IsEnabled="False" Width="150" Height="25">
+                            <Button.ContextMenu>
+                                <ContextMenu>
+                                    <MenuItem Header="Template" Width="150" Name="btnInsertTableCrossTab" HorizontalAlignment="Left" Command="{Binding InsertTableCrossTabField}" Grid.Row="1" Margin="3" />
+                                    <MenuItem Header="Chart" Width="150" Name="btnInsertChart" HorizontalAlignment="Left" Command="{Binding InsertTableChartField}" Grid.Row="1" Margin="3" />
+                                </ContextMenu>
+                            </Button.ContextMenu>
+                        </Button>
+                        
+                        <!--<Button  Width="130" Height="25" HorizontalAlignment="Left" Name="btnInsertFormattedTable" Command="{Binding InsertFormattedTableField}" Grid.Row="1" Margin="3">Insert Standard Table</Button>
+                        <Button  Width="130" Height="25" HorizontalAlignment="Left" Name="btnInsertTableTemplate" Command="{Binding InsertGroupedTableField}" Grid.Row="1" Margin="3">Insert Advanced Table</Button>-->
+                        <!--Add YFC 20120702-->
+                        <!--<Button  Width="150" Height="25" HorizontalAlignment="Left" Name="btnInsertTableCrossTab" Command="{Binding InsertTableCrossTabField}" Grid.Row="1" Margin="3">Insert Crosstab Template</Button>
+                        <Button  Width="130" Height="25" HorizontalAlignment="Left" Name="btnInsertChart" Command="{Binding InsertTableChartField}" Grid.Row="1" Margin="3">Insert Crosstab Chart</Button>-->
+                    </WrapPanel>
+                </Grid>
+            </Grid>
+
+        </Border>
+
+        <Border x:Name="fieldBorder" Grid.Column="2" BorderBrush="{StaticResource ApplicationBorderBrush}"  Margin="6,3,3,3" BorderThickness="1,1,1,1">
+            <Border.Resources>
+                <DataTemplate DataType="{x:Type TextUtility:FieldDefinition}">
+                    <Border HorizontalAlignment="Stretch" VerticalAlignment="Top" Width="Auto" Height="Auto" BorderThickness="0,1,1,0" BorderBrush="Gray">
+                        <Grid Margin="1,1,1,1" HorizontalAlignment="Stretch" Width="Auto">
+                            <Grid.ColumnDefinitions>
+                                <ColumnDefinition Width="Auto"/>
+                                <ColumnDefinition Width="*"/>
+
+                            </Grid.ColumnDefinitions>
+                            <Grid.RowDefinitions>
+                                <RowDefinition Height="Auto"/>
+                                <RowDefinition Height="Auto"/>
+                                <RowDefinition Height="Auto"/>
+                                <RowDefinition Height="*"/>
+
+                            </Grid.RowDefinitions>
+
+                            <TextBlock Text="{Binding ColumnName}" FontWeight="Bold" Margin="2,2,2,2"/>
+                            <CheckBox IsChecked="{Binding Include}"  x:Name="chkInclude" Margin="2,2,2,2"  HorizontalAlignment="Left" Width="70" Grid.Column="1" VerticalAlignment="Stretch"   Unchecked="chkInclude_Checked"  Checked="chkInclude_Checked" />
+                            <TextBlock Text="{Binding TableName}"  Grid.Row="1" Grid.Column="0" Grid.ColumnSpan="2" Margin="20,2,2,2"/>
+
+                            <TextBlock Text="Header:" Grid.Row="2" Margin="20,2,2,2"/>
+                            <TextBlock Text="Format:" Grid.Row="3" Margin="20,2,2,2"/>
+
+                            <TextBox Text="{Binding ColumnHeader}" Grid.Row="2" Grid.Column="1" Margin="2,2,2,2"/>
+                            <TextBox Text="{Binding DefaultFormat}" Grid.Row="3" Grid.Column="1" Margin="2,2,2,2"/>
+
+
+
+                        </Grid>
+
+                    </Border>
+
+                </DataTemplate>
+            </Border.Resources>
+            <Grid Width="Auto">
+                <Grid.RowDefinitions>
+                    <RowDefinition Height="Auto"/>
+                    <RowDefinition Height="*"/>
+                    <RowDefinition Height="Auto"/>
+                </Grid.RowDefinitions>
+                <ToolBar ToolBarTray.IsLocked="True">
+                    <Button Content="Select" Click="tbSelect_Click"/>
+                    <Separator/>
+                    <Button Command="{Binding SelectAllFields}">Select All</Button>
+                    <Separator/>
+                    <Button Content="Clear" Click="tbClear_Click" />
+                    <Separator/>
+                    <Button Command="{Binding PreviewData}">Preview Data</Button>
+                </ToolBar>
+                <Custom:DataGrid Grid.Row="1" 
+                                 ItemsSource="{Binding WorkingFieldDefinitionCollection}" 
+                                 x:Name="lbDefinitions"  
+                                 CanUserAddRows="False" 
+                                 AutoGenerateColumns="False" 
+                                 Background="Transparent" 
+                                 RowBackground="White"  
+                                 CanUserDeleteRows="False" 
+                                 SelectionMode="Extended"
+                                 Margin="0,0,0,0"
+                                 GridLinesVisibility="Vertical"
+                                 HeadersVisibility="Column"  
+                                 BorderBrush="{x:Null}"
+                                 VerticalGridLinesBrush="#DD808080"
+                                 AllowDrop="False"
+                                 HorizontalGridLinesBrush="{x:Null}" >
+
+                    <Custom:DataGrid.Columns>
+                        <Custom:DataGridTemplateColumn Header="Include">
+                            <Custom:DataGridTemplateColumn.CellTemplate>
+                                <DataTemplate DataType="Boolean">
+                                    <CheckBox HorizontalAlignment="Center" x:Name="cbCol" IsChecked="{Binding Path=Include}" Unchecked="chkInclude_Checked" Checked="chkInclude_Checked"/>
+                                </DataTemplate>
+                            </Custom:DataGridTemplateColumn.CellTemplate>
+                        </Custom:DataGridTemplateColumn>
+
+                        <Custom:DataGridTextColumn IsReadOnly="True" Header="Field" Binding="{Binding Path=ColumnName}"/>
+                        <Custom:DataGridTextColumn Header="Format" Binding="{Binding Path=DefaultFormat}"/>
+                        <Custom:DataGridTextColumn Header="Header" Binding="{Binding Path=ColumnHeader }"/>
+                        <Custom:DataGridTextColumn IsReadOnly="False" Header="Unit" Binding="{Binding Path=Suffix }"/>
+                        <Custom:DataGridCheckBoxColumn  Header="Inc Unit" Binding="{Binding Path=AppendSuffix}"  />
+                    </Custom:DataGrid.Columns>
+                </Custom:DataGrid>
+                
+                
+                
+                <WrapPanel Grid.Row="2">
+                    <Button Name="btnField1" Content="Insert Field" ContextMenuService.IsEnabled="False" Width="120" Height="25">
+                        <Button.ContextMenu>
+                            <ContextMenu>
+                                <MenuItem Header="Field" Width="150" HorizontalAlignment="Left" Command="{Binding InsertField}" ToolTip="Inserts a field containing the field's value" Margin="3"/>
+                                <MenuItem Header="UOM" Width="150" HorizontalAlignment="Left" Command="{Binding InsertUnitField}" ToolTip="Inserts a field containing the field's Unit of Measurement" Margin="3"/>
+                                <MenuItem Header="Data Line" Width="150" HorizontalAlignment="Left" Command="{Binding InsertFieldDataLine}" ToolTip="Inserts a field containing the field's value line" Margin="3"/>
+                                <MenuItem Header="Custom" Width="150" HorizontalAlignment="Left" Command="{Binding InsertCustomField}" ToolTip="Inserts a field containing the field's value" Margin="3" />
+                            </ContextMenu>
+                        </Button.ContextMenu>
+                    </Button>
+                    <Button Name="btnField2" Content="Insert Function" ContextMenuService.IsEnabled="False" Width="120" Height="25">
+                        <Button.ContextMenu>
+                            <ContextMenu>
+                                <MenuItem Header="Sum" Width="150" HorizontalAlignment="Left" Command="{Binding InsertSumField}" ToolTip="Inserts a field containing the sum of the field" Margin="3" />
+                            </ContextMenu>
+                        </Button.ContextMenu>
+                    </Button>
+                    
+                    <!--<Button Width="80" Height="25" HorizontalAlignment="Left" Command="{Binding InsertField}" ToolTip="Inserts a field containing the field's value" Margin="3" Name="Button1">Insert _Field</Button>
+                    <Button Width="100" Height="25" HorizontalAlignment="Left" Command="{Binding InsertUnitField}" ToolTip="Inserts a field containing the field's Unit of Measurement" Margin="3">Insert _UOM Field</Button>
+                    <Button Width="100" Height="25" HorizontalAlignment="Left" Command="{Binding InsertCustomField}" ToolTip="Inserts a custom field containing the custom field's" Margin="3">_Custom Field</Button>
+                    <Button Width="80" Height="25" HorizontalAlignment="Left" Command="{Binding InsertSumField}" ToolTip="Inserts a field containing the sum of the field" Margin="3">Insert _Sum</Button>
+                    <Button Width="80" Height="25" HorizontalAlignment="Left" Command="{Binding InsertCountField}" ToolTip="Inserts a field containing the count of the field" Margin="3" Visibility="Hidden">Insert _Count</Button>-->
+                </WrapPanel>
+
+            </Grid>
+        </Border>
+
+        <Border Grid.Column="1" BorderBrush="{StaticResource ApplicationBorderBrush}"  Margin="6,3,3,3" BorderThickness="1,1,1,1" Visibility="{Binding ShowAnyParameters, Converter={StaticResource b2v}}">
+            <Grid>
+                <Grid x:Name="paremeterListGrid" Visibility="{Binding ShowParameterList, Converter={StaticResource b2v}}">
+                    <Grid.RowDefinitions>
+                        <RowDefinition Height="*"/>
+                        <RowDefinition Height="Auto"/>
+                    </Grid.RowDefinitions>
+                    <Custom:DataGrid x:Name="lbParameters" ItemsSource="{Binding Parameters}" CanUserAddRows="False" AutoGenerateColumns="False" 
+                                  Background="Transparent" 
+                                 RowBackground="White"  
+                                 CanUserDeleteRows="False" SelectionMode="Single"  SelectedCellsChanged="lbParameters_SelectedCellsChanged"
+                                 Margin="0,0,0,0"
+                                 GridLinesVisibility="Vertical"
+                                 HeadersVisibility="Column"  
+                                 BorderBrush="{x:Null}" 
+                                 VerticalGridLinesBrush="#DD808080"
+                                 AllowDrop="False"
+                                  HorizontalGridLinesBrush="{x:Null}" >
+
+                        <Custom:DataGrid.Columns>
+                            <Custom:DataGridCheckBoxColumn  Header="Select" Binding="{Binding Path=Include}"  >
+
+                                <Custom:DataGridCheckBoxColumn.CellStyle>
+                                    <Style>
+                                        <EventSetter Event="CheckBox.Checked" Handler="chkInclude_Checked"/>
+                                        <EventSetter Event="CheckBox.Unchecked" Handler="chkInclude_Checked"/>
+
+
+                                    </Style>
+                                </Custom:DataGridCheckBoxColumn.CellStyle>
+                            </Custom:DataGridCheckBoxColumn>
+
+
+                            <Custom:DataGridTextColumn IsReadOnly="True" Header="Parameter" Binding="{Binding Path=ParameterDescription}"/>
+
+                        </Custom:DataGrid.Columns>
+                    </Custom:DataGrid>
+                    <Button Width="Auto" Height="25" Grid.Row="1" HorizontalAlignment="Left" Command="{Binding ApplyDgrParameterToDocument}" Margin="6">Apply to Document</Button>
+                </Grid>
+
+                <Grid x:Name="dgrListGrid" Width="200" Visibility="{Binding ShowSingleParameter, Converter={StaticResource b2v}}">
+                    <Grid.RowDefinitions>
+                        <RowDefinition Height="Auto"/>
+                        <RowDefinition Height="Auto"/>
+                    </Grid.RowDefinitions>
+
+                    <TextBlock Text="DGR Date" Margin="6,20,6,6"/>
+                    <ComboBox Margin="6,0,6,6" Grid.Row="1" ItemsSource="{Binding Parameters}" SelectedIndex="{Binding SelectedParameterIndex, Mode=TwoWay}" IsEnabled="{Binding IsDgrEnabled}">
+                        <ComboBox.ItemTemplate>
+                            <DataTemplate >
+                                <TextBlock Text="{Binding ParameterDescription}"/>
+                            </DataTemplate>
+                        </ComboBox.ItemTemplate>
+                    </ComboBox>
+                </Grid>
+            </Grid>
+        </Border>
+
+
+        <GridSplitter Grid.Column="1" HorizontalAlignment="Left" Width="3" Margin="1"/>
+
+    </Grid>
+</UserControl>

@@ -1,0 +1,17 @@
+﻿<?xml version="1.0" encoding="utf-8" standalone="yes"?>
+<columnMappings>
+  <columnMapping columnName="Smectite" mapping="Montmorillite" />
+  <columnMapping columnName="Illite" mapping="illite" />
+  <columnMapping columnName="Chlorite" mapping="Chlorite" />
+  <columnMapping columnName="Quartz" mapping="Quartz" />
+  <columnMapping columnName="Kaolin" mapping="Kaolin" />
+  <columnMapping columnName="Plagioclase" mapping="Plagioclase" />
+  <columnMapping columnName="Kfeldspar" mapping="K-Feldspar" />
+  <columnMapping columnName="Siderite" mapping="siderite" />
+  <columnMapping columnName="Apatite" mapping="apatite" />
+  <columnMapping columnName="Calcite" mapping="Calcite" />
+  <columnMapping columnName="Dolomite" mapping="Dolomite" />
+  <columnMapping columnName="Clay" mapping="clay" />
+  <columnMapping columnName="Aromatic" mapping="ARO" />
+  <columnMapping columnName="TOC" mapping="TOC" />
+</columnMappings>

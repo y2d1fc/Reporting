@@ -1,0 +1,479 @@
+﻿<r:RibbonWindow x:Class="MainWindow"
+    xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+    xmlns:r="clr-namespace:Microsoft.Windows.Controls.Ribbon;assembly=RibbonControlsLibrary"
+    xmlns:RWebReporting="clr-namespace:RWebReporting"
+    xmlns:TextUtility="clr-namespace:RWebReporting.TextUtility"
+    xmlns:Custom="http://schemas.microsoft.com/wpf/2008/toolkit"
+    Title="R-Web Reporting" Height="800" Width="600" WindowState="Maximized" >
+    <Window.Resources>
+        <ResourceDictionary>
+            <ResourceDictionary.MergedDictionaries>
+                <ResourceDictionary 
+                   Source="/RibbonControlsLibrary;component/Themes/Office2007Blue.xaml"/>
+            </ResourceDictionary.MergedDictionaries>
+
+        </ResourceDictionary>
+
+        
+    </Window.Resources>
+
+    <DockPanel>
+        
+        <r:Ribbon x:Name="mainRibbon" DockPanel.Dock="Top" SelectedTabChanged="mainRibbon_SelectedTabChanged"  Title="{Binding RelativeSource={RelativeSource FindAncestor,AncestorType={x:Type Window}},Path=Title}">
+            <r:Ribbon.Resources>
+                <r:RibbonCommand x:Key="PasteCommand"
+                                 CanExecute="PasteCmdCanExecute"
+                                 Executed="PasteCmdExecuted"
+                                 LabelTitle="Paste"
+                                 SmallImageSource="Images\PasteLarge32.png"
+                                 LargeImageSource="Images\PasteLarge32.png"
+                                 ToolTipTitle="Paste"
+                                 ToolTipDescription="Paste the contents of the Clipboard" />
+                <r:RibbonCommand x:Key="CopyCommand"
+                                 CanExecute="CopyCmdCanExecute"
+                                 Executed="CopyCmdExecuted"
+                                 LabelTitle="Copy"
+                                 SmallImageSource="Images\CopySmall16.png"
+                                 LargeImageSource="Images\CopySmall16.png"
+                                 ToolTipTitle="Copy"
+                                 ToolTipDescription="Copy the selection and put it on the Clipboard" />
+                <r:RibbonCommand x:Key="CutCommand"
+                                 CanExecute="CutCmdCanExecute"
+                                 Executed="CutCmdExecuted"
+                                 LabelTitle="Cut"
+                                 SmallImageSource="Images\CutSmall16.png"
+                                 LargeImageSource="Images\CutSmall16.png"
+                                 ToolTipTitle="Cut"
+                                 ToolTipDescription="Cut the selection from the document and put it on the Clipboard" />
+                
+                <r:RibbonCommand x:Key="DoCommand"
+                                 CanExecute="CutCmdCanExecute"
+                                 Executed="CutCmdExecuted"
+                                 LabelTitle="Cut"
+                                 SmallImageSource="Images\CutSmall16.png"
+                                 LargeImageSource="Images\CutSmall16.png"
+                                 ToolTipTitle="Do"
+                                 ToolTipDescription="Cut the selection from the document and put it on the Clipboard" />
+
+                          <r:RibbonCommand x:Key="SaveCommand"
+                                 CanExecute="SaveCmdCanExecute"
+                                 Executed="SaveCmdExecuted"
+                                 LabelTitle="Save"
+                                 SmallImageSource="Images\CutSmall16.png"
+                                 LargeImageSource="Images\PasteLarge32.png"
+                                 ToolTipTitle="Save"
+                                 ToolTipDescription="Save" />
+                <r:RibbonCommand x:Key="FileNewCommand"
+                                 CanExecute="FileNewCmdCanExecute"
+                                 Executed="FileNewCmdExecuted"
+                                 LabelTitle="New"
+                                 SmallImageSource="Images\CutSmall16.png"
+                                 LargeImageSource="Images\PasteLarge32.png"
+                                 ToolTipTitle="New"
+                                 ToolTipDescription="New File" />
+                <r:RibbonCommand x:Key="OpenCommand"
+                                 CanExecute="OpenCmdCanExecute"
+                                 Executed="OpenCmdExecuted"
+                                 LabelTitle="Open"
+                                 SmallImageSource="Images\CutSmall16.png"
+                                 LargeImageSource="Images\PasteLarge32.png"
+                                 ToolTipTitle="Open"
+                                 ToolTipDescription="Open a File" />
+                <r:RibbonCommand x:Key="SaveAsCommand"
+                                 CanExecute="SaveAsCmdCanExecute"
+                                 Executed="SaveAsCmdExecuted"
+                                 LabelTitle="Save As"
+                                 SmallImageSource="Images\CutSmall16.png"
+                                 LargeImageSource="Images\PasteLarge32.png"
+                                 ToolTipTitle="Save As"
+                                 ToolTipDescription="Save As" />
+                <r:RibbonCommand x:Key="ExportPDFCommand"
+                                 CanExecute="ExportAsPDFCmdCanExecute"
+                                 Executed="ExportAsPDFCmdExecuted"
+                                 LabelTitle="Export to PDF"
+                                 SmallImageSource="Images\CutSmall16.png"
+                                 LargeImageSource="Images\PasteLarge32.png"
+                                 ToolTipTitle="Export"
+                                 ToolTipDescription="Export to PDF" />
+                
+                <r:RibbonCommand x:Key="TestMergeFieldCommand"
+                                 CanExecute="TestMergeFieldCmdCanExecute"
+                                 Executed="TestMergeFieldCmdExecuted"
+                                 LabelTitle="Insert MergeField"
+                                 SmallImageSource="Images\CutSmall16.png"
+                                 LargeImageSource="Images\PasteLarge32.png"
+                                 ToolTipTitle="Merge"
+                                 ToolTipDescription="Test inserting a merge field" />
+                
+                <r:RibbonCommand x:Key="DoMergeCommand"
+                                 CanExecute="DoMergeCmdCanExecute"
+                                 Executed="DoMergeCmdExecuted"
+                                 LabelTitle="Do Merge"
+                                 SmallImageSource="Images\CutSmall16.png"
+                                 LargeImageSource="Images\PasteLarge32.png"
+                                 ToolTipTitle="Do Merge"
+                                 ToolTipDescription="Test doing a merge" />
+
+                <r:RibbonCommand x:Key="TestMergeBlockCommand"
+                                 CanExecute="TestMergeBlockCmdCanExecute"
+                                 Executed="TestMergeBlockCmdExecuted"
+                                 LabelTitle="Insert Merge Block"
+                                 SmallImageSource="Images\CutSmall16.png"
+                                 LargeImageSource="Images\PasteLarge32.png"
+                                 ToolTipTitle="Merge Block"
+                                 ToolTipDescription="Test inserting a merge block" />
+                
+                
+
+                <r:RibbonCommand x:Key="OpenTemplateCommand"
+                                 CanExecute="OpenTemplateCmdCanExecute"
+                                 Executed="OpenTemplateCmdExecuted"
+                                 LabelTitle="Open template"
+                                 SmallImageSource="Images\CutSmall16.png"
+                                 LargeImageSource="Images\PasteLarge32.png"
+                                 ToolTipTitle="Open template"
+                                 ToolTipDescription="Test opening a template" />
+
+                <r:RibbonCommand x:Key="CloseTemplateCommand"
+                                 CanExecute="CloseTemplateCmdCanExecute"
+                                 Executed="CloseTemplateCmdExecuted"
+                                 LabelTitle="Close template"
+                                 SmallImageSource="Images\CutSmall16.png"
+                                 LargeImageSource="Images\PasteLarge32.png"
+                                 ToolTipTitle="Close template"
+                                 ToolTipDescription="Close opening a template" />
+
+
+                <r:RibbonCommand x:Key="MergeTemplateCommand"
+                                 CanExecute="MergeTemplateCmdCanExecute"
+                                 Executed="MergeTemplateCmdExecuted"
+                                 LabelTitle="Merge template"
+                                 SmallImageSource="Images\CutSmall16.png"
+                                 LargeImageSource="Images\PasteLarge32.png"
+                                 ToolTipTitle="Merge template"
+                                 ToolTipDescription="Test merging a template" />
+                
+                <r:RibbonCommand x:Key="ReportsCommand"
+                               
+                                 LabelTitle="Reports"
+                                 SmallImageSource="Images\ReportSmall16.png"
+                                 LargeImageSource="Images\ReportLarge32.png"
+                                 ToolTipTitle="Reports"
+                                 ToolTipDescription="Select a report" />
+                
+                <!-- Template Commands -->
+                <r:RibbonCommand x:Key="NewTemplateCommand"
+                                 CanExecute="NewTemplateCmdCanExecute"
+                                 Executed="NewTemplateCmdExecuted"
+                                 LabelTitle="New"
+                                 SmallImageSource="Images\CutSmall16.png"
+                                 LargeImageSource="Images\PasteLarge32.png"
+                                 ToolTipTitle="Create a new template"
+                                 ToolTipDescription="New Template" />
+
+                <r:RibbonCommand x:Key="SaveTemplateCommand"
+                                 CanExecute="SavetemplateCmdCanExecute"
+                                 Executed="SavetemplateCmdExecuted"
+                                 LabelTitle="Save template"
+                                 SmallImageSource="Images\CutSmall16.png"
+                                 LargeImageSource="Images\PasteLarge32.png"
+                                 ToolTipTitle="Save template"
+                                 ToolTipDescription="Save a report template" />
+
+            </r:Ribbon.Resources>
+            
+            <!-- Application Menu -->
+            <r:Ribbon.ApplicationMenu>
+                <r:RibbonApplicationMenu>
+                    <r:RibbonApplicationMenu.RecentItemList>
+
+                        <r:RibbonHighlightingList MostRecentFileSelected="RibbonHighlightingList_MostRecentFileSelected">
+                            <r:RibbonHighlightingListItem Content="random1.txt" />
+                            <r:RibbonHighlightingListItem Content="random2.txt" />
+                            <r:RibbonHighlightingListItem Content="random3.txt" />
+                            <r:RibbonHighlightingListItem Content="random4.txt" />
+                        </r:RibbonHighlightingList>
+
+                    </r:RibbonApplicationMenu.RecentItemList>
+
+
+                    <r:RibbonApplicationMenuItem Command="{StaticResource FileNewCommand}"/>
+                    <r:RibbonApplicationMenuItem Command="{StaticResource OpenCommand}"/>
+                    <r:RibbonApplicationMenuItem Command="{StaticResource SaveCommand}"/>
+                    <r:RibbonApplicationMenuItem Command="{StaticResource SaveAsCommand}"/>
+                    <Separator />
+                    <r:RibbonApplicationMenuItem Command="{StaticResource ExportPDFCommand}"/>
+
+                </r:RibbonApplicationMenu>
+            </r:Ribbon.ApplicationMenu>
+            
+            <!-- Quick Access Toolbar-->
+            <r:Ribbon.QuickAccessToolBar>
+                <r:RibbonQuickAccessToolBar>
+                    <r:RibbonButton Command="{StaticResource DoCommand}" r:RibbonQuickAccessToolBar.Placement="InCustomizeMenuAndToolBar"/>
+                    <r:RibbonButton Command="{StaticResource SaveCommand}" r:RibbonQuickAccessToolBar.Placement="InCustomizeMenu"/>
+                </r:RibbonQuickAccessToolBar>
+            </r:Ribbon.QuickAccessToolBar>
+            
+            <!-- Home Tab -->
+            <r:RibbonTab Label="Reports">
+                <r:RibbonTab.Groups>
+                    <r:RibbonGroup>
+                        <r:RibbonGroup.Command>
+                            <r:RibbonCommand LabelTitle="Well Selection" />
+                        </r:RibbonGroup.Command>
+                        
+                        <r:RibbonGroup.GroupSizeDefinitions>
+                            <r:RibbonGroupSizeDefinitionCollection>
+                                <r:RibbonGroupSizeDefinition>
+                                    <r:RibbonControlSizeDefinition  ImageSize="Large" IsLabelVisible="True"/>
+                                    <r:RibbonControlSizeDefinition  ImageSize="Small" IsLabelVisible="True"/>
+                                    <r:RibbonControlSizeDefinition  ImageSize="Small" IsLabelVisible="True"/>
+                                </r:RibbonGroupSizeDefinition>
+
+                            </r:RibbonGroupSizeDefinitionCollection>
+
+                        </r:RibbonGroup.GroupSizeDefinitions>
+
+                        <r:RibbonControlGroup Margin=" 0 3 0 3">
+                            <r:RibbonComboBox
+                               x:Name="cboWells"
+                               SelectionChanged="cboWells_SelectionChanged"
+                               SelectedIndex="-1"
+                               MinWidth="120"
+                               IsReadOnly="True"
+                               IsEditable="True">
+                            </r:RibbonComboBox>
+                        </r:RibbonControlGroup>
+
+                    </r:RibbonGroup>
+                    <r:RibbonGroup>
+                        <r:RibbonGroup.Command>
+                            <r:RibbonCommand LabelTitle="Report Selection" />
+                        </r:RibbonGroup.Command>
+
+                        <r:RibbonGroup.GroupSizeDefinitions>
+                            <r:RibbonGroupSizeDefinitionCollection>
+                                <r:RibbonGroupSizeDefinition>
+                                    <r:RibbonControlSizeDefinition  ImageSize="Large"  IsLabelVisible="True"/>
+                                    
+                                </r:RibbonGroupSizeDefinition>
+
+                            </r:RibbonGroupSizeDefinitionCollection>
+
+                        </r:RibbonGroup.GroupSizeDefinitions>
+
+                         <r:RibbonDropDownButton x:Name="cmdReportDropDown" Command="{StaticResource ReportsCommand}"  HorizontalContentAlignment="Center">
+                                
+                            </r:RibbonDropDownButton>
+                        
+
+                    </r:RibbonGroup>
+                </r:RibbonTab.Groups>
+                
+            </r:RibbonTab>
+            
+            <!-- Testing -->
+             <r:RibbonTab Label="Template Editor">
+                <r:RibbonTab.Groups>
+                    <!-- Template Group -->
+                    <r:RibbonGroup>
+                        <r:RibbonGroup.Command>
+                            <r:RibbonCommand LabelTitle="Templates" />
+                        </r:RibbonGroup.Command>
+                        <r:RibbonGroup.GroupSizeDefinitions>
+                            <r:RibbonGroupSizeDefinitionCollection>
+                                <r:RibbonGroupSizeDefinition>
+                                    <r:RibbonControlSizeDefinition  ImageSize="Large" IsLabelVisible="True"/>
+                                    <r:RibbonControlSizeDefinition  ImageSize="Large" IsLabelVisible="True"/>
+                                    <r:RibbonControlSizeDefinition  ImageSize="Large" IsLabelVisible="True"/>
+                                    <r:RibbonControlSizeDefinition  ImageSize="Large" IsLabelVisible="True"/>
+                                </r:RibbonGroupSizeDefinition>
+
+                            </r:RibbonGroupSizeDefinitionCollection>
+
+                        </r:RibbonGroup.GroupSizeDefinitions>
+                        <r:RibbonButton Command="{StaticResource NewTemplateCommand}"/>
+                        <r:RibbonButton Command="{StaticResource SaveTemplateCommand}"/>
+                        <r:RibbonButton Command="{StaticResource OpenTemplateCommand}"/>
+                        <r:RibbonButton Command="{StaticResource CloseTemplateCommand}"/>
+
+
+
+
+                    </r:RibbonGroup>
+
+                    <!-- Clip board -->
+                    <r:RibbonGroup>
+                        <r:RibbonGroup.Command>
+                            <r:RibbonCommand LabelTitle="Clipboard" />
+                        </r:RibbonGroup.Command>
+                        <r:RibbonGroup.GroupSizeDefinitions>
+                            <r:RibbonGroupSizeDefinitionCollection>
+                                <r:RibbonGroupSizeDefinition>
+                                    <r:RibbonControlSizeDefinition  ImageSize="Large" IsLabelVisible="True"/>
+                                    <r:RibbonControlSizeDefinition  ImageSize="Small" IsLabelVisible="True"/>
+                                    <r:RibbonControlSizeDefinition  ImageSize="Small" IsLabelVisible="True"/>
+                                </r:RibbonGroupSizeDefinition>
+
+                            </r:RibbonGroupSizeDefinitionCollection>
+
+                        </r:RibbonGroup.GroupSizeDefinitions>
+                        <r:RibbonButton Command="{StaticResource PasteCommand}"/>
+                          
+                        <r:RibbonButton Command="{StaticResource CopyCommand}" />
+                        <r:RibbonButton Command="{StaticResource CutCommand}" />
+                                        
+
+                    </r:RibbonGroup>
+
+                    <!-- Font Commands -->
+                    <r:RibbonGroup>
+                        <r:RibbonGroup.Command>
+                            <r:RibbonCommand LabelTitle="Test" />
+                        </r:RibbonGroup.Command>
+                        
+                       <r:RibbonGroup.GroupSizeDefinitions>
+                            <r:RibbonGroupSizeDefinitionCollection>
+                                <r:RibbonGroupSizeDefinition>
+                                    <r:RibbonControlSizeDefinition  ImageSize="Large" IsLabelVisible="True"/>
+                                    <r:RibbonControlSizeDefinition  ImageSize="Small" IsLabelVisible="True"/>
+                                    <r:RibbonControlSizeDefinition  ImageSize="Small" IsLabelVisible="True"/>
+                                </r:RibbonGroupSizeDefinition>
+
+                            </r:RibbonGroupSizeDefinitionCollection>
+
+                        </r:RibbonGroup.GroupSizeDefinitions>
+                        <r:RibbonButton Command="{StaticResource TestMergeFieldCommand}"/>
+                        <r:RibbonButton Command="{StaticResource TestMergeBlockCommand}"/>
+                        <r:RibbonButton Command="{StaticResource DoMergeCommand}"/>
+                        
+                    </r:RibbonGroup>
+
+                    <!-- Zoom Commands -->
+
+                    <r:RibbonGroup>
+                        <r:RibbonGroup.Command>
+                            <r:RibbonCommand LabelTitle="Templates" />
+                        </r:RibbonGroup.Command>
+
+                        <r:RibbonGroup.GroupSizeDefinitions>
+                            <r:RibbonGroupSizeDefinitionCollection>
+                                <r:RibbonGroupSizeDefinition>
+                                    <r:RibbonControlSizeDefinition  ImageSize="Large" IsLabelVisible="True"/>
+                                    <r:RibbonControlSizeDefinition  ImageSize="Small" IsLabelVisible="True"/>
+                                    <r:RibbonControlSizeDefinition  ImageSize="Small" IsLabelVisible="True"/>
+                                </r:RibbonGroupSizeDefinition>
+
+                            </r:RibbonGroupSizeDefinitionCollection>
+
+                        </r:RibbonGroup.GroupSizeDefinitions>
+                        <r:RibbonButton Command="{StaticResource SaveTemplateCommand}"/>
+                        <r:RibbonButton Command="{StaticResource OpenTemplateCommand}"/>
+                        <r:RibbonButton Command="{StaticResource MergeTemplateCommand}"/>
+                        
+
+                    </r:RibbonGroup>
+
+                </r:RibbonTab.Groups>
+                
+            </r:RibbonTab>
+            
+            <r:RibbonTab Label="View"/>
+            
+        </r:Ribbon>
+        
+        <Grid DockPanel.Dock="Top" Background="{StaticResource HeaderBrush}" VerticalAlignment="Stretch" HorizontalAlignment="Stretch">
+        <Grid x:Name="workSpaceGrid" Grid.Row="1" Margin="3,3,3,3" Background="{StaticResource HeaderBrush}" VerticalAlignment="Stretch" HorizontalAlignment="Stretch"    Visibility="Collapsed">
+            <Grid.RowDefinitions>
+                <RowDefinition Height="*"/>
+                <RowDefinition Height="Auto"/>
+            </Grid.RowDefinitions>
+            <Grid.ColumnDefinitions>
+                <ColumnDefinition Width="Auto"/>
+                <ColumnDefinition Width="*"/>
+            </Grid.ColumnDefinitions>
+            <Border x:Name="leftBorder" VerticalAlignment="Stretch"   BorderBrush="{StaticResource BorderBrush}" BorderThickness="1" Background="White" HorizontalAlignment="Stretch">
+                <Grid HorizontalAlignment="Stretch" MinWidth="200">
+                    <Grid.RowDefinitions>
+                        <RowDefinition Height="Auto"/>
+                        <RowDefinition Height="Auto"/>
+                        <RowDefinition Height="*"/>
+                    </Grid.RowDefinitions>
+                     
+                    <Border  Margin="0" Background="{StaticResource HeaderBrush}" BorderBrush="{StaticResource BorderBrush}" BorderThickness="1"  Grid.ColumnSpan="2">
+                        <TextBlock Text="Template Fields" Foreground="{StaticResource TitleTextBrush}" TextWrapping="Wrap" Margin="3"/>
+                    </Border>
+
+                    <ToolBar Grid.Row="1" ToolBarTray.IsLocked="True">
+                        <Button HorizontalAlignment="Stretch" VerticalAlignment="Stretch" Width="75" Content="Remove"/>
+                    </ToolBar>
+
+                    <TabControl Margin="0" Grid.Row="2" HorizontalAlignment="Stretch" BorderBrush="{StaticResource BorderBrush}">
+                        <TabItem Header="Fields">
+                            <Grid/>
+                        </TabItem>
+                        <TabItem Header="Blocks">
+                            <Grid/>
+                        </TabItem>
+                    </TabControl>
+                    
+                </Grid>
+            </Border>
+            <Grid x:Name="middleBorder" Background="White" VerticalAlignment="Stretch" HorizontalAlignment="Stretch"   Grid.Column="1" >
+            
+                <TabControl x:Name="templateTab" SelectionChanged="templateTab_SelectionChanged" Background="White" BorderBrush="White" HorizontalAlignment="Stretch" VerticalAlignment="Stretch"/>
+                
+            </Grid>
+            
+            <Border x:Name="bottomBorder" VerticalAlignment="Stretch" HorizontalAlignment="Stretch" BorderBrush="Black" BorderThickness="0" Grid.Row="1" Grid.ColumnSpan="2" >
+                <Grid MinHeight="100" HorizontalAlignment="Stretch">
+                    <Grid.RowDefinitions>
+                        <RowDefinition Height="Auto"/>
+                        <RowDefinition Height="*"/>
+                    </Grid.RowDefinitions>
+                    <Grid.ColumnDefinitions>
+                        <ColumnDefinition Width="Auto"/>
+                        <ColumnDefinition Width="*"/>
+                    </Grid.ColumnDefinitions>
+                    <Border x:Name="titleBorder" Margin="0" Background="{StaticResource HeaderBrush}" BorderBrush="{StaticResource BorderBrush}" BorderThickness="1"  Grid.ColumnSpan="2">
+                        <TextBlock Text="Report Objects" Foreground="{StaticResource TitleTextBrush}" TextWrapping="Wrap" Margin="3"/>
+                        
+                        
+                    </Border>
+                        <Border x:Name="objectBorder" BorderBrush="{StaticResource BorderBrush}" BorderThickness="1" Grid.Row="1" Background="#FFF4EEEE" MinWidth="150">
+                            <RWebReporting:ucDataExplorer x:Name="databaseExplorer" TreeViewItemSelected="TreeViewItemSelected"/>
+                        </Border>
+                        <Border x:Name="blockBorder" BorderBrush="{StaticResource BorderBrush}" BorderThickness="1" Grid.Column="1" Grid.Row="1" Background="#FFE09696">
+                            <DockPanel>
+                                
+                                <ToolBar ToolBarTray.IsLocked="True" DockPanel.Dock="Top" VerticalAlignment="Top">
+                                    <Button x:Name="cmdInsertField" Click="cmdInsertField_Click" Content="Insert"/>
+                                    <Button x:Name="cmdPreviewDoc" Click="cmdPreviewDoc_Click"  Content="Preview"/>
+                                    <Button x:Name="cmdInsertTable" Click="cmdInsertTable_Click" Content="Insert Table"/>
+                                    <Button x:Name="cmdRevert" Click="cmdRevert_Click" Content="Revert"/>
+                                </ToolBar>
+                                <Border DockPanel.Dock="Top">
+                                    <!--<ListView x:Name="lvDatabaseItems"/>-->
+                                    <Custom:DataGrid x:Name="dgDatabaseItems" AutoGenerateColumns="True"/>
+                                </Border>
+                            </DockPanel>
+                        </Border>
+                    <GridSplitter HorizontalAlignment="Left" Width="5" Grid.Column="1" Grid.Row="1"/>
+                </Grid>
+            </Border>
+            <GridSplitter HorizontalAlignment="Left" Margin="0" Width="5" Grid.Column="1"/>
+            <GridSplitter HorizontalAlignment="Stretch" Margin="0" Grid.Column="1" VerticalAlignment="Bottom" Height="5"/>
+        </Grid>
+        <Grid x:Name="reportsGrid" Margin="3,3,3,3"  Background="White" VerticalAlignment="Stretch" HorizontalAlignment="Stretch" Grid.Row="1">
+            <TabControl x:Name="containerTab" Background="White" BorderBrush="White" HorizontalAlignment="Stretch" VerticalAlignment="Stretch"/>
+        </Grid>
+        
+       </Grid>
+
+
+    </DockPanel>
+    
+   
+</r:RibbonWindow>

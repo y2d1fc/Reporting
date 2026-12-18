@@ -1,0 +1,13 @@
+﻿<Window x:Class="ProgressBarWPF"
+    xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+    Title="Default Report Process" Height="115" Width="465">
+    <Grid>
+        <Grid.RowDefinitions>
+            <RowDefinition Height="*"/>
+            <RowDefinition Height="*"/>
+        </Grid.RowDefinitions>
+        <Label Grid.Row="0" Name="lblReporting" Content="Loading, please wait..." ></Label>
+        <ProgressBar Grid.Row="1" Name="ProgressBar1"></ProgressBar> 
+    </Grid>
+</Window>

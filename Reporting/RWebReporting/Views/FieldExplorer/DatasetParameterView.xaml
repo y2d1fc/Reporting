@@ -1,0 +1,12 @@
+﻿<UserControl x:Class="DatasetParameterView"
+             xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml">
+    <Grid>
+        <Grid.ColumnDefinitions>
+            <ColumnDefinition Width="Auto"/>
+            <ColumnDefinition Width="*"/>
+        </Grid.ColumnDefinitions>
+        <CheckBox IsChecked="{Binding IsChecked, Mode=TwoWay}" />
+        <TextBlock Margin="3,0,0,0"  Grid.Column="1" HorizontalAlignment="Center" Text="{Binding Description}"/>
+    </Grid>
+</UserControl>

@@ -1,0 +1,30 @@
+﻿<Window x:Class="LoginWindow"
+    xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml" Background="{StaticResource ApplicationBackgroundBrush}"
+    Title="R-Web Login" Height="180" Width="300"   WindowStartupLocation="CenterScreen" ResizeMode="NoResize">
+    <Grid Margin="10" >
+             
+        
+            <Grid.RowDefinitions>
+                <RowDefinition Height="Auto"/>
+                <RowDefinition Height="Auto"/>
+                <RowDefinition Height="*"/>
+            </Grid.RowDefinitions>
+            <Grid.ColumnDefinitions>
+                <ColumnDefinition Width="Auto"/>
+                <ColumnDefinition Width="*"/>
+            </Grid.ColumnDefinitions>
+            <TextBlock Text="User Name:" Grid.Column="0" Margin="10" />
+            <TextBlock Text="Password:" Grid.Column="0" Margin="10" Grid.Row="1"/>
+            <TextBox x:Name="txtUserName" Grid.Column="1" Margin="6" />
+            <PasswordBox x:Name="pwPassword" Grid.Column="1" Margin="6" Grid.Row="1" />
+        
+        
+        <WrapPanel Grid.ColumnSpan="2" Grid.Row="3" HorizontalAlignment="Right" VerticalAlignment="Bottom" Margin="3">
+            <Button x:Name="cmdCancel" Content="Cancel" Click="cmdCancel_Click" Margin="5" Width="70" Height="25" IsCancel="True" />
+            <Button x:Name="cmdLogin" Content="Login" Click="cmdLogin_Click" Margin="5" Width="70" Height="25" IsDefault="True" />
+            
+        </WrapPanel>
+        
+    </Grid>
+</Window>
