@@ -53,3 +53,10 @@ secrets.json
 # ==========================================
 Thumbs.db
 Desktop.ini
+
+
+# ==========================================
+# Third Party Libraries - TX Text Control
+# ==========================================
+!Reporting/Control Binary/txTextControlBinary17/Assembly/bin/
+!Reporting/Control Binary/txTextControlBinary17/Assembly/bin/**
